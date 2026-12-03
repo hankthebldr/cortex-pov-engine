@@ -163,8 +163,12 @@ Verified live, at an earlier release (the transcript predates the Host guard):
 
 That's it — one command, Docker is the only prerequisite. `scripts/dev-up.sh`
 needs **no Go/Rust/Node toolchain and no git submodules on your host**: the
-image bakes the Go agent matrix, the Rust tools, and the tool-payload shelf
-at build time. It's idempotent — re-run it any time; an existing `.env` (and
+image bakes the Go agent matrix at build time. It bakes the Rust tools only
+when the submodules are checked out, and the tool-payload shelf only when
+`./scripts/build-payloads.sh` ran first; otherwise `/api/health` reads
+`payload_shelf` degraded (`SHELF_ARTIFACTS_MISSING`). On a clean lab jumpbox
+(Torque or another bring-your-own lab), follow
+[`docs/lab/torque-byos-bringup.md`](docs/lab/torque-byos-bringup.md). It's idempotent — re-run it any time; an existing `.env` (and
 its generated secret) is never rewritten unless you pass `--apply`. Open
 `http://localhost:8888`.
 
