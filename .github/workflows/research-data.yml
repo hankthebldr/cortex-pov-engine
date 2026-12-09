@@ -1,0 +1,72 @@
+name: research-data
+# Publishes the research intake's two generated files to the `research-data`
+# branch, never to dev or main, so a feed run can't block a sprint PR or
+# collide with feature work:
+#   coverage.json        what the engine covers, rebuilt on every push to dev
+#   detection-queue.json techniques public detection corpora cover and we don't
+#
+# Scheduled runs only fire from the default branch, so the nightly detection
+# sync starts once this file reaches main. Until then, run it by hand
+# (Actions > research-data > Run workflow, branch dev).
+on:
+  push:
+    branches: [dev]
+    paths:
+      - 'scenarios/**'
+      - 'detection_scanner/ttps/**'
+      - 'scripts/build_coverage.py'
+      - 'scripts/detections_sync.py'
+      - 'docs/research/upstreams.json'
+  schedule:
+    - cron: '17 9 * * *'   # 03:17 CT
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-data
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-22.04
+    # The only job in this repo's research lane that writes, and it writes one
+    # branch. Raised here on the job, never at workflow scope.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { submodules: false, ref: dev }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: '3.11', cache: pip }
+      - run: pip install pyyaml
+      - name: Build coverage
+        run: python scripts/build_coverage.py
+      - name: Sync detection corpora (pinned)
+        run: python scripts/detections_sync.py --clone --workdir "$RUNNER_TEMP/upstreams"
+      - name: Publish to research-data
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/research-data"
+          if git ls-remote --exit-code --heads origin research-data >/dev/null; then
+            git fetch --depth 1 origin research-data
+            git worktree add "$out" FETCH_HEAD
+            git -C "$out" switch -c research-data
+          else
+            git worktree add --detach "$out"
+            git -C "$out" switch --orphan research-data
+          fi
+          cp docs/research/coverage.json docs/research/detection-queue.json "$out/"
+          cd "$out"
+          git add coverage.json detection-queue.json
+          if git diff --cached --quiet; then
+            echo "research-data unchanged"; exit 0
+          fi
+          git commit -m "research-data: refresh from dev@${GITHUB_SHA::7}"
+          git push origin research-data
