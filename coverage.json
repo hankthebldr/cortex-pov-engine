@@ -1,0 +1,6121 @@
+{
+  "schema_version": 1,
+  "generator": "scripts/build_coverage.py",
+  "evidence": "authored",
+  "tenant_verified": 0,
+  "note": "Authored coverage only. No entry here has been executed against a live Cortex tenant; do not quote it as detection proof.",
+  "counts": {
+    "scenarios": 187,
+    "non_scenario_yaml_skipped": 30,
+    "cards": 185,
+    "techniques": 236,
+    "parent_techniques": 125,
+    "techniques_with_scenario": 225,
+    "techniques_with_card": 230,
+    "techniques_with_both": 219
+  },
+  "techniques": {
+    "T1003": {
+      "parent": "T1003",
+      "scenarios": [
+        "SIM-EDR-001",
+        "SIM-EDR-006",
+        "SIM-MP-030"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0032",
+        "TTP-2026-0137",
+        "TTP-2026-0189"
+      ],
+      "detections": {
+        "abiocs": 4,
+        "analytics_modules": 4,
+        "biocs": 17,
+        "correlation_rules": 3,
+        "iocs": 18,
+        "xql_queries": 9
+      },
+      "evidence": "authored"
+    },
+    "T1003.001": {
+      "parent": "T1003",
+      "scenarios": [
+        "SIM-EDR-006",
+        "SIM-EDR-020",
+        "SIM-ITDR-007",
+        "SIM-MP-010"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0002",
+        "TTP-2026-0078",
+        "TTP-2026-0116",
+        "TTP-2026-0135"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 8,
+        "biocs": 13,
+        "correlation_rules": 4,
+        "iocs": 13,
+        "modeling_rules": 2,
+        "xql_queries": 10
+      },
+      "evidence": "authored"
+    },
+    "T1003.002": {
+      "parent": "T1003",
+      "scenarios": [
+        "SIM-EDR-020",
+        "SIM-MP-030"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0135",
+        "TTP-2026-0189"
+      ],
+      "detections": {
+        "abiocs": 3,
+        "analytics_modules": 2,
+        "biocs": 13,
+        "correlation_rules": 2,
+        "iocs": 9,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1003.003": {
+      "parent": "T1003",
+      "scenarios": [
+        "SIM-EDR-019",
+        "SIM-MP-013",
+        "SIM-MP-036"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0123",
+        "TTP-2026-0132",
+        "TTP-2026-0195"
+      ],
+      "detections": {
+        "abiocs": 11,
+        "analytics_modules": 5,
+        "biocs": 13,
+        "correlation_rules": 4,
+        "iocs": 15,
+        "xql_queries": 5
+      },
+      "evidence": "authored"
+    },
+    "T1003.006": {
+      "parent": "T1003",
+      "scenarios": [
+        "SIM-MP-002",
+        "SIM-MP-020"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0004",
+        "TTP-2026-0063",
+        "TTP-2026-0142"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 6,
+        "biocs": 9,
+        "correlation_rules": 5,
+        "xql_queries": 12
+      },
+      "evidence": "authored"
+    },
+    "T1003.007": {
+      "parent": "T1003",
+      "scenarios": [
+        "SIM-MP-018",
+        "SIM-MP-028"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0187"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 1,
+        "biocs": 5,
+        "correlation_rules": 2,
+        "iocs": 8,
+        "xql_queries": 3
+      },
+      "evidence": "authored"
+    },
+    "T1003.008": {
+      "parent": "T1003",
+      "scenarios": [
+        "SIM-EDR-001",
+        "SIM-EDR-025"
+      ],
+      "planes": [
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0024",
+        "TTP-2026-0032",
+        "TTP-2026-0200"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 5,
+        "biocs": 17,
+        "correlation_rules": 3,
+        "iocs": 14,
+        "prevention_modules": 1,
+        "xql_queries": 11
+      },
+      "evidence": "authored"
+    },
+    "T1005": {
+      "parent": "T1005",
+      "scenarios": [
+        "SIM-DLP-005",
+        "SIM-EDR-012",
+        "SIM-MP-003",
+        "SIM-MP-011",
+        "SIM-MP-035"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "DLP",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0020",
+        "TTP-2026-0048",
+        "TTP-2026-0098",
+        "TTP-2026-0110",
+        "TTP-2026-0120",
+        "TTP-2026-0181",
+        "TTP-2026-0194"
+      ],
+      "detections": {
+        "abiocs": 8,
+        "analytics_modules": 9,
+        "biocs": 19,
+        "correlation_rules": 10,
+        "iocs": 9,
+        "xql_queries": 20
+      },
+      "evidence": "authored"
+    },
+    "T1006": {
+      "parent": "T1006",
+      "scenarios": [
+        "SIM-EDR-019",
+        "SIM-MP-036"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0132",
+        "TTP-2026-0195"
+      ],
+      "detections": {
+        "abiocs": 4,
+        "analytics_modules": 4,
+        "biocs": 13,
+        "correlation_rules": 3,
+        "iocs": 9,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1014": {
+      "parent": "T1014",
+      "scenarios": [
+        "SIM-MP-029"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0188"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 1,
+        "biocs": 5,
+        "correlation_rules": 1,
+        "iocs": 11,
+        "xql_queries": 5
+      },
+      "evidence": "authored"
+    },
+    "T1016": {
+      "parent": "T1016",
+      "scenarios": [],
+      "planes": [],
+      "cards": [
+        "TTP-2026-0036"
+      ],
+      "detections": {
+        "analytics_modules": 2,
+        "biocs": 3,
+        "correlation_rules": 1,
+        "xql_queries": 5
+      },
+      "evidence": "authored"
+    },
+    "T1018": {
+      "parent": "T1018",
+      "scenarios": [
+        "SIM-EDR-005",
+        "SIM-MP-036",
+        "SIM-NDR-004"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR",
+        "NDR"
+      ],
+      "cards": [
+        "TTP-2026-0036",
+        "TTP-2026-0053",
+        "TTP-2026-0195"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 5,
+        "biocs": 13,
+        "correlation_rules": 4,
+        "iocs": 6,
+        "xql_queries": 11
+      },
+      "evidence": "authored"
+    },
+    "T1020": {
+      "parent": "T1020",
+      "scenarios": [
+        "SIM-MP-020"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0142"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 1,
+        "biocs": 3,
+        "correlation_rules": 1,
+        "xql_queries": 3
+      },
+      "evidence": "authored"
+    },
+    "T1021": {
+      "parent": "T1021",
+      "scenarios": [
+        "SIM-ITDR-012",
+        "SIM-MP-019"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0118",
+        "TTP-2026-0122",
+        "TTP-2026-0140"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 3,
+        "biocs": 8,
+        "correlation_rules": 3,
+        "iocs": 18,
+        "xql_queries": 12
+      },
+      "evidence": "authored"
+    },
+    "T1021.001": {
+      "parent": "T1021",
+      "scenarios": [
+        "SIM-CDR-004",
+        "SIM-EDR-015",
+        "SIM-MP-013",
+        "SIM-MP-020",
+        "SIM-MP-021",
+        "SIM-MP-036"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0025",
+        "TTP-2026-0123",
+        "TTP-2026-0125",
+        "TTP-2026-0142",
+        "TTP-2026-0169",
+        "TTP-2026-0195"
+      ],
+      "detections": {
+        "abiocs": 14,
+        "analytics_modules": 9,
+        "biocs": 24,
+        "correlation_rules": 7,
+        "iocs": 16,
+        "xql_queries": 20
+      },
+      "evidence": "authored"
+    },
+    "T1021.002": {
+      "parent": "T1021",
+      "scenarios": [
+        "SIM-EDR-015",
+        "SIM-MP-002",
+        "SIM-MP-012",
+        "SIM-MP-013",
+        "SIM-MP-019",
+        "SIM-MP-030",
+        "SIM-MP-031",
+        "SIM-MP-036",
+        "SIM-NDR-004"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR",
+        "NDR"
+      ],
+      "cards": [
+        "TTP-2026-0053",
+        "TTP-2026-0063",
+        "TTP-2026-0123",
+        "TTP-2026-0125",
+        "TTP-2026-0189",
+        "TTP-2026-0190",
+        "TTP-2026-0195"
+      ],
+      "detections": {
+        "abiocs": 14,
+        "analytics_modules": 10,
+        "biocs": 30,
+        "correlation_rules": 9,
+        "iocs": 33,
+        "xql_queries": 19
+      },
+      "evidence": "authored"
+    },
+    "T1021.004": {
+      "parent": "T1021",
+      "scenarios": [
+        "SIM-EDR-005",
+        "SIM-EDR-007",
+        "SIM-EDR-015",
+        "SIM-MP-033",
+        "SIM-MP-036",
+        "SIM-NDR-007"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR",
+        "NDR"
+      ],
+      "cards": [
+        "TTP-2026-0006",
+        "TTP-2026-0036",
+        "TTP-2026-0062",
+        "TTP-2026-0125",
+        "TTP-2026-0188",
+        "TTP-2026-0192",
+        "TTP-2026-0195"
+      ],
+      "detections": {
+        "abiocs": 8,
+        "analytics_modules": 11,
+        "biocs": 29,
+        "correlation_rules": 10,
+        "iocs": 30,
+        "xql_queries": 23
+      },
+      "evidence": "authored"
+    },
+    "T1021.006": {
+      "parent": "T1021",
+      "scenarios": [
+        "SIM-ITDR-015"
+      ],
+      "planes": [
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0141"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 3,
+        "biocs": 5,
+        "correlation_rules": 1,
+        "iocs": 2,
+        "xql_queries": 6
+      },
+      "evidence": "authored"
+    },
+    "T1027": {
+      "parent": "T1027",
+      "scenarios": [
+        "SIM-EDR-013",
+        "SIM-EDR-014",
+        "SIM-EDR-020",
+        "SIM-KOI-010",
+        "SIM-KOI-011"
+      ],
+      "planes": [
+        "EDR",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0109",
+        "TTP-2026-0119",
+        "TTP-2026-0135",
+        "TTP-2026-0201",
+        "TTP-2026-0202",
+        "TTP-2026-0203"
+      ],
+      "detections": {
+        "abiocs": 7,
+        "analytics_modules": 8,
+        "biocs": 14,
+        "correlation_rules": 6,
+        "iocs": 65,
+        "prevention_modules": 1,
+        "xql_queries": 30
+      },
+      "evidence": "authored"
+    },
+    "T1030": {
+      "parent": "T1030",
+      "scenarios": [
+        "SIM-MP-022"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0171"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 2,
+        "biocs": 1,
+        "correlation_rules": 1,
+        "xql_queries": 5
+      },
+      "evidence": "authored"
+    },
+    "T1033": {
+      "parent": "T1033",
+      "scenarios": [
+        "SIM-EDR-026"
+      ],
+      "planes": [
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0189",
+        "TTP-2026-0552"
+      ],
+      "detections": {
+        "abiocs": 3,
+        "analytics_modules": 2,
+        "biocs": 10,
+        "correlation_rules": 2,
+        "iocs": 8,
+        "xql_queries": 9
+      },
+      "evidence": "authored"
+    },
+    "T1036": {
+      "parent": "T1036",
+      "scenarios": [],
+      "planes": [],
+      "cards": [
+        "TTP-2026-0203"
+      ],
+      "detections": {
+        "analytics_modules": 1,
+        "biocs": 3,
+        "correlation_rules": 1,
+        "iocs": 36,
+        "prevention_modules": 1,
+        "xql_queries": 11
+      },
+      "evidence": "authored"
+    },
+    "T1036.001": {
+      "parent": "T1036",
+      "scenarios": [
+        "SIM-TIM-005"
+      ],
+      "planes": [
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0149"
+      ],
+      "detections": {
+        "analytics_modules": 2,
+        "biocs": 1,
+        "correlation_rules": 1,
+        "iocs": 5,
+        "xql_queries": 3
+      },
+      "evidence": "authored"
+    },
+    "T1036.003": {
+      "parent": "T1036",
+      "scenarios": [
+        "SIM-EDR-026",
+        "SIM-MP-030"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0189",
+        "TTP-2026-0552"
+      ],
+      "detections": {
+        "abiocs": 3,
+        "analytics_modules": 2,
+        "biocs": 10,
+        "correlation_rules": 2,
+        "iocs": 8,
+        "xql_queries": 9
+      },
+      "evidence": "authored"
+    },
+    "T1036.004": {
+      "parent": "T1036",
+      "scenarios": [
+        "SIM-EDR-026",
+        "SIM-MP-024"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0183",
+        "TTP-2026-0552"
+      ],
+      "detections": {
+        "abiocs": 4,
+        "analytics_modules": 2,
+        "biocs": 8,
+        "correlation_rules": 2,
+        "iocs": 6,
+        "xql_queries": 11
+      },
+      "evidence": "authored"
+    },
+    "T1036.005": {
+      "parent": "T1036",
+      "scenarios": [
+        "SIM-EDR-004",
+        "SIM-EDR-017",
+        "SIM-EDR-023",
+        "SIM-MP-023",
+        "SIM-MP-025",
+        "SIM-MP-027",
+        "SIM-MP-031",
+        "SIM-MP-032",
+        "SIM-MP-033",
+        "SIM-NDR-011"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR",
+        "NDR"
+      ],
+      "cards": [
+        "TTP-2026-0035",
+        "TTP-2026-0115",
+        "TTP-2026-0129",
+        "TTP-2026-0182",
+        "TTP-2026-0184",
+        "TTP-2026-0186",
+        "TTP-2026-0190",
+        "TTP-2026-0191",
+        "TTP-2026-0192",
+        "TTP-2026-0198"
+      ],
+      "detections": {
+        "abiocs": 17,
+        "analytics_modules": 12,
+        "biocs": 44,
+        "correlation_rules": 12,
+        "iocs": 55,
+        "prevention_modules": 1,
+        "xql_queries": 34
+      },
+      "evidence": "authored"
+    },
+    "T1036.008": {
+      "parent": "T1036",
+      "scenarios": [
+        "SIM-MP-023"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0182"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "biocs": 5,
+        "correlation_rules": 2,
+        "iocs": 9,
+        "xql_queries": 5
+      },
+      "evidence": "authored"
+    },
+    "T1041": {
+      "parent": "T1041",
+      "scenarios": [
+        "SIM-AIACC-001",
+        "SIM-EDR-018",
+        "SIM-KOI-009",
+        "SIM-KOI-010",
+        "SIM-KOI-011",
+        "SIM-MP-007",
+        "SIM-MP-027",
+        "SIM-MP-028",
+        "SIM-MP-032",
+        "SIM-MP-035",
+        "SIM-NDR-005"
+      ],
+      "planes": [
+        "AI_ACCESS",
+        "ANALYTICS",
+        "EDR",
+        "KOI",
+        "NDR"
+      ],
+      "cards": [
+        "TTP-2026-0007",
+        "TTP-2026-0068",
+        "TTP-2026-0131",
+        "TTP-2026-0186",
+        "TTP-2026-0187",
+        "TTP-2026-0191",
+        "TTP-2026-0194",
+        "TTP-2026-0197",
+        "TTP-2026-0201",
+        "TTP-2026-0202"
+      ],
+      "detections": {
+        "abiocs": 18,
+        "analytics_modules": 16,
+        "biocs": 32,
+        "correlation_rules": 12,
+        "iocs": 49,
+        "xql_queries": 42
+      },
+      "evidence": "authored"
+    },
+    "T1046": {
+      "parent": "T1046",
+      "scenarios": [
+        "SIM-CDR-007",
+        "SIM-CDR-009",
+        "SIM-EDR-005",
+        "SIM-EDR-010",
+        "SIM-EDR-021",
+        "SIM-MP-019",
+        "SIM-MP-036",
+        "SIM-NDR-004"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR",
+        "EDR",
+        "NDR"
+      ],
+      "cards": [
+        "TTP-2026-0036",
+        "TTP-2026-0053",
+        "TTP-2026-0076",
+        "TTP-2026-0080",
+        "TTP-2026-0096",
+        "TTP-2026-0140",
+        "TTP-2026-0144",
+        "TTP-2026-0195"
+      ],
+      "detections": {
+        "abiocs": 9,
+        "analytics_modules": 13,
+        "biocs": 20,
+        "correlation_rules": 10,
+        "iocs": 8,
+        "xql_queries": 29
+      },
+      "evidence": "authored"
+    },
+    "T1047": {
+      "parent": "T1047",
+      "scenarios": [
+        "SIM-MP-011"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0120"
+      ],
+      "detections": {
+        "analytics_modules": 1,
+        "biocs": 4,
+        "correlation_rules": 1,
+        "iocs": 3,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1048": {
+      "parent": "T1048",
+      "scenarios": [
+        "SIM-DLP-004",
+        "SIM-EDR-027",
+        "SIM-MP-012",
+        "SIM-MP-031",
+        "SIM-NDR-012"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "DLP",
+        "EDR",
+        "NDR"
+      ],
+      "cards": [
+        "TTP-2026-0102",
+        "TTP-2026-0122",
+        "TTP-2026-0167",
+        "TTP-2026-0180",
+        "TTP-2026-0190",
+        "TTP-2026-0553"
+      ],
+      "detections": {
+        "abiocs": 6,
+        "analytics_modules": 7,
+        "biocs": 11,
+        "correlation_rules": 6,
+        "iocs": 16,
+        "xql_queries": 20
+      },
+      "evidence": "authored"
+    },
+    "T1048.003": {
+      "parent": "T1048",
+      "scenarios": [
+        "SIM-EDR-009",
+        "SIM-MP-003",
+        "SIM-NDR-002",
+        "SIM-NDR-006",
+        "SIM-NDR-009",
+        "SIM-TIM-003"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR",
+        "NDR",
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0005",
+        "TTP-2026-0048",
+        "TTP-2026-0051",
+        "TTP-2026-0061",
+        "TTP-2026-0108"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 12,
+        "biocs": 9,
+        "correlation_rules": 7,
+        "iocs": 13,
+        "xql_queries": 18
+      },
+      "evidence": "authored"
+    },
+    "T1052.001": {
+      "parent": "T1052",
+      "scenarios": [
+        "SIM-DLP-001"
+      ],
+      "planes": [
+        "DLP"
+      ],
+      "cards": [
+        "TTP-2026-0177"
+      ],
+      "detections": {
+        "biocs": 2,
+        "correlation_rules": 1,
+        "xql_queries": 1
+      },
+      "evidence": "authored"
+    },
+    "T1053.003": {
+      "parent": "T1053",
+      "scenarios": [
+        "SIM-CDR-006",
+        "SIM-EDR-003",
+        "SIM-EDR-023",
+        "SIM-MP-023",
+        "SIM-MP-024"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0024",
+        "TTP-2026-0034",
+        "TTP-2026-0074",
+        "TTP-2026-0182",
+        "TTP-2026-0183",
+        "TTP-2026-0198"
+      ],
+      "detections": {
+        "abiocs": 5,
+        "analytics_modules": 8,
+        "biocs": 34,
+        "correlation_rules": 7,
+        "iocs": 18,
+        "prevention_modules": 1,
+        "xql_queries": 24
+      },
+      "evidence": "authored"
+    },
+    "T1053.005": {
+      "parent": "T1053",
+      "scenarios": [
+        "SIM-CDR-004",
+        "SIM-EDR-021",
+        "SIM-MP-010",
+        "SIM-MP-020",
+        "SIM-MP-023"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0023",
+        "TTP-2026-0025",
+        "TTP-2026-0116",
+        "TTP-2026-0142",
+        "TTP-2026-0144",
+        "TTP-2026-0182"
+      ],
+      "detections": {
+        "abiocs": 4,
+        "analytics_modules": 8,
+        "biocs": 31,
+        "correlation_rules": 7,
+        "iocs": 22,
+        "modeling_rules": 2,
+        "xql_queries": 18
+      },
+      "evidence": "authored"
+    },
+    "T1053.006": {
+      "parent": "T1053",
+      "scenarios": [
+        "SIM-EDR-024"
+      ],
+      "planes": [
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0199"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 1,
+        "biocs": 5,
+        "correlation_rules": 1,
+        "xql_queries": 1
+      },
+      "evidence": "authored"
+    },
+    "T1056.003": {
+      "parent": "T1056",
+      "scenarios": [],
+      "planes": [],
+      "cards": [
+        "TTP-2026-0017"
+      ],
+      "detections": {
+        "analytics_modules": 2,
+        "biocs": 1,
+        "correlation_rules": 1,
+        "iocs": 2,
+        "xql_queries": 3
+      },
+      "evidence": "authored"
+    },
+    "T1057": {
+      "parent": "T1057",
+      "scenarios": [
+        "SIM-EDR-022",
+        "SIM-EDR-026",
+        "SIM-KOI-012"
+      ],
+      "planes": [
+        "EDR",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0176",
+        "TTP-2026-0203",
+        "TTP-2026-0552"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 4,
+        "biocs": 12,
+        "correlation_rules": 3,
+        "iocs": 41,
+        "prevention_modules": 1,
+        "xql_queries": 22
+      },
+      "evidence": "authored"
+    },
+    "T1059": {
+      "parent": "T1059",
+      "scenarios": [
+        "SIM-AIRS-002",
+        "SIM-AIRS-004",
+        "SIM-APB-001",
+        "SIM-EDR-019",
+        "SIM-EDR-020",
+        "SIM-KOI-001",
+        "SIM-KOI-002",
+        "SIM-KOI-004",
+        "SIM-KOI-006",
+        "SIM-KOI-007",
+        "SIM-KOI-008",
+        "SIM-MP-019"
+      ],
+      "planes": [
+        "AIRS",
+        "ANALYTICS",
+        "EDR",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0012",
+        "TTP-2026-0013",
+        "TTP-2026-0015",
+        "TTP-2026-0042",
+        "TTP-2026-0043",
+        "TTP-2026-0095",
+        "TTP-2026-0096",
+        "TTP-2026-0104",
+        "TTP-2026-0110",
+        "TTP-2026-0126",
+        "TTP-2026-0132",
+        "TTP-2026-0135",
+        "TTP-2026-0137",
+        "TTP-2026-0138",
+        "TTP-2026-0140",
+        "TTP-2026-0170"
+      ],
+      "detections": {
+        "abiocs": 19,
+        "analytics_modules": 30,
+        "biocs": 25,
+        "correlation_rules": 16,
+        "iocs": 34,
+        "xql_queries": 51
+      },
+      "evidence": "authored"
+    },
+    "T1059.001": {
+      "parent": "T1059",
+      "scenarios": [
+        "SIM-EDR-016",
+        "SIM-EDR-017",
+        "SIM-EDR-018",
+        "SIM-MP-015",
+        "SIM-MP-021",
+        "SIM-MP-035"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0129",
+        "TTP-2026-0130",
+        "TTP-2026-0131",
+        "TTP-2026-0169",
+        "TTP-2026-0194"
+      ],
+      "detections": {
+        "abiocs": 14,
+        "analytics_modules": 7,
+        "biocs": 9,
+        "correlation_rules": 6,
+        "iocs": 6,
+        "xql_queries": 20
+      },
+      "evidence": "authored"
+    },
+    "T1059.002": {
+      "parent": "T1059",
+      "scenarios": [
+        "SIM-KOI-009"
+      ],
+      "planes": [
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0197"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 2,
+        "biocs": 3,
+        "correlation_rules": 1,
+        "iocs": 8,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1059.003": {
+      "parent": "T1059",
+      "scenarios": [
+        "SIM-EDR-016",
+        "SIM-EDR-017",
+        "SIM-NDR-011"
+      ],
+      "planes": [
+        "EDR",
+        "NDR"
+      ],
+      "cards": [
+        "TTP-2026-0115",
+        "TTP-2026-0129"
+      ],
+      "detections": {
+        "abiocs": 5,
+        "analytics_modules": 4,
+        "correlation_rules": 2,
+        "iocs": 7,
+        "xql_queries": 5
+      },
+      "evidence": "authored"
+    },
+    "T1059.004": {
+      "parent": "T1059",
+      "scenarios": [
+        "SIM-BROWSER-006",
+        "SIM-EDR-002",
+        "SIM-EDR-007",
+        "SIM-EDR-010",
+        "SIM-EDR-022",
+        "SIM-EDR-026",
+        "SIM-KOI-011",
+        "SIM-KOI-012",
+        "SIM-MP-001",
+        "SIM-MP-004",
+        "SIM-MP-005",
+        "SIM-MP-008",
+        "SIM-MP-017",
+        "SIM-MP-024",
+        "SIM-MP-032",
+        "SIM-MP-035",
+        "SIM-MP-037"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "BROWSER",
+        "EDR",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0006",
+        "TTP-2026-0022",
+        "TTP-2026-0026",
+        "TTP-2026-0033",
+        "TTP-2026-0047",
+        "TTP-2026-0049",
+        "TTP-2026-0060",
+        "TTP-2026-0114",
+        "TTP-2026-0136",
+        "TTP-2026-0176",
+        "TTP-2026-0183",
+        "TTP-2026-0191",
+        "TTP-2026-0194",
+        "TTP-2026-0196",
+        "TTP-2026-0202",
+        "TTP-2026-0203",
+        "TTP-2026-0552"
+      ],
+      "detections": {
+        "abiocs": 19,
+        "analytics_modules": 31,
+        "biocs": 79,
+        "correlation_rules": 23,
+        "iocs": 92,
+        "prevention_modules": 1,
+        "xql_queries": 77
+      },
+      "evidence": "authored"
+    },
+    "T1059.005": {
+      "parent": "T1059",
+      "scenarios": [
+        "SIM-MP-035"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0194"
+      ],
+      "detections": {
+        "abiocs": 4,
+        "analytics_modules": 1,
+        "biocs": 7,
+        "correlation_rules": 2,
+        "iocs": 2,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1059.006": {
+      "parent": "T1059",
+      "scenarios": [
+        "SIM-EDR-002",
+        "SIM-KOI-003",
+        "SIM-KOI-012",
+        "SIM-MP-027",
+        "SIM-MP-037"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0033",
+        "TTP-2026-0042",
+        "TTP-2026-0044",
+        "TTP-2026-0186",
+        "TTP-2026-0196",
+        "TTP-2026-0203"
+      ],
+      "detections": {
+        "abiocs": 3,
+        "analytics_modules": 8,
+        "biocs": 21,
+        "correlation_rules": 6,
+        "iocs": 44,
+        "prevention_modules": 1,
+        "xql_queries": 30
+      },
+      "evidence": "authored"
+    },
+    "T1059.007": {
+      "parent": "T1059",
+      "scenarios": [
+        "SIM-KOI-010",
+        "SIM-MP-028"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0187",
+        "TTP-2026-0201",
+        "TTP-2026-0203"
+      ],
+      "detections": {
+        "abiocs": 4,
+        "analytics_modules": 4,
+        "biocs": 10,
+        "correlation_rules": 4,
+        "iocs": 50,
+        "prevention_modules": 1,
+        "xql_queries": 21
+      },
+      "evidence": "authored"
+    },
+    "T1068": {
+      "parent": "T1068",
+      "scenarios": [
+        "SIM-EDR-021",
+        "SIM-EDR-028",
+        "SIM-ITDR-007",
+        "SIM-MP-012",
+        "SIM-MP-033"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0078",
+        "TTP-2026-0122",
+        "TTP-2026-0144",
+        "TTP-2026-0192",
+        "TTP-2026-0554"
+      ],
+      "detections": {
+        "abiocs": 4,
+        "analytics_modules": 9,
+        "biocs": 16,
+        "correlation_rules": 6,
+        "iocs": 14,
+        "xql_queries": 19
+      },
+      "evidence": "authored"
+    },
+    "T1069.003": {
+      "parent": "T1069",
+      "scenarios": [
+        "SIM-MP-014"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0124"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 2,
+        "biocs": 2,
+        "correlation_rules": 1,
+        "iocs": 1,
+        "xql_queries": 3
+      },
+      "evidence": "authored"
+    },
+    "T1070": {
+      "parent": "T1070",
+      "scenarios": [
+        "SIM-CLOUD-007"
+      ],
+      "planes": [
+        "CLOUD_APP"
+      ],
+      "cards": [
+        "TTP-2026-0152"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 2,
+        "correlation_rules": 1,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1070.001": {
+      "parent": "T1070",
+      "scenarios": [
+        "SIM-MP-031"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0190"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 1,
+        "biocs": 7,
+        "correlation_rules": 1,
+        "iocs": 9,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1070.002": {
+      "parent": "T1070",
+      "scenarios": [
+        "SIM-EDR-004",
+        "SIM-EDR-025",
+        "SIM-MP-024",
+        "SIM-MP-031",
+        "SIM-MP-033"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0035",
+        "TTP-2026-0183",
+        "TTP-2026-0190",
+        "TTP-2026-0192",
+        "TTP-2026-0200"
+      ],
+      "detections": {
+        "abiocs": 8,
+        "analytics_modules": 6,
+        "biocs": 30,
+        "correlation_rules": 6,
+        "iocs": 32,
+        "prevention_modules": 1,
+        "xql_queries": 15
+      },
+      "evidence": "authored"
+    },
+    "T1070.003": {
+      "parent": "T1070",
+      "scenarios": [
+        "SIM-MP-024",
+        "SIM-MP-033"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0035",
+        "TTP-2026-0183",
+        "TTP-2026-0192"
+      ],
+      "detections": {
+        "abiocs": 5,
+        "analytics_modules": 4,
+        "biocs": 20,
+        "correlation_rules": 4,
+        "iocs": 13,
+        "xql_queries": 10
+      },
+      "evidence": "authored"
+    },
+    "T1070.004": {
+      "parent": "T1070",
+      "scenarios": [
+        "SIM-CLOUD-006",
+        "SIM-EDR-027",
+        "SIM-EDR-029",
+        "SIM-KOI-012",
+        "SIM-MP-010",
+        "SIM-MP-026",
+        "SIM-MP-027",
+        "SIM-MP-032"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CLOUD_APP",
+        "EDR",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0111",
+        "TTP-2026-0116",
+        "TTP-2026-0185",
+        "TTP-2026-0186",
+        "TTP-2026-0191",
+        "TTP-2026-0203",
+        "TTP-2026-0553",
+        "TTP-2026-0555"
+      ],
+      "detections": {
+        "abiocs": 11,
+        "analytics_modules": 9,
+        "biocs": 22,
+        "correlation_rules": 8,
+        "iocs": 66,
+        "modeling_rules": 2,
+        "prevention_modules": 1,
+        "xql_queries": 41
+      },
+      "evidence": "authored"
+    },
+    "T1070.006": {
+      "parent": "T1070",
+      "scenarios": [
+        "SIM-EDR-004",
+        "SIM-EDR-014",
+        "SIM-EDR-023",
+        "SIM-MP-011",
+        "SIM-MP-024",
+        "SIM-MP-033"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0035",
+        "TTP-2026-0119",
+        "TTP-2026-0120",
+        "TTP-2026-0183",
+        "TTP-2026-0192",
+        "TTP-2026-0198"
+      ],
+      "detections": {
+        "abiocs": 6,
+        "analytics_modules": 7,
+        "biocs": 32,
+        "correlation_rules": 7,
+        "iocs": 24,
+        "prevention_modules": 1,
+        "xql_queries": 17
+      },
+      "evidence": "authored"
+    },
+    "T1071": {
+      "parent": "T1071",
+      "scenarios": [
+        "SIM-CDR-014",
+        "SIM-NDR-006"
+      ],
+      "planes": [
+        "CDR",
+        "NDR"
+      ],
+      "cards": [
+        "TTP-2026-0061",
+        "TTP-2026-0087",
+        "TTP-2026-0101",
+        "TTP-2026-0102",
+        "TTP-2026-0104",
+        "TTP-2026-0122"
+      ],
+      "detections": {
+        "abiocs": 8,
+        "analytics_modules": 10,
+        "biocs": 3,
+        "correlation_rules": 6,
+        "iocs": 8,
+        "xql_queries": 15
+      },
+      "evidence": "authored"
+    },
+    "T1071.001": {
+      "parent": "T1071",
+      "scenarios": [
+        "SIM-CDR-005",
+        "SIM-EDR-002",
+        "SIM-EDR-014",
+        "SIM-MP-001",
+        "SIM-MP-005",
+        "SIM-MP-006",
+        "SIM-MP-007",
+        "SIM-MP-008",
+        "SIM-MP-011",
+        "SIM-MP-012",
+        "SIM-MP-014",
+        "SIM-MP-023",
+        "SIM-MP-024",
+        "SIM-MP-026",
+        "SIM-MP-027",
+        "SIM-MP-029",
+        "SIM-MP-030",
+        "SIM-MP-032",
+        "SIM-NDR-001",
+        "SIM-NDR-008",
+        "SIM-NDR-010",
+        "SIM-NDR-011",
+        "SIM-NDR-012",
+        "SIM-TIM-001",
+        "SIM-TIM-004",
+        "SIM-TIM-005",
+        "SIM-TIM-007",
+        "SIM-TIM-008"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR",
+        "EDR",
+        "NDR",
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0026",
+        "TTP-2026-0033",
+        "TTP-2026-0047",
+        "TTP-2026-0050",
+        "TTP-2026-0060",
+        "TTP-2026-0067",
+        "TTP-2026-0086",
+        "TTP-2026-0106",
+        "TTP-2026-0115",
+        "TTP-2026-0119",
+        "TTP-2026-0120",
+        "TTP-2026-0124",
+        "TTP-2026-0146",
+        "TTP-2026-0149",
+        "TTP-2026-0167",
+        "TTP-2026-0168",
+        "TTP-2026-0174",
+        "TTP-2026-0182",
+        "TTP-2026-0183",
+        "TTP-2026-0185",
+        "TTP-2026-0186",
+        "TTP-2026-0188",
+        "TTP-2026-0189",
+        "TTP-2026-0191",
+        "TTP-2026-0194",
+        "TTP-2026-0203"
+      ],
+      "detections": {
+        "abiocs": 28,
+        "analytics_modules": 41,
+        "biocs": 91,
+        "correlation_rules": 31,
+        "iocs": 127,
+        "modeling_rules": 2,
+        "prevention_modules": 1,
+        "xql_queries": 98
+      },
+      "evidence": "authored"
+    },
+    "T1071.004": {
+      "parent": "T1071",
+      "scenarios": [
+        "SIM-MP-023",
+        "SIM-MP-032",
+        "SIM-MP-033",
+        "SIM-NDR-009",
+        "SIM-TIM-003"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "NDR",
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0108",
+        "TTP-2026-0182",
+        "TTP-2026-0191",
+        "TTP-2026-0192"
+      ],
+      "detections": {
+        "abiocs": 7,
+        "analytics_modules": 3,
+        "biocs": 20,
+        "correlation_rules": 6,
+        "iocs": 31,
+        "xql_queries": 12
+      },
+      "evidence": "authored"
+    },
+    "T1074": {
+      "parent": "T1074",
+      "scenarios": [],
+      "planes": [],
+      "cards": [
+        "TTP-2026-0098"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 1,
+        "correlation_rules": 1,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1074.001": {
+      "parent": "T1074",
+      "scenarios": [
+        "SIM-DLP-001",
+        "SIM-DLP-002",
+        "SIM-DLP-003",
+        "SIM-DLP-004",
+        "SIM-EDR-009",
+        "SIM-EDR-012",
+        "SIM-EDR-027",
+        "SIM-KOI-009",
+        "SIM-KOI-010",
+        "SIM-KOI-011",
+        "SIM-MP-003",
+        "SIM-MP-022"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "DLP",
+        "EDR",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0005",
+        "TTP-2026-0048",
+        "TTP-2026-0171",
+        "TTP-2026-0177",
+        "TTP-2026-0178",
+        "TTP-2026-0179",
+        "TTP-2026-0180",
+        "TTP-2026-0197",
+        "TTP-2026-0201",
+        "TTP-2026-0202",
+        "TTP-2026-0553"
+      ],
+      "detections": {
+        "abiocs": 7,
+        "analytics_modules": 15,
+        "biocs": 22,
+        "correlation_rules": 13,
+        "iocs": 30,
+        "xql_queries": 43
+      },
+      "evidence": "authored"
+    },
+    "T1078": {
+      "parent": "T1078",
+      "scenarios": [
+        "SIM-APB-001",
+        "SIM-CDR-014",
+        "SIM-EDR-018",
+        "SIM-ITDR-007",
+        "SIM-ITDR-009",
+        "SIM-ITDR-012",
+        "SIM-ITDR-015",
+        "SIM-KOI-008",
+        "SIM-MP-005",
+        "SIM-MP-013",
+        "SIM-MP-015",
+        "SIM-MP-020",
+        "SIM-MP-021",
+        "SIM-MP-030",
+        "SIM-MP-031",
+        "SIM-MP-035"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR",
+        "EDR",
+        "ITDR",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0060",
+        "TTP-2026-0078",
+        "TTP-2026-0087",
+        "TTP-2026-0096",
+        "TTP-2026-0099",
+        "TTP-2026-0100",
+        "TTP-2026-0103",
+        "TTP-2026-0104",
+        "TTP-2026-0118",
+        "TTP-2026-0123",
+        "TTP-2026-0131",
+        "TTP-2026-0132",
+        "TTP-2026-0138",
+        "TTP-2026-0141",
+        "TTP-2026-0142",
+        "TTP-2026-0170",
+        "TTP-2026-0189",
+        "TTP-2026-0190",
+        "TTP-2026-0194"
+      ],
+      "detections": {
+        "abiocs": 36,
+        "analytics_modules": 30,
+        "biocs": 50,
+        "correlation_rules": 20,
+        "iocs": 43,
+        "xql_queries": 53
+      },
+      "evidence": "authored"
+    },
+    "T1078.002": {
+      "parent": "T1078",
+      "scenarios": [
+        "SIM-ITDR-013",
+        "SIM-ITDR-017"
+      ],
+      "planes": [
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0127",
+        "TTP-2026-0145"
+      ],
+      "detections": {
+        "abiocs": 3,
+        "analytics_modules": 2,
+        "biocs": 5,
+        "correlation_rules": 2,
+        "xql_queries": 5
+      },
+      "evidence": "authored"
+    },
+    "T1078.003": {
+      "parent": "T1078",
+      "scenarios": [
+        "SIM-EDR-010"
+      ],
+      "planes": [
+        "EDR"
+      ],
+      "cards": [],
+      "detections": {},
+      "evidence": "authored"
+    },
+    "T1078.004": {
+      "parent": "T1078",
+      "scenarios": [
+        "SIM-AIACC-006",
+        "SIM-CDR-008",
+        "SIM-CDR-016",
+        "SIM-CDR-017",
+        "SIM-CDR-018",
+        "SIM-CDR-022",
+        "SIM-CDR-023",
+        "SIM-CDR-025",
+        "SIM-CDR-028",
+        "SIM-CLOUD-002",
+        "SIM-CLOUD-005",
+        "SIM-ITDR-001",
+        "SIM-ITDR-004",
+        "SIM-ITDR-008",
+        "SIM-ITDR-009",
+        "SIM-ITDR-010",
+        "SIM-ITDR-011",
+        "SIM-ITDR-014",
+        "SIM-ITDR-016",
+        "SIM-ITDR-018",
+        "SIM-MP-004",
+        "SIM-MP-008",
+        "SIM-MP-009",
+        "SIM-MP-014",
+        "SIM-MP-015",
+        "SIM-MP-016",
+        "SIM-MP-017",
+        "SIM-MP-021",
+        "SIM-MP-028",
+        "SIM-MP-034",
+        "SIM-MP-038"
+      ],
+      "planes": [
+        "AI_ACCESS",
+        "ANALYTICS",
+        "CDR",
+        "CLOUD_APP",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0001",
+        "TTP-2026-0003",
+        "TTP-2026-0028",
+        "TTP-2026-0031",
+        "TTP-2026-0037",
+        "TTP-2026-0040",
+        "TTP-2026-0049",
+        "TTP-2026-0107",
+        "TTP-2026-0112",
+        "TTP-2026-0113",
+        "TTP-2026-0117",
+        "TTP-2026-0124",
+        "TTP-2026-0130",
+        "TTP-2026-0133",
+        "TTP-2026-0134",
+        "TTP-2026-0136",
+        "TTP-2026-0143",
+        "TTP-2026-0157",
+        "TTP-2026-0158",
+        "TTP-2026-0160",
+        "TTP-2026-0162",
+        "TTP-2026-0169",
+        "TTP-2026-0173",
+        "TTP-2026-0187",
+        "TTP-2026-0193",
+        "TTP-2026-0551"
+      ],
+      "detections": {
+        "abiocs": 38,
+        "analytics_modules": 42,
+        "biocs": 29,
+        "correlation_rules": 32,
+        "iocs": 44,
+        "xql_queries": 90
+      },
+      "evidence": "authored"
+    },
+    "T1082": {
+      "parent": "T1082",
+      "scenarios": [
+        "SIM-AIRS-003",
+        "SIM-CDR-001",
+        "SIM-EDR-022",
+        "SIM-EDR-026",
+        "SIM-KOI-012",
+        "SIM-MP-023",
+        "SIM-MP-027",
+        "SIM-MP-032",
+        "SIM-MP-037"
+      ],
+      "planes": [
+        "AIRS",
+        "ANALYTICS",
+        "CDR",
+        "EDR",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0014",
+        "TTP-2026-0022",
+        "TTP-2026-0176",
+        "TTP-2026-0182",
+        "TTP-2026-0186",
+        "TTP-2026-0191",
+        "TTP-2026-0196",
+        "TTP-2026-0203",
+        "TTP-2026-0552"
+      ],
+      "detections": {
+        "abiocs": 7,
+        "analytics_modules": 10,
+        "biocs": 44,
+        "correlation_rules": 10,
+        "iocs": 65,
+        "prevention_modules": 1,
+        "xql_queries": 44
+      },
+      "evidence": "authored"
+    },
+    "T1083": {
+      "parent": "T1083",
+      "scenarios": [
+        "SIM-EDR-008",
+        "SIM-EDR-011",
+        "SIM-EDR-022",
+        "SIM-EDR-025",
+        "SIM-KOI-012",
+        "SIM-MP-022"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0024",
+        "TTP-2026-0073",
+        "TTP-2026-0097",
+        "TTP-2026-0171",
+        "TTP-2026-0176",
+        "TTP-2026-0200",
+        "TTP-2026-0203"
+      ],
+      "detections": {
+        "abiocs": 6,
+        "analytics_modules": 11,
+        "biocs": 29,
+        "correlation_rules": 7,
+        "iocs": 54,
+        "prevention_modules": 2,
+        "xql_queries": 32
+      },
+      "evidence": "authored"
+    },
+    "T1087": {
+      "parent": "T1087",
+      "scenarios": [
+        "SIM-MP-037"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0196"
+      ],
+      "detections": {
+        "biocs": 5,
+        "correlation_rules": 1,
+        "xql_queries": 3
+      },
+      "evidence": "authored"
+    },
+    "T1087.001": {
+      "parent": "T1087",
+      "scenarios": [],
+      "planes": [],
+      "cards": [
+        "TTP-2026-0032"
+      ],
+      "detections": {
+        "analytics_modules": 2,
+        "biocs": 4,
+        "correlation_rules": 1,
+        "iocs": 3,
+        "xql_queries": 5
+      },
+      "evidence": "authored"
+    },
+    "T1087.002": {
+      "parent": "T1087",
+      "scenarios": [
+        "SIM-ITDR-006",
+        "SIM-ITDR-015",
+        "SIM-ITDR-017",
+        "SIM-MP-013"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0075",
+        "TTP-2026-0123",
+        "TTP-2026-0141",
+        "TTP-2026-0145"
+      ],
+      "detections": {
+        "abiocs": 9,
+        "analytics_modules": 8,
+        "biocs": 12,
+        "correlation_rules": 4,
+        "iocs": 8,
+        "xql_queries": 13
+      },
+      "evidence": "authored"
+    },
+    "T1087.004": {
+      "parent": "T1087",
+      "scenarios": [
+        "SIM-CDR-021",
+        "SIM-ITDR-014",
+        "SIM-MP-014"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0124",
+        "TTP-2026-0133",
+        "TTP-2026-0156"
+      ],
+      "detections": {
+        "abiocs": 7,
+        "analytics_modules": 5,
+        "biocs": 3,
+        "correlation_rules": 3,
+        "iocs": 1,
+        "xql_queries": 8
+      },
+      "evidence": "authored"
+    },
+    "T1090": {
+      "parent": "T1090",
+      "scenarios": [
+        "SIM-AIACC-005",
+        "SIM-CLOUD-004",
+        "SIM-MP-024",
+        "SIM-MP-025",
+        "SIM-MP-029",
+        "SIM-MP-035"
+      ],
+      "planes": [
+        "AI_ACCESS",
+        "ANALYTICS",
+        "CLOUD_APP"
+      ],
+      "cards": [
+        "TTP-2026-0011",
+        "TTP-2026-0030",
+        "TTP-2026-0183",
+        "TTP-2026-0184",
+        "TTP-2026-0188",
+        "TTP-2026-0194"
+      ],
+      "detections": {
+        "abiocs": 11,
+        "analytics_modules": 8,
+        "biocs": 26,
+        "correlation_rules": 7,
+        "iocs": 34,
+        "xql_queries": 28
+      },
+      "evidence": "authored"
+    },
+    "T1095": {
+      "parent": "T1095",
+      "scenarios": [
+        "SIM-MP-023",
+        "SIM-MP-033",
+        "SIM-NDR-010"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "NDR"
+      ],
+      "cards": [
+        "TTP-2026-0106",
+        "TTP-2026-0182",
+        "TTP-2026-0192"
+      ],
+      "detections": {
+        "abiocs": 3,
+        "analytics_modules": 1,
+        "biocs": 13,
+        "correlation_rules": 5,
+        "iocs": 16,
+        "modeling_rules": 2,
+        "xql_queries": 8
+      },
+      "evidence": "authored"
+    },
+    "T1098": {
+      "parent": "T1098",
+      "scenarios": [
+        "SIM-CLOUD-002",
+        "SIM-ITDR-007",
+        "SIM-ITDR-013",
+        "SIM-ITDR-016",
+        "SIM-MP-032"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CLOUD_APP",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0078",
+        "TTP-2026-0100",
+        "TTP-2026-0127",
+        "TTP-2026-0143",
+        "TTP-2026-0191"
+      ],
+      "detections": {
+        "abiocs": 8,
+        "analytics_modules": 9,
+        "biocs": 14,
+        "correlation_rules": 6,
+        "iocs": 6,
+        "xql_queries": 16
+      },
+      "evidence": "authored"
+    },
+    "T1098.001": {
+      "parent": "T1098",
+      "scenarios": [
+        "SIM-CDR-018"
+      ],
+      "planes": [
+        "CDR"
+      ],
+      "cards": [
+        "TTP-2026-0117"
+      ],
+      "detections": {
+        "analytics_modules": 2,
+        "biocs": 3,
+        "correlation_rules": 2,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1098.003": {
+      "parent": "T1098",
+      "scenarios": [
+        "SIM-CDR-017",
+        "SIM-ITDR-010"
+      ],
+      "planes": [
+        "CDR",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0028",
+        "TTP-2026-0112"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 3,
+        "biocs": 2,
+        "correlation_rules": 2,
+        "iocs": 20,
+        "xql_queries": 5
+      },
+      "evidence": "authored"
+    },
+    "T1098.004": {
+      "parent": "T1098",
+      "scenarios": [
+        "SIM-EDR-003",
+        "SIM-EDR-024"
+      ],
+      "planes": [
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0034",
+        "TTP-2026-0199"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 3,
+        "biocs": 10,
+        "correlation_rules": 2,
+        "xql_queries": 6
+      },
+      "evidence": "authored"
+    },
+    "T1098.005": {
+      "parent": "T1098",
+      "scenarios": [
+        "SIM-ITDR-014",
+        "SIM-MP-038"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0133",
+        "TTP-2026-0551"
+      ],
+      "detections": {
+        "abiocs": 4,
+        "analytics_modules": 1,
+        "biocs": 1,
+        "correlation_rules": 3,
+        "xql_queries": 13
+      },
+      "evidence": "authored"
+    },
+    "T1102": {
+      "parent": "T1102",
+      "scenarios": [
+        "SIM-MP-023",
+        "SIM-MP-026"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0182",
+        "TTP-2026-0185"
+      ],
+      "detections": {
+        "abiocs": 4,
+        "analytics_modules": 1,
+        "biocs": 10,
+        "correlation_rules": 3,
+        "iocs": 16,
+        "xql_queries": 6
+      },
+      "evidence": "authored"
+    },
+    "T1102.002": {
+      "parent": "T1102",
+      "scenarios": [
+        "SIM-MP-025",
+        "SIM-NDR-011"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "NDR"
+      ],
+      "cards": [
+        "TTP-2026-0115",
+        "TTP-2026-0184"
+      ],
+      "detections": {
+        "abiocs": 4,
+        "analytics_modules": 4,
+        "biocs": 6,
+        "correlation_rules": 2,
+        "iocs": 15,
+        "xql_queries": 7
+      },
+      "evidence": "authored"
+    },
+    "T1105": {
+      "parent": "T1105",
+      "scenarios": [
+        "SIM-CDR-002",
+        "SIM-CDR-005",
+        "SIM-EDR-016",
+        "SIM-EDR-023",
+        "SIM-KOI-011",
+        "SIM-KOI-012",
+        "SIM-MP-001",
+        "SIM-MP-026",
+        "SIM-MP-029",
+        "SIM-MP-032",
+        "SIM-MP-033",
+        "SIM-MP-037"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR",
+        "EDR",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0018",
+        "TTP-2026-0023",
+        "TTP-2026-0026",
+        "TTP-2026-0047",
+        "TTP-2026-0126",
+        "TTP-2026-0182",
+        "TTP-2026-0185",
+        "TTP-2026-0188",
+        "TTP-2026-0191",
+        "TTP-2026-0192",
+        "TTP-2026-0196",
+        "TTP-2026-0198",
+        "TTP-2026-0202",
+        "TTP-2026-0203"
+      ],
+      "detections": {
+        "abiocs": 16,
+        "analytics_modules": 20,
+        "biocs": 62,
+        "correlation_rules": 18,
+        "iocs": 103,
+        "prevention_modules": 2,
+        "xql_queries": 57
+      },
+      "evidence": "authored"
+    },
+    "T1106": {
+      "parent": "T1106",
+      "scenarios": [
+        "SIM-EDR-013"
+      ],
+      "planes": [
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0109"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 1,
+        "correlation_rules": 1,
+        "iocs": 1,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1110": {
+      "parent": "T1110",
+      "scenarios": [
+        "SIM-MP-019"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0099",
+        "TTP-2026-0140"
+      ],
+      "detections": {
+        "abiocs": 3,
+        "analytics_modules": 2,
+        "biocs": 3,
+        "correlation_rules": 2,
+        "iocs": 2,
+        "xql_queries": 8
+      },
+      "evidence": "authored"
+    },
+    "T1110.001": {
+      "parent": "T1110",
+      "scenarios": [
+        "SIM-ITDR-005",
+        "SIM-MP-019",
+        "SIM-MP-033",
+        "SIM-MP-035"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0041",
+        "TTP-2026-0192",
+        "TTP-2026-0194"
+      ],
+      "detections": {
+        "abiocs": 6,
+        "analytics_modules": 4,
+        "biocs": 16,
+        "correlation_rules": 5,
+        "iocs": 12,
+        "xql_queries": 8
+      },
+      "evidence": "authored"
+    },
+    "T1110.002": {
+      "parent": "T1110",
+      "scenarios": [
+        "SIM-ITDR-015"
+      ],
+      "planes": [
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0141"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 3,
+        "biocs": 5,
+        "correlation_rules": 1,
+        "iocs": 2,
+        "xql_queries": 6
+      },
+      "evidence": "authored"
+    },
+    "T1110.003": {
+      "parent": "T1110",
+      "scenarios": [
+        "SIM-ITDR-005",
+        "SIM-MP-005"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0041",
+        "TTP-2026-0060"
+      ],
+      "detections": {
+        "analytics_modules": 4,
+        "biocs": 5,
+        "correlation_rules": 2,
+        "iocs": 3,
+        "xql_queries": 7
+      },
+      "evidence": "authored"
+    },
+    "T1110.004": {
+      "parent": "T1110",
+      "scenarios": [
+        "SIM-EDR-029",
+        "SIM-ITDR-003"
+      ],
+      "planes": [
+        "EDR",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0039",
+        "TTP-2026-0555"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 4,
+        "biocs": 1,
+        "correlation_rules": 2,
+        "iocs": 3,
+        "xql_queries": 10
+      },
+      "evidence": "authored"
+    },
+    "T1113": {
+      "parent": "T1113",
+      "scenarios": [
+        "SIM-BROWSER-005"
+      ],
+      "planes": [
+        "BROWSER"
+      ],
+      "cards": [
+        "TTP-2026-0021"
+      ],
+      "detections": {
+        "analytics_modules": 2,
+        "biocs": 1,
+        "correlation_rules": 1,
+        "iocs": 3,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1114": {
+      "parent": "T1114",
+      "scenarios": [
+        "SIM-CLOUD-008"
+      ],
+      "planes": [
+        "CLOUD_APP"
+      ],
+      "cards": [
+        "TTP-2026-0164"
+      ],
+      "detections": {
+        "analytics_modules": 2,
+        "correlation_rules": 1,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1114.001": {
+      "parent": "T1114",
+      "scenarios": [
+        "SIM-MP-024"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0183"
+      ],
+      "detections": {
+        "abiocs": 3,
+        "analytics_modules": 1,
+        "biocs": 8,
+        "correlation_rules": 1,
+        "iocs": 6,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1114.002": {
+      "parent": "T1114",
+      "scenarios": [
+        "SIM-CLOUD-003",
+        "SIM-CLOUD-010",
+        "SIM-EMAIL-005"
+      ],
+      "planes": [
+        "CLOUD_APP",
+        "EMAIL"
+      ],
+      "cards": [
+        "TTP-2026-0029",
+        "TTP-2026-0147",
+        "TTP-2026-0172"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 7,
+        "biocs": 1,
+        "correlation_rules": 3,
+        "iocs": 6,
+        "xql_queries": 12
+      },
+      "evidence": "authored"
+    },
+    "T1114.003": {
+      "parent": "T1114",
+      "scenarios": [
+        "SIM-ITDR-019",
+        "SIM-MP-034"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0161",
+        "TTP-2026-0193"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 3,
+        "correlation_rules": 2,
+        "iocs": 5,
+        "xql_queries": 11
+      },
+      "evidence": "authored"
+    },
+    "T1115": {
+      "parent": "T1115",
+      "scenarios": [
+        "SIM-DLP-005"
+      ],
+      "planes": [
+        "DLP"
+      ],
+      "cards": [
+        "TTP-2026-0181"
+      ],
+      "detections": {
+        "biocs": 2,
+        "correlation_rules": 1,
+        "xql_queries": 1
+      },
+      "evidence": "authored"
+    },
+    "T1119": {
+      "parent": "T1119",
+      "scenarios": [
+        "SIM-CLOUD-006",
+        "SIM-MP-026"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CLOUD_APP"
+      ],
+      "cards": [
+        "TTP-2026-0111",
+        "TTP-2026-0185"
+      ],
+      "detections": {
+        "abiocs": 5,
+        "analytics_modules": 2,
+        "biocs": 5,
+        "correlation_rules": 2,
+        "iocs": 8,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1127": {
+      "parent": "T1127",
+      "scenarios": [
+        "SIM-MP-023",
+        "SIM-MP-025"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0182",
+        "TTP-2026-0184"
+      ],
+      "detections": {
+        "abiocs": 3,
+        "analytics_modules": 1,
+        "biocs": 11,
+        "correlation_rules": 3,
+        "iocs": 21,
+        "xql_queries": 10
+      },
+      "evidence": "authored"
+    },
+    "T1132.001": {
+      "parent": "T1132",
+      "scenarios": [],
+      "planes": [],
+      "cards": [
+        "TTP-2026-0119",
+        "TTP-2026-0203"
+      ],
+      "detections": {
+        "analytics_modules": 2,
+        "biocs": 8,
+        "correlation_rules": 2,
+        "iocs": 44,
+        "prevention_modules": 1,
+        "xql_queries": 13
+      },
+      "evidence": "authored"
+    },
+    "T1133": {
+      "parent": "T1133",
+      "scenarios": [
+        "SIM-ITDR-012",
+        "SIM-MP-036",
+        "SIM-TIM-006"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "ITDR",
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0106",
+        "TTP-2026-0116",
+        "TTP-2026-0118",
+        "TTP-2026-0150",
+        "TTP-2026-0195"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 4,
+        "biocs": 17,
+        "correlation_rules": 6,
+        "iocs": 35,
+        "modeling_rules": 4,
+        "xql_queries": 13
+      },
+      "evidence": "authored"
+    },
+    "T1134": {
+      "parent": "T1134",
+      "scenarios": [
+        "SIM-ITDR-007"
+      ],
+      "planes": [
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0078"
+      ],
+      "detections": {
+        "analytics_modules": 4,
+        "biocs": 5,
+        "correlation_rules": 1,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1135": {
+      "parent": "T1135",
+      "scenarios": [
+        "SIM-ITDR-015",
+        "SIM-MP-031",
+        "SIM-MP-036"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0141",
+        "TTP-2026-0190",
+        "TTP-2026-0195"
+      ],
+      "detections": {
+        "abiocs": 4,
+        "analytics_modules": 5,
+        "biocs": 21,
+        "correlation_rules": 4,
+        "iocs": 17,
+        "xql_queries": 11
+      },
+      "evidence": "authored"
+    },
+    "T1136.001": {
+      "parent": "T1136",
+      "scenarios": [
+        "SIM-EDR-003",
+        "SIM-EDR-024",
+        "SIM-MP-013",
+        "SIM-MP-030"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0034",
+        "TTP-2026-0123",
+        "TTP-2026-0189",
+        "TTP-2026-0199"
+      ],
+      "detections": {
+        "abiocs": 10,
+        "analytics_modules": 5,
+        "biocs": 20,
+        "correlation_rules": 4,
+        "iocs": 14,
+        "xql_queries": 9
+      },
+      "evidence": "authored"
+    },
+    "T1136.002": {
+      "parent": "T1136",
+      "scenarios": [
+        "SIM-ITDR-013"
+      ],
+      "planes": [
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0127"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 1,
+        "biocs": 1,
+        "correlation_rules": 1,
+        "xql_queries": 3
+      },
+      "evidence": "authored"
+    },
+    "T1136.003": {
+      "parent": "T1136",
+      "scenarios": [
+        "SIM-CDR-017"
+      ],
+      "planes": [
+        "CDR"
+      ],
+      "cards": [
+        "TTP-2026-0112"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 1,
+        "correlation_rules": 1,
+        "iocs": 17,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1140": {
+      "parent": "T1140",
+      "scenarios": [
+        "SIM-EDR-013",
+        "SIM-EDR-017",
+        "SIM-KOI-011",
+        "SIM-KOI-012",
+        "SIM-MP-023",
+        "SIM-MP-027"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0109",
+        "TTP-2026-0129",
+        "TTP-2026-0182",
+        "TTP-2026-0186",
+        "TTP-2026-0202",
+        "TTP-2026-0203"
+      ],
+      "detections": {
+        "abiocs": 11,
+        "analytics_modules": 6,
+        "biocs": 12,
+        "correlation_rules": 7,
+        "iocs": 68,
+        "prevention_modules": 1,
+        "xql_queries": 31
+      },
+      "evidence": "authored"
+    },
+    "T1176": {
+      "parent": "T1176",
+      "scenarios": [
+        "SIM-BROWSER-003"
+      ],
+      "planes": [
+        "BROWSER"
+      ],
+      "cards": [
+        "TTP-2026-0019",
+        "TTP-2026-0045"
+      ],
+      "detections": {
+        "analytics_modules": 4,
+        "biocs": 3,
+        "correlation_rules": 2,
+        "iocs": 4,
+        "xql_queries": 8
+      },
+      "evidence": "authored"
+    },
+    "T1189": {
+      "parent": "T1189",
+      "scenarios": [
+        "SIM-BROWSER-002",
+        "SIM-BROWSER-006"
+      ],
+      "planes": [
+        "BROWSER"
+      ],
+      "cards": [
+        "TTP-2026-0018",
+        "TTP-2026-0114"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 5,
+        "biocs": 1,
+        "correlation_rules": 2,
+        "iocs": 20,
+        "xql_queries": 6
+      },
+      "evidence": "authored"
+    },
+    "T1190": {
+      "parent": "T1190",
+      "scenarios": [
+        "SIM-ITDR-012",
+        "SIM-MP-007",
+        "SIM-MP-010",
+        "SIM-MP-017",
+        "SIM-MP-019",
+        "SIM-MP-032",
+        "SIM-MP-036",
+        "SIM-MP-037",
+        "SIM-NDR-010"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "ITDR",
+        "NDR"
+      ],
+      "cards": [
+        "TTP-2026-0106",
+        "TTP-2026-0116",
+        "TTP-2026-0118",
+        "TTP-2026-0135",
+        "TTP-2026-0136",
+        "TTP-2026-0140",
+        "TTP-2026-0191",
+        "TTP-2026-0195",
+        "TTP-2026-0196"
+      ],
+      "detections": {
+        "abiocs": 11,
+        "analytics_modules": 8,
+        "biocs": 35,
+        "correlation_rules": 10,
+        "iocs": 35,
+        "modeling_rules": 4,
+        "xql_queries": 26
+      },
+      "evidence": "authored"
+    },
+    "T1195": {
+      "parent": "T1195",
+      "scenarios": [
+        "SIM-KOI-001",
+        "SIM-KOI-004",
+        "SIM-KOI-005",
+        "SIM-KOI-008",
+        "SIM-KOI-009",
+        "SIM-KOI-010",
+        "SIM-KOI-011"
+      ],
+      "planes": [
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0042",
+        "TTP-2026-0045",
+        "TTP-2026-0046",
+        "TTP-2026-0137",
+        "TTP-2026-0197",
+        "TTP-2026-0202"
+      ],
+      "detections": {
+        "abiocs": 5,
+        "analytics_modules": 12,
+        "biocs": 12,
+        "correlation_rules": 6,
+        "iocs": 31,
+        "xql_queries": 25
+      },
+      "evidence": "authored"
+    },
+    "T1195.001": {
+      "parent": "T1195",
+      "scenarios": [
+        "SIM-KOI-012"
+      ],
+      "planes": [
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0203"
+      ],
+      "detections": {
+        "analytics_modules": 1,
+        "biocs": 3,
+        "correlation_rules": 1,
+        "iocs": 36,
+        "prevention_modules": 1,
+        "xql_queries": 11
+      },
+      "evidence": "authored"
+    },
+    "T1195.002": {
+      "parent": "T1195",
+      "scenarios": [
+        "SIM-KOI-003",
+        "SIM-KOI-010",
+        "SIM-MP-018",
+        "SIM-MP-028"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0044",
+        "TTP-2026-0111",
+        "TTP-2026-0138",
+        "TTP-2026-0187",
+        "TTP-2026-0201"
+      ],
+      "detections": {
+        "abiocs": 8,
+        "analytics_modules": 8,
+        "biocs": 12,
+        "correlation_rules": 6,
+        "iocs": 21,
+        "xql_queries": 20
+      },
+      "evidence": "authored"
+    },
+    "T1199": {
+      "parent": "T1199",
+      "scenarios": [
+        "SIM-CLOUD-006",
+        "SIM-CLOUD-007",
+        "SIM-CLOUD-010"
+      ],
+      "planes": [
+        "CLOUD_APP"
+      ],
+      "cards": [
+        "TTP-2026-0111",
+        "TTP-2026-0152",
+        "TTP-2026-0172"
+      ],
+      "detections": {
+        "abiocs": 5,
+        "analytics_modules": 5,
+        "correlation_rules": 3,
+        "iocs": 1,
+        "xql_queries": 12
+      },
+      "evidence": "authored"
+    },
+    "T1204": {
+      "parent": "T1204",
+      "scenarios": [
+        "SIM-CDR-012"
+      ],
+      "planes": [
+        "CDR"
+      ],
+      "cards": [
+        "TTP-2026-0084",
+        "TTP-2026-0110",
+        "TTP-2026-0126"
+      ],
+      "detections": {
+        "abiocs": 5,
+        "analytics_modules": 4,
+        "biocs": 3,
+        "correlation_rules": 3,
+        "iocs": 7,
+        "xql_queries": 7
+      },
+      "evidence": "authored"
+    },
+    "T1204.001": {
+      "parent": "T1204",
+      "scenarios": [
+        "SIM-BROWSER-006"
+      ],
+      "planes": [
+        "BROWSER"
+      ],
+      "cards": [
+        "TTP-2026-0114"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 2,
+        "correlation_rules": 1,
+        "iocs": 17,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1204.002": {
+      "parent": "T1204",
+      "scenarios": [
+        "SIM-EDR-017",
+        "SIM-KOI-011",
+        "SIM-MP-025",
+        "SIM-MP-027",
+        "SIM-MP-029"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0129",
+        "TTP-2026-0184",
+        "TTP-2026-0186",
+        "TTP-2026-0188",
+        "TTP-2026-0202"
+      ],
+      "detections": {
+        "abiocs": 12,
+        "analytics_modules": 6,
+        "biocs": 15,
+        "correlation_rules": 5,
+        "iocs": 45,
+        "xql_queries": 23
+      },
+      "evidence": "authored"
+    },
+    "T1204.004": {
+      "parent": "T1204",
+      "scenarios": [
+        "SIM-EDR-016"
+      ],
+      "planes": [
+        "EDR"
+      ],
+      "cards": [],
+      "detections": {},
+      "evidence": "authored"
+    },
+    "T1204.005": {
+      "parent": "T1204",
+      "scenarios": [
+        "SIM-KOI-012"
+      ],
+      "planes": [
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0203"
+      ],
+      "detections": {
+        "analytics_modules": 1,
+        "biocs": 3,
+        "correlation_rules": 1,
+        "iocs": 36,
+        "prevention_modules": 1,
+        "xql_queries": 11
+      },
+      "evidence": "authored"
+    },
+    "T1205": {
+      "parent": "T1205",
+      "scenarios": [
+        "SIM-MP-033"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0192"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 1,
+        "biocs": 7,
+        "correlation_rules": 2,
+        "iocs": 7,
+        "xql_queries": 1
+      },
+      "evidence": "authored"
+    },
+    "T1210": {
+      "parent": "T1210",
+      "scenarios": [
+        "SIM-MP-007"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [],
+      "detections": {},
+      "evidence": "authored"
+    },
+    "T1213": {
+      "parent": "T1213",
+      "scenarios": [
+        "SIM-MP-035"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0194"
+      ],
+      "detections": {
+        "abiocs": 4,
+        "analytics_modules": 1,
+        "biocs": 7,
+        "correlation_rules": 2,
+        "iocs": 2,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1213.002": {
+      "parent": "T1213",
+      "scenarios": [
+        "SIM-MP-034",
+        "SIM-MP-038"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0193",
+        "TTP-2026-0551"
+      ],
+      "detections": {
+        "analytics_modules": 1,
+        "correlation_rules": 3,
+        "iocs": 5,
+        "xql_queries": 19
+      },
+      "evidence": "authored"
+    },
+    "T1213.003": {
+      "parent": "T1213",
+      "scenarios": [
+        "SIM-CLOUD-006"
+      ],
+      "planes": [
+        "CLOUD_APP"
+      ],
+      "cards": [
+        "TTP-2026-0111"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 1,
+        "correlation_rules": 1,
+        "iocs": 1,
+        "xql_queries": 3
+      },
+      "evidence": "authored"
+    },
+    "T1218.011": {
+      "parent": "T1218",
+      "scenarios": [
+        "SIM-EDR-006"
+      ],
+      "planes": [
+        "EDR"
+      ],
+      "cards": [],
+      "detections": {},
+      "evidence": "authored"
+    },
+    "T1218.014": {
+      "parent": "T1218",
+      "scenarios": [
+        "SIM-EDR-017"
+      ],
+      "planes": [
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0129"
+      ],
+      "detections": {
+        "abiocs": 3,
+        "analytics_modules": 1,
+        "correlation_rules": 1,
+        "iocs": 4,
+        "xql_queries": 3
+      },
+      "evidence": "authored"
+    },
+    "T1219": {
+      "parent": "T1219",
+      "scenarios": [
+        "SIM-KOI-012",
+        "SIM-MP-032",
+        "SIM-MP-036"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0191",
+        "TTP-2026-0195",
+        "TTP-2026-0203"
+      ],
+      "detections": {
+        "abiocs": 4,
+        "analytics_modules": 3,
+        "biocs": 20,
+        "correlation_rules": 4,
+        "iocs": 48,
+        "prevention_modules": 1,
+        "xql_queries": 18
+      },
+      "evidence": "authored"
+    },
+    "T1222.002": {
+      "parent": "T1222",
+      "scenarios": [
+        "SIM-EDR-024",
+        "SIM-MP-037"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0196",
+        "TTP-2026-0199"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 1,
+        "biocs": 10,
+        "correlation_rules": 2,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1484": {
+      "parent": "T1484",
+      "scenarios": [
+        "SIM-ITDR-010"
+      ],
+      "planes": [
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0100"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 1,
+        "correlation_rules": 1,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1484.002": {
+      "parent": "T1484",
+      "scenarios": [
+        "SIM-MP-016"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0134"
+      ],
+      "detections": {
+        "abiocs": 3,
+        "analytics_modules": 1,
+        "biocs": 1,
+        "correlation_rules": 1,
+        "xql_queries": 3
+      },
+      "evidence": "authored"
+    },
+    "T1485": {
+      "parent": "T1485",
+      "scenarios": [
+        "SIM-CDR-030",
+        "SIM-EDR-021",
+        "SIM-ITDR-011",
+        "SIM-MP-018"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR",
+        "EDR",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0107",
+        "TTP-2026-0137",
+        "TTP-2026-0144",
+        "TTP-2026-0550"
+      ],
+      "detections": {
+        "abiocs": 6,
+        "analytics_modules": 13,
+        "biocs": 5,
+        "correlation_rules": 4,
+        "iocs": 7,
+        "xql_queries": 16
+      },
+      "evidence": "authored"
+    },
+    "T1486": {
+      "parent": "T1486",
+      "scenarios": [
+        "SIM-CDR-005",
+        "SIM-CDR-010",
+        "SIM-EDR-007",
+        "SIM-EDR-008",
+        "SIM-EDR-011",
+        "SIM-EDR-019",
+        "SIM-EDR-025",
+        "SIM-MP-020",
+        "SIM-MP-030",
+        "SIM-MP-031"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0006",
+        "TTP-2026-0026",
+        "TTP-2026-0073",
+        "TTP-2026-0082",
+        "TTP-2026-0097",
+        "TTP-2026-0132",
+        "TTP-2026-0142",
+        "TTP-2026-0189",
+        "TTP-2026-0190",
+        "TTP-2026-0200"
+      ],
+      "detections": {
+        "abiocs": 10,
+        "analytics_modules": 18,
+        "biocs": 44,
+        "correlation_rules": 11,
+        "iocs": 36,
+        "prevention_modules": 1,
+        "xql_queries": 26
+      },
+      "evidence": "authored"
+    },
+    "T1489": {
+      "parent": "T1489",
+      "scenarios": [
+        "SIM-MP-031"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0190"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 1,
+        "biocs": 7,
+        "correlation_rules": 1,
+        "iocs": 9,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1490": {
+      "parent": "T1490",
+      "scenarios": [
+        "SIM-EDR-007",
+        "SIM-EDR-008",
+        "SIM-EDR-011",
+        "SIM-EDR-021",
+        "SIM-EDR-025",
+        "SIM-MP-031"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0006",
+        "TTP-2026-0073",
+        "TTP-2026-0097",
+        "TTP-2026-0144",
+        "TTP-2026-0190",
+        "TTP-2026-0200"
+      ],
+      "detections": {
+        "abiocs": 7,
+        "analytics_modules": 10,
+        "biocs": 19,
+        "correlation_rules": 7,
+        "iocs": 22,
+        "prevention_modules": 1,
+        "xql_queries": 17
+      },
+      "evidence": "authored"
+    },
+    "T1496": {
+      "parent": "T1496",
+      "scenarios": [
+        "SIM-AIACC-006",
+        "SIM-CDR-002",
+        "SIM-CDR-013",
+        "SIM-CDR-014",
+        "SIM-CDR-024",
+        "SIM-KOI-007",
+        "SIM-NDR-003"
+      ],
+      "planes": [
+        "AI_ACCESS",
+        "CDR",
+        "KOI",
+        "NDR"
+      ],
+      "cards": [
+        "TTP-2026-0023",
+        "TTP-2026-0052",
+        "TTP-2026-0085",
+        "TTP-2026-0087",
+        "TTP-2026-0110",
+        "TTP-2026-0159",
+        "TTP-2026-0173"
+      ],
+      "detections": {
+        "abiocs": 7,
+        "analytics_modules": 10,
+        "biocs": 11,
+        "correlation_rules": 7,
+        "iocs": 8,
+        "xql_queries": 17
+      },
+      "evidence": "authored"
+    },
+    "T1497.001": {
+      "parent": "T1497",
+      "scenarios": [
+        "SIM-MP-029"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0188"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 1,
+        "biocs": 5,
+        "correlation_rules": 1,
+        "iocs": 11,
+        "xql_queries": 5
+      },
+      "evidence": "authored"
+    },
+    "T1499": {
+      "parent": "T1499",
+      "scenarios": [
+        "SIM-AIRS-005"
+      ],
+      "planes": [
+        "AIRS"
+      ],
+      "cards": [
+        "TTP-2026-0016"
+      ],
+      "detections": {
+        "analytics_modules": 3,
+        "correlation_rules": 1,
+        "iocs": 2,
+        "xql_queries": 5
+      },
+      "evidence": "authored"
+    },
+    "T1499.003": {
+      "parent": "T1499",
+      "scenarios": [],
+      "planes": [],
+      "cards": [
+        "TTP-2026-0016"
+      ],
+      "detections": {
+        "analytics_modules": 3,
+        "correlation_rules": 1,
+        "iocs": 2,
+        "xql_queries": 5
+      },
+      "evidence": "authored"
+    },
+    "T1505.003": {
+      "parent": "T1505",
+      "scenarios": [
+        "SIM-CDR-027",
+        "SIM-EDR-014",
+        "SIM-EDR-020",
+        "SIM-MP-011",
+        "SIM-MP-023",
+        "SIM-MP-024",
+        "SIM-MP-032"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0119",
+        "TTP-2026-0120",
+        "TTP-2026-0135",
+        "TTP-2026-0182",
+        "TTP-2026-0183",
+        "TTP-2026-0191"
+      ],
+      "detections": {
+        "abiocs": 7,
+        "analytics_modules": 5,
+        "biocs": 33,
+        "correlation_rules": 7,
+        "iocs": 33,
+        "xql_queries": 19
+      },
+      "evidence": "authored"
+    },
+    "T1518": {
+      "parent": "T1518",
+      "scenarios": [
+        "SIM-EDR-028"
+      ],
+      "planes": [
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0554"
+      ],
+      "detections": {
+        "analytics_modules": 1,
+        "correlation_rules": 1,
+        "xql_queries": 8
+      },
+      "evidence": "authored"
+    },
+    "T1518.001": {
+      "parent": "T1518",
+      "scenarios": [
+        "SIM-EDR-017",
+        "SIM-EDR-022",
+        "SIM-MP-024",
+        "SIM-MP-029"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0129",
+        "TTP-2026-0176",
+        "TTP-2026-0183",
+        "TTP-2026-0188"
+      ],
+      "detections": {
+        "abiocs": 8,
+        "analytics_modules": 5,
+        "biocs": 22,
+        "correlation_rules": 4,
+        "iocs": 26,
+        "xql_queries": 16
+      },
+      "evidence": "authored"
+    },
+    "T1526": {
+      "parent": "T1526",
+      "scenarios": [
+        "SIM-CDR-007",
+        "SIM-CDR-017",
+        "SIM-CLOUD-009",
+        "SIM-MP-009",
+        "SIM-MP-014"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR",
+        "CLOUD_APP"
+      ],
+      "cards": [
+        "TTP-2026-0076",
+        "TTP-2026-0112",
+        "TTP-2026-0113",
+        "TTP-2026-0124",
+        "TTP-2026-0165"
+      ],
+      "detections": {
+        "abiocs": 9,
+        "analytics_modules": 9,
+        "biocs": 4,
+        "correlation_rules": 6,
+        "iocs": 18,
+        "xql_queries": 14
+      },
+      "evidence": "authored"
+    },
+    "T1528": {
+      "parent": "T1528",
+      "scenarios": [
+        "SIM-CDR-020",
+        "SIM-CLOUD-001",
+        "SIM-CLOUD-002",
+        "SIM-CLOUD-003",
+        "SIM-CLOUD-004",
+        "SIM-CLOUD-006",
+        "SIM-ITDR-010",
+        "SIM-ITDR-018",
+        "SIM-MP-014",
+        "SIM-MP-028"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR",
+        "CLOUD_APP",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0027",
+        "TTP-2026-0028",
+        "TTP-2026-0029",
+        "TTP-2026-0030",
+        "TTP-2026-0111",
+        "TTP-2026-0124",
+        "TTP-2026-0155",
+        "TTP-2026-0160",
+        "TTP-2026-0187"
+      ],
+      "detections": {
+        "abiocs": 9,
+        "analytics_modules": 16,
+        "biocs": 11,
+        "correlation_rules": 10,
+        "iocs": 22,
+        "xql_queries": 29
+      },
+      "evidence": "authored"
+    },
+    "T1529": {
+      "parent": "T1529",
+      "scenarios": [
+        "SIM-EDR-019"
+      ],
+      "planes": [
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0132"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 3,
+        "biocs": 4,
+        "correlation_rules": 1,
+        "iocs": 3,
+        "xql_queries": 1
+      },
+      "evidence": "authored"
+    },
+    "T1530": {
+      "parent": "T1530",
+      "scenarios": [
+        "SIM-CDR-008",
+        "SIM-CDR-019",
+        "SIM-CDR-027",
+        "SIM-CDR-028",
+        "SIM-CLOUD-008",
+        "SIM-MP-004",
+        "SIM-MP-016",
+        "SIM-MP-034",
+        "SIM-MP-038"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR",
+        "CLOUD_APP"
+      ],
+      "cards": [
+        "TTP-2026-0003",
+        "TTP-2026-0049",
+        "TTP-2026-0134",
+        "TTP-2026-0154",
+        "TTP-2026-0164",
+        "TTP-2026-0193",
+        "TTP-2026-0551"
+      ],
+      "detections": {
+        "abiocs": 5,
+        "analytics_modules": 11,
+        "biocs": 9,
+        "correlation_rules": 10,
+        "iocs": 6,
+        "xql_queries": 37
+      },
+      "evidence": "authored"
+    },
+    "T1534": {
+      "parent": "T1534",
+      "scenarios": [
+        "SIM-EMAIL-003",
+        "SIM-EMAIL-004"
+      ],
+      "planes": [
+        "EMAIL"
+      ],
+      "cards": [
+        "TTP-2026-0092",
+        "TTP-2026-0093"
+      ],
+      "detections": {
+        "analytics_modules": 4,
+        "biocs": 2,
+        "correlation_rules": 2,
+        "iocs": 5,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1535": {
+      "parent": "T1535",
+      "scenarios": [
+        "SIM-CDR-024"
+      ],
+      "planes": [
+        "CDR"
+      ],
+      "cards": [
+        "TTP-2026-0159"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "correlation_rules": 1,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1537": {
+      "parent": "T1537",
+      "scenarios": [
+        "SIM-CDR-022",
+        "SIM-CDR-030",
+        "SIM-MP-004",
+        "SIM-MP-009",
+        "SIM-MP-013",
+        "SIM-MP-016"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR"
+      ],
+      "cards": [
+        "TTP-2026-0049",
+        "TTP-2026-0112",
+        "TTP-2026-0113",
+        "TTP-2026-0123",
+        "TTP-2026-0134",
+        "TTP-2026-0157",
+        "TTP-2026-0550"
+      ],
+      "detections": {
+        "abiocs": 17,
+        "analytics_modules": 18,
+        "biocs": 6,
+        "correlation_rules": 9,
+        "iocs": 24,
+        "xql_queries": 26
+      },
+      "evidence": "authored"
+    },
+    "T1539": {
+      "parent": "T1539",
+      "scenarios": [
+        "SIM-EMAIL-005",
+        "SIM-ITDR-001",
+        "SIM-ITDR-004"
+      ],
+      "planes": [
+        "EMAIL",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0019",
+        "TTP-2026-0037",
+        "TTP-2026-0040",
+        "TTP-2026-0099",
+        "TTP-2026-0147"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 9,
+        "biocs": 4,
+        "correlation_rules": 5,
+        "iocs": 14,
+        "xql_queries": 15
+      },
+      "evidence": "authored"
+    },
+    "T1542.003": {
+      "parent": "T1542",
+      "scenarios": [],
+      "planes": [],
+      "cards": [
+        "TTP-2026-0106"
+      ],
+      "detections": {
+        "biocs": 1,
+        "correlation_rules": 1,
+        "modeling_rules": 2,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1543": {
+      "parent": "T1543",
+      "scenarios": [
+        "SIM-KOI-008"
+      ],
+      "planes": [
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0138"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 2,
+        "biocs": 3,
+        "correlation_rules": 1,
+        "iocs": 4,
+        "xql_queries": 3
+      },
+      "evidence": "authored"
+    },
+    "T1543.001": {
+      "parent": "T1543",
+      "scenarios": [
+        "SIM-KOI-009"
+      ],
+      "planes": [
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0197"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 2,
+        "biocs": 3,
+        "correlation_rules": 1,
+        "iocs": 8,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1543.002": {
+      "parent": "T1543",
+      "scenarios": [
+        "SIM-CDR-006",
+        "SIM-EDR-003",
+        "SIM-EDR-024",
+        "SIM-MP-024"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0034",
+        "TTP-2026-0074",
+        "TTP-2026-0183",
+        "TTP-2026-0199"
+      ],
+      "detections": {
+        "abiocs": 4,
+        "analytics_modules": 6,
+        "biocs": 21,
+        "correlation_rules": 4,
+        "iocs": 8,
+        "xql_queries": 14
+      },
+      "evidence": "authored"
+    },
+    "T1543.003": {
+      "parent": "T1543",
+      "scenarios": [
+        "SIM-EDR-021",
+        "SIM-MP-010",
+        "SIM-MP-026"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0116",
+        "TTP-2026-0144",
+        "TTP-2026-0185"
+      ],
+      "detections": {
+        "abiocs": 5,
+        "analytics_modules": 4,
+        "biocs": 10,
+        "correlation_rules": 3,
+        "iocs": 18,
+        "modeling_rules": 2,
+        "xql_queries": 5
+      },
+      "evidence": "authored"
+    },
+    "T1546": {
+      "parent": "T1546",
+      "scenarios": [
+        "SIM-MP-028"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0187"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 1,
+        "biocs": 5,
+        "correlation_rules": 2,
+        "iocs": 8,
+        "xql_queries": 3
+      },
+      "evidence": "authored"
+    },
+    "T1546.004": {
+      "parent": "T1546",
+      "scenarios": [
+        "SIM-MP-024"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0034",
+        "TTP-2026-0183"
+      ],
+      "detections": {
+        "abiocs": 3,
+        "analytics_modules": 3,
+        "biocs": 13,
+        "correlation_rules": 2,
+        "iocs": 6,
+        "xql_queries": 9
+      },
+      "evidence": "authored"
+    },
+    "T1547.001": {
+      "parent": "T1547",
+      "scenarios": [
+        "SIM-MP-025"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0184"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 1,
+        "biocs": 6,
+        "correlation_rules": 1,
+        "iocs": 12,
+        "xql_queries": 5
+      },
+      "evidence": "authored"
+    },
+    "T1548.001": {
+      "parent": "T1548",
+      "scenarios": [
+        "SIM-EDR-022"
+      ],
+      "planes": [
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0176"
+      ],
+      "detections": {
+        "analytics_modules": 2,
+        "biocs": 9,
+        "correlation_rules": 1,
+        "iocs": 5,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1548.005": {
+      "parent": "T1548",
+      "scenarios": [
+        "SIM-MP-009"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0113"
+      ],
+      "detections": {
+        "abiocs": 3,
+        "analytics_modules": 1,
+        "correlation_rules": 1,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1550": {
+      "parent": "T1550",
+      "scenarios": [
+        "SIM-ITDR-007",
+        "SIM-ITDR-017"
+      ],
+      "planes": [
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0078",
+        "TTP-2026-0145"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 5,
+        "biocs": 9,
+        "correlation_rules": 2,
+        "xql_queries": 6
+      },
+      "evidence": "authored"
+    },
+    "T1550.001": {
+      "parent": "T1550",
+      "scenarios": [
+        "SIM-APB-001",
+        "SIM-CDR-018",
+        "SIM-CLOUD-001",
+        "SIM-CLOUD-003",
+        "SIM-CLOUD-004",
+        "SIM-CLOUD-006",
+        "SIM-CLOUD-007",
+        "SIM-CLOUD-010",
+        "SIM-ITDR-014"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR",
+        "CLOUD_APP",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0027",
+        "TTP-2026-0029",
+        "TTP-2026-0030",
+        "TTP-2026-0111",
+        "TTP-2026-0117",
+        "TTP-2026-0133",
+        "TTP-2026-0152",
+        "TTP-2026-0170",
+        "TTP-2026-0172"
+      ],
+      "detections": {
+        "abiocs": 11,
+        "analytics_modules": 17,
+        "biocs": 6,
+        "correlation_rules": 10,
+        "iocs": 10,
+        "xql_queries": 35
+      },
+      "evidence": "authored"
+    },
+    "T1550.002": {
+      "parent": "T1550",
+      "scenarios": [
+        "SIM-ITDR-020",
+        "SIM-MP-002"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0063",
+        "TTP-2026-0166"
+      ],
+      "detections": {
+        "abiocs": 3,
+        "analytics_modules": 4,
+        "biocs": 3,
+        "correlation_rules": 3,
+        "xql_queries": 7
+      },
+      "evidence": "authored"
+    },
+    "T1550.003": {
+      "parent": "T1550",
+      "scenarios": [
+        "SIM-ITDR-013",
+        "SIM-MP-013"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0123",
+        "TTP-2026-0127"
+      ],
+      "detections": {
+        "abiocs": 9,
+        "analytics_modules": 2,
+        "biocs": 1,
+        "correlation_rules": 2,
+        "iocs": 6,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1550.004": {
+      "parent": "T1550",
+      "scenarios": [
+        "SIM-EMAIL-005",
+        "SIM-ITDR-004"
+      ],
+      "planes": [
+        "EMAIL",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0040",
+        "TTP-2026-0147"
+      ],
+      "detections": {
+        "analytics_modules": 4,
+        "biocs": 2,
+        "correlation_rules": 2,
+        "iocs": 7,
+        "xql_queries": 6
+      },
+      "evidence": "authored"
+    },
+    "T1552": {
+      "parent": "T1552",
+      "scenarios": [
+        "SIM-AIACC-002",
+        "SIM-BROWSER-001",
+        "SIM-MP-007"
+      ],
+      "planes": [
+        "AI_ACCESS",
+        "ANALYTICS",
+        "BROWSER"
+      ],
+      "cards": [
+        "TTP-2026-0017",
+        "TTP-2026-0110",
+        "TTP-2026-0114",
+        "TTP-2026-0137"
+      ],
+      "detections": {
+        "abiocs": 6,
+        "analytics_modules": 6,
+        "biocs": 5,
+        "correlation_rules": 4,
+        "iocs": 26,
+        "xql_queries": 9
+      },
+      "evidence": "authored"
+    },
+    "T1552.001": {
+      "parent": "T1552",
+      "scenarios": [
+        "SIM-AIACC-006",
+        "SIM-CDR-004",
+        "SIM-CDR-007",
+        "SIM-CDR-017",
+        "SIM-EDR-001",
+        "SIM-ITDR-017",
+        "SIM-KOI-004",
+        "SIM-KOI-006",
+        "SIM-KOI-008",
+        "SIM-KOI-009",
+        "SIM-KOI-010",
+        "SIM-KOI-011",
+        "SIM-MP-004",
+        "SIM-MP-017",
+        "SIM-MP-024",
+        "SIM-MP-027"
+      ],
+      "planes": [
+        "AI_ACCESS",
+        "ANALYTICS",
+        "CDR",
+        "EDR",
+        "ITDR",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0008",
+        "TTP-2026-0022",
+        "TTP-2026-0025",
+        "TTP-2026-0032",
+        "TTP-2026-0043",
+        "TTP-2026-0044",
+        "TTP-2026-0045",
+        "TTP-2026-0046",
+        "TTP-2026-0049",
+        "TTP-2026-0076",
+        "TTP-2026-0095",
+        "TTP-2026-0112",
+        "TTP-2026-0136",
+        "TTP-2026-0138",
+        "TTP-2026-0145",
+        "TTP-2026-0173",
+        "TTP-2026-0183",
+        "TTP-2026-0186",
+        "TTP-2026-0197",
+        "TTP-2026-0201",
+        "TTP-2026-0202"
+      ],
+      "detections": {
+        "abiocs": 23,
+        "analytics_modules": 42,
+        "biocs": 62,
+        "correlation_rules": 24,
+        "iocs": 73,
+        "xql_queries": 84
+      },
+      "evidence": "authored"
+    },
+    "T1552.004": {
+      "parent": "T1552",
+      "scenarios": [
+        "SIM-CDR-018",
+        "SIM-EDR-025",
+        "SIM-MP-027"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0117",
+        "TTP-2026-0186",
+        "TTP-2026-0200"
+      ],
+      "detections": {
+        "abiocs": 5,
+        "analytics_modules": 4,
+        "biocs": 9,
+        "correlation_rules": 4,
+        "iocs": 15,
+        "prevention_modules": 1,
+        "xql_queries": 9
+      },
+      "evidence": "authored"
+    },
+    "T1552.005": {
+      "parent": "T1552",
+      "scenarios": [
+        "SIM-CDR-023",
+        "SIM-MP-009",
+        "SIM-MP-017",
+        "SIM-MP-018",
+        "SIM-MP-028"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR"
+      ],
+      "cards": [
+        "TTP-2026-0113",
+        "TTP-2026-0136",
+        "TTP-2026-0158",
+        "TTP-2026-0187"
+      ],
+      "detections": {
+        "abiocs": 11,
+        "analytics_modules": 4,
+        "biocs": 5,
+        "correlation_rules": 5,
+        "iocs": 8,
+        "xql_queries": 9
+      },
+      "evidence": "authored"
+    },
+    "T1552.007": {
+      "parent": "T1552",
+      "scenarios": [
+        "SIM-CDR-026"
+      ],
+      "planes": [
+        "CDR"
+      ],
+      "cards": [
+        "TTP-2026-0163"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 2,
+        "correlation_rules": 1,
+        "xql_queries": 1
+      },
+      "evidence": "authored"
+    },
+    "T1555": {
+      "parent": "T1555",
+      "scenarios": [
+        "SIM-CDR-020"
+      ],
+      "planes": [
+        "CDR"
+      ],
+      "cards": [
+        "TTP-2026-0155"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 2,
+        "correlation_rules": 1,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1555.001": {
+      "parent": "T1555",
+      "scenarios": [
+        "SIM-KOI-009",
+        "SIM-MP-027"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0186",
+        "TTP-2026-0197"
+      ],
+      "detections": {
+        "abiocs": 4,
+        "analytics_modules": 3,
+        "biocs": 6,
+        "correlation_rules": 2,
+        "iocs": 13,
+        "xql_queries": 8
+      },
+      "evidence": "authored"
+    },
+    "T1556": {
+      "parent": "T1556",
+      "scenarios": [
+        "SIM-ITDR-012",
+        "SIM-ITDR-017",
+        "SIM-ITDR-019",
+        "SIM-MP-036"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0118",
+        "TTP-2026-0145",
+        "TTP-2026-0161",
+        "TTP-2026-0195"
+      ],
+      "detections": {
+        "abiocs": 5,
+        "analytics_modules": 5,
+        "biocs": 16,
+        "correlation_rules": 5,
+        "iocs": 15,
+        "xql_queries": 10
+      },
+      "evidence": "authored"
+    },
+    "T1556.003": {
+      "parent": "T1556",
+      "scenarios": [
+        "SIM-MP-033"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0192"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 1,
+        "biocs": 7,
+        "correlation_rules": 2,
+        "iocs": 7,
+        "xql_queries": 1
+      },
+      "evidence": "authored"
+    },
+    "T1556.006": {
+      "parent": "T1556",
+      "scenarios": [
+        "SIM-ITDR-002",
+        "SIM-ITDR-008",
+        "SIM-ITDR-016",
+        "SIM-MP-016"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0001",
+        "TTP-2026-0038",
+        "TTP-2026-0134",
+        "TTP-2026-0143"
+      ],
+      "detections": {
+        "abiocs": 5,
+        "analytics_modules": 7,
+        "biocs": 5,
+        "correlation_rules": 5,
+        "iocs": 3,
+        "xql_queries": 10
+      },
+      "evidence": "authored"
+    },
+    "T1556.008": {
+      "parent": "T1556",
+      "scenarios": [
+        "SIM-MP-011"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0120"
+      ],
+      "detections": {
+        "analytics_modules": 1,
+        "biocs": 4,
+        "correlation_rules": 1,
+        "iocs": 3,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1557": {
+      "parent": "T1557",
+      "scenarios": [
+        "SIM-EMAIL-005"
+      ],
+      "planes": [
+        "EMAIL"
+      ],
+      "cards": [
+        "TTP-2026-0147"
+      ],
+      "detections": {
+        "analytics_modules": 2,
+        "correlation_rules": 1,
+        "iocs": 3,
+        "xql_queries": 3
+      },
+      "evidence": "authored"
+    },
+    "T1557.001": {
+      "parent": "T1557",
+      "scenarios": [
+        "SIM-ITDR-015"
+      ],
+      "planes": [
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0141"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 3,
+        "biocs": 5,
+        "correlation_rules": 1,
+        "iocs": 2,
+        "xql_queries": 6
+      },
+      "evidence": "authored"
+    },
+    "T1558.003": {
+      "parent": "T1558",
+      "scenarios": [
+        "SIM-ITDR-006",
+        "SIM-ITDR-020",
+        "SIM-MP-002"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0063",
+        "TTP-2026-0075",
+        "TTP-2026-0166"
+      ],
+      "detections": {
+        "abiocs": 3,
+        "analytics_modules": 7,
+        "biocs": 6,
+        "correlation_rules": 4,
+        "xql_queries": 11
+      },
+      "evidence": "authored"
+    },
+    "T1558.004": {
+      "parent": "T1558",
+      "scenarios": [
+        "SIM-ITDR-006"
+      ],
+      "planes": [
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0075"
+      ],
+      "detections": {
+        "analytics_modules": 3,
+        "biocs": 3,
+        "correlation_rules": 1,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1560": {
+      "parent": "T1560",
+      "scenarios": [
+        "SIM-CDR-014",
+        "SIM-KOI-009",
+        "SIM-KOI-011"
+      ],
+      "planes": [
+        "CDR",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0087",
+        "TTP-2026-0098",
+        "TTP-2026-0197",
+        "TTP-2026-0202"
+      ],
+      "detections": {
+        "abiocs": 7,
+        "analytics_modules": 6,
+        "biocs": 4,
+        "correlation_rules": 4,
+        "iocs": 21,
+        "xql_queries": 14
+      },
+      "evidence": "authored"
+    },
+    "T1560.001": {
+      "parent": "T1560",
+      "scenarios": [
+        "SIM-DLP-002",
+        "SIM-DLP-004",
+        "SIM-EDR-012",
+        "SIM-EDR-025",
+        "SIM-EDR-027",
+        "SIM-KOI-010",
+        "SIM-MP-024",
+        "SIM-MP-026",
+        "SIM-MP-032",
+        "SIM-MP-035"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "DLP",
+        "EDR",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0178",
+        "TTP-2026-0180",
+        "TTP-2026-0183",
+        "TTP-2026-0185",
+        "TTP-2026-0191",
+        "TTP-2026-0194",
+        "TTP-2026-0200",
+        "TTP-2026-0201",
+        "TTP-2026-0553"
+      ],
+      "detections": {
+        "abiocs": 16,
+        "analytics_modules": 8,
+        "biocs": 37,
+        "correlation_rules": 10,
+        "iocs": 37,
+        "prevention_modules": 1,
+        "xql_queries": 34
+      },
+      "evidence": "authored"
+    },
+    "T1562": {
+      "parent": "T1562",
+      "scenarios": [],
+      "planes": [],
+      "cards": [
+        "TTP-2026-0122"
+      ],
+      "detections": {
+        "analytics_modules": 1,
+        "biocs": 2,
+        "correlation_rules": 1,
+        "iocs": 7,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1562.001": {
+      "parent": "T1562",
+      "scenarios": [
+        "SIM-EDR-004",
+        "SIM-EDR-014",
+        "SIM-EDR-021",
+        "SIM-EDR-025",
+        "SIM-MP-012",
+        "SIM-MP-030",
+        "SIM-MP-036"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0023",
+        "TTP-2026-0035",
+        "TTP-2026-0106",
+        "TTP-2026-0119",
+        "TTP-2026-0144",
+        "TTP-2026-0189",
+        "TTP-2026-0195",
+        "TTP-2026-0200"
+      ],
+      "detections": {
+        "abiocs": 8,
+        "analytics_modules": 10,
+        "biocs": 43,
+        "correlation_rules": 9,
+        "iocs": 34,
+        "modeling_rules": 2,
+        "prevention_modules": 1,
+        "xql_queries": 22
+      },
+      "evidence": "authored"
+    },
+    "T1562.006": {
+      "parent": "T1562",
+      "scenarios": [
+        "SIM-EDR-019",
+        "SIM-MP-025",
+        "SIM-NDR-010"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR",
+        "NDR"
+      ],
+      "cards": [
+        "TTP-2026-0106",
+        "TTP-2026-0132",
+        "TTP-2026-0184"
+      ],
+      "detections": {
+        "abiocs": 4,
+        "analytics_modules": 4,
+        "biocs": 11,
+        "correlation_rules": 3,
+        "iocs": 15,
+        "modeling_rules": 2,
+        "xql_queries": 8
+      },
+      "evidence": "authored"
+    },
+    "T1562.008": {
+      "parent": "T1562",
+      "scenarios": [
+        "SIM-CDR-030"
+      ],
+      "planes": [
+        "CDR"
+      ],
+      "cards": [
+        "TTP-2026-0550"
+      ],
+      "detections": {
+        "analytics_modules": 9,
+        "correlation_rules": 1,
+        "xql_queries": 10
+      },
+      "evidence": "authored"
+    },
+    "T1564.001": {
+      "parent": "T1564",
+      "scenarios": [
+        "SIM-EDR-023",
+        "SIM-KOI-012",
+        "SIM-MP-029"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0188",
+        "TTP-2026-0198",
+        "TTP-2026-0203"
+      ],
+      "detections": {
+        "abiocs": 3,
+        "analytics_modules": 3,
+        "biocs": 11,
+        "correlation_rules": 3,
+        "iocs": 47,
+        "prevention_modules": 2,
+        "xql_queries": 19
+      },
+      "evidence": "authored"
+    },
+    "T1564.006": {
+      "parent": "T1564",
+      "scenarios": [
+        "SIM-MP-013"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0123"
+      ],
+      "detections": {
+        "abiocs": 7,
+        "analytics_modules": 1,
+        "correlation_rules": 1,
+        "iocs": 6,
+        "xql_queries": 1
+      },
+      "evidence": "authored"
+    },
+    "T1564.008": {
+      "parent": "T1564",
+      "scenarios": [
+        "SIM-MP-034"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0193"
+      ],
+      "detections": {
+        "analytics_modules": 1,
+        "correlation_rules": 1,
+        "iocs": 5,
+        "xql_queries": 8
+      },
+      "evidence": "authored"
+    },
+    "T1565.001": {
+      "parent": "T1565",
+      "scenarios": [
+        "SIM-CDR-030"
+      ],
+      "planes": [
+        "CDR"
+      ],
+      "cards": [
+        "TTP-2026-0550"
+      ],
+      "detections": {
+        "analytics_modules": 9,
+        "correlation_rules": 1,
+        "xql_queries": 10
+      },
+      "evidence": "authored"
+    },
+    "T1566": {
+      "parent": "T1566",
+      "scenarios": [
+        "SIM-BROWSER-002",
+        "SIM-ITDR-011"
+      ],
+      "planes": [
+        "BROWSER",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0107"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 1,
+        "correlation_rules": 1,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1566.001": {
+      "parent": "T1566",
+      "scenarios": [
+        "SIM-EMAIL-002"
+      ],
+      "planes": [
+        "EMAIL"
+      ],
+      "cards": [
+        "TTP-2026-0091"
+      ],
+      "detections": {
+        "analytics_modules": 2,
+        "biocs": 1,
+        "correlation_rules": 1,
+        "iocs": 3,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1566.002": {
+      "parent": "T1566",
+      "scenarios": [
+        "SIM-EMAIL-001",
+        "SIM-EMAIL-004",
+        "SIM-EMAIL-005",
+        "SIM-MP-021",
+        "SIM-MP-029",
+        "SIM-TIM-009"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EMAIL",
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0018",
+        "TTP-2026-0090",
+        "TTP-2026-0093",
+        "TTP-2026-0147",
+        "TTP-2026-0169",
+        "TTP-2026-0175",
+        "TTP-2026-0188"
+      ],
+      "detections": {
+        "abiocs": 5,
+        "analytics_modules": 16,
+        "biocs": 10,
+        "correlation_rules": 7,
+        "iocs": 24,
+        "xql_queries": 31
+      },
+      "evidence": "authored"
+    },
+    "T1566.003": {
+      "parent": "T1566",
+      "scenarios": [
+        "SIM-MP-025",
+        "SIM-MP-027"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0184",
+        "TTP-2026-0186"
+      ],
+      "detections": {
+        "abiocs": 5,
+        "analytics_modules": 2,
+        "biocs": 9,
+        "correlation_rules": 2,
+        "iocs": 17,
+        "xql_queries": 9
+      },
+      "evidence": "authored"
+    },
+    "T1566.004": {
+      "parent": "T1566",
+      "scenarios": [
+        "SIM-MP-038"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0551"
+      ],
+      "detections": {
+        "correlation_rules": 2,
+        "xql_queries": 11
+      },
+      "evidence": "authored"
+    },
+    "T1567": {
+      "parent": "T1567",
+      "scenarios": [
+        "SIM-AIACC-001",
+        "SIM-AIACC-002",
+        "SIM-AIACC-003",
+        "SIM-AIACC-004",
+        "SIM-AIACC-005",
+        "SIM-BROWSER-004",
+        "SIM-CLOUD-007",
+        "SIM-CLOUD-010",
+        "SIM-KOI-008",
+        "SIM-KOI-010",
+        "SIM-KOI-011",
+        "SIM-MP-024",
+        "SIM-MP-035",
+        "SIM-NDR-005",
+        "SIM-NDR-012"
+      ],
+      "planes": [
+        "AI_ACCESS",
+        "ANALYTICS",
+        "BROWSER",
+        "CLOUD_APP",
+        "KOI",
+        "NDR"
+      ],
+      "cards": [
+        "TTP-2026-0007",
+        "TTP-2026-0008",
+        "TTP-2026-0009",
+        "TTP-2026-0010",
+        "TTP-2026-0011",
+        "TTP-2026-0020",
+        "TTP-2026-0068",
+        "TTP-2026-0138",
+        "TTP-2026-0152",
+        "TTP-2026-0167",
+        "TTP-2026-0172",
+        "TTP-2026-0183",
+        "TTP-2026-0194",
+        "TTP-2026-0201",
+        "TTP-2026-0202"
+      ],
+      "detections": {
+        "abiocs": 19,
+        "analytics_modules": 30,
+        "biocs": 28,
+        "correlation_rules": 16,
+        "iocs": 36,
+        "xql_queries": 62
+      },
+      "evidence": "authored"
+    },
+    "T1567.002": {
+      "parent": "T1567",
+      "scenarios": [
+        "SIM-CDR-008",
+        "SIM-CLOUD-008",
+        "SIM-DLP-003",
+        "SIM-EDR-009",
+        "SIM-EDR-018",
+        "SIM-MP-022",
+        "SIM-MP-026",
+        "SIM-MP-031"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR",
+        "CLOUD_APP",
+        "DLP",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0003",
+        "TTP-2026-0005",
+        "TTP-2026-0131",
+        "TTP-2026-0164",
+        "TTP-2026-0171",
+        "TTP-2026-0179",
+        "TTP-2026-0185",
+        "TTP-2026-0190"
+      ],
+      "detections": {
+        "abiocs": 8,
+        "analytics_modules": 13,
+        "biocs": 21,
+        "correlation_rules": 8,
+        "iocs": 18,
+        "xql_queries": 21
+      },
+      "evidence": "authored"
+    },
+    "T1568": {
+      "parent": "T1568",
+      "scenarios": [
+        "SIM-MP-006",
+        "SIM-NDR-001",
+        "SIM-TIM-001"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "NDR",
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0050",
+        "TTP-2026-0067",
+        "TTP-2026-0086"
+      ],
+      "detections": {
+        "analytics_modules": 8,
+        "biocs": 2,
+        "correlation_rules": 4,
+        "iocs": 3,
+        "xql_queries": 12
+      },
+      "evidence": "authored"
+    },
+    "T1568.002": {
+      "parent": "T1568",
+      "scenarios": [
+        "SIM-TIM-003"
+      ],
+      "planes": [
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0108"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 1,
+        "correlation_rules": 1,
+        "iocs": 9,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1569.002": {
+      "parent": "T1569",
+      "scenarios": [
+        "SIM-MP-030"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0189"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 1,
+        "biocs": 10,
+        "correlation_rules": 1,
+        "iocs": 8,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1570": {
+      "parent": "T1570",
+      "scenarios": [
+        "SIM-EDR-015",
+        "SIM-MP-020",
+        "SIM-MP-023",
+        "SIM-MP-030",
+        "SIM-MP-031"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0125",
+        "TTP-2026-0142",
+        "TTP-2026-0182",
+        "TTP-2026-0189",
+        "TTP-2026-0190"
+      ],
+      "detections": {
+        "abiocs": 7,
+        "analytics_modules": 4,
+        "biocs": 25,
+        "correlation_rules": 6,
+        "iocs": 30,
+        "xql_queries": 14
+      },
+      "evidence": "authored"
+    },
+    "T1571": {
+      "parent": "T1571",
+      "scenarios": [
+        "SIM-EDR-021",
+        "SIM-MP-032",
+        "SIM-NDR-008"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR",
+        "NDR"
+      ],
+      "cards": [
+        "TTP-2026-0101",
+        "TTP-2026-0144",
+        "TTP-2026-0191",
+        "TTP-2026-0203"
+      ],
+      "detections": {
+        "abiocs": 6,
+        "analytics_modules": 7,
+        "biocs": 13,
+        "correlation_rules": 4,
+        "iocs": 42,
+        "prevention_modules": 1,
+        "xql_queries": 19
+      },
+      "evidence": "authored"
+    },
+    "T1572": {
+      "parent": "T1572",
+      "scenarios": [
+        "SIM-EDR-005",
+        "SIM-EDR-020",
+        "SIM-MP-003",
+        "SIM-MP-013",
+        "SIM-MP-025",
+        "SIM-MP-032",
+        "SIM-MP-033",
+        "SIM-NDR-002",
+        "SIM-NDR-007",
+        "SIM-NDR-009"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR",
+        "NDR"
+      ],
+      "cards": [
+        "TTP-2026-0036",
+        "TTP-2026-0047",
+        "TTP-2026-0048",
+        "TTP-2026-0051",
+        "TTP-2026-0062",
+        "TTP-2026-0102",
+        "TTP-2026-0123",
+        "TTP-2026-0135",
+        "TTP-2026-0184",
+        "TTP-2026-0191",
+        "TTP-2026-0192"
+      ],
+      "detections": {
+        "abiocs": 16,
+        "analytics_modules": 19,
+        "biocs": 36,
+        "correlation_rules": 16,
+        "iocs": 35,
+        "xql_queries": 39
+      },
+      "evidence": "authored"
+    },
+    "T1573.001": {
+      "parent": "T1573",
+      "scenarios": [],
+      "planes": [],
+      "cards": [
+        "TTP-2026-0119"
+      ],
+      "detections": {
+        "analytics_modules": 1,
+        "biocs": 5,
+        "correlation_rules": 1,
+        "iocs": 8,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1573.002": {
+      "parent": "T1573",
+      "scenarios": [
+        "SIM-NDR-011"
+      ],
+      "planes": [
+        "NDR"
+      ],
+      "cards": [
+        "TTP-2026-0033",
+        "TTP-2026-0115"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 5,
+        "biocs": 6,
+        "correlation_rules": 2,
+        "iocs": 3,
+        "xql_queries": 6
+      },
+      "evidence": "authored"
+    },
+    "T1574": {
+      "parent": "T1574",
+      "scenarios": [
+        "SIM-CDR-014"
+      ],
+      "planes": [
+        "CDR"
+      ],
+      "cards": [
+        "TTP-2026-0087"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 1,
+        "correlation_rules": 1,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1574.001": {
+      "parent": "T1574",
+      "scenarios": [
+        "SIM-EDR-020"
+      ],
+      "planes": [
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0135"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 1,
+        "biocs": 3,
+        "correlation_rules": 1,
+        "iocs": 1,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1574.002": {
+      "parent": "T1574",
+      "scenarios": [
+        "SIM-EDR-013",
+        "SIM-MP-010",
+        "SIM-MP-026"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0109",
+        "TTP-2026-0116",
+        "TTP-2026-0185"
+      ],
+      "detections": {
+        "abiocs": 5,
+        "analytics_modules": 3,
+        "biocs": 8,
+        "correlation_rules": 3,
+        "iocs": 19,
+        "modeling_rules": 2,
+        "xql_queries": 5
+      },
+      "evidence": "authored"
+    },
+    "T1574.014": {
+      "parent": "T1574",
+      "scenarios": [
+        "SIM-MP-025"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0184"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 1,
+        "biocs": 6,
+        "correlation_rules": 1,
+        "iocs": 12,
+        "xql_queries": 5
+      },
+      "evidence": "authored"
+    },
+    "T1578.001": {
+      "parent": "T1578",
+      "scenarios": [
+        "SIM-MP-016"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0134"
+      ],
+      "detections": {
+        "abiocs": 3,
+        "analytics_modules": 1,
+        "biocs": 1,
+        "correlation_rules": 1,
+        "xql_queries": 3
+      },
+      "evidence": "authored"
+    },
+    "T1578.002": {
+      "parent": "T1578",
+      "scenarios": [
+        "SIM-CDR-024"
+      ],
+      "planes": [
+        "CDR"
+      ],
+      "cards": [],
+      "detections": {},
+      "evidence": "authored"
+    },
+    "T1580": {
+      "parent": "T1580",
+      "scenarios": [
+        "SIM-CDR-008",
+        "SIM-CDR-016",
+        "SIM-CDR-018",
+        "SIM-CDR-021",
+        "SIM-MP-004",
+        "SIM-MP-009",
+        "SIM-MP-014"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR"
+      ],
+      "cards": [
+        "TTP-2026-0003",
+        "TTP-2026-0049",
+        "TTP-2026-0103",
+        "TTP-2026-0112",
+        "TTP-2026-0113",
+        "TTP-2026-0117",
+        "TTP-2026-0124",
+        "TTP-2026-0156"
+      ],
+      "detections": {
+        "abiocs": 10,
+        "analytics_modules": 15,
+        "biocs": 13,
+        "correlation_rules": 11,
+        "iocs": 19,
+        "xql_queries": 23
+      },
+      "evidence": "authored"
+    },
+    "T1583.001": {
+      "parent": "T1583",
+      "scenarios": [
+        "SIM-TIM-002",
+        "SIM-TIM-003",
+        "SIM-TIM-004",
+        "SIM-TIM-009"
+      ],
+      "planes": [
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0079",
+        "TTP-2026-0108",
+        "TTP-2026-0114",
+        "TTP-2026-0146",
+        "TTP-2026-0175"
+      ],
+      "detections": {
+        "abiocs": 5,
+        "analytics_modules": 9,
+        "biocs": 2,
+        "correlation_rules": 5,
+        "iocs": 41,
+        "xql_queries": 18
+      },
+      "evidence": "authored"
+    },
+    "T1583.006": {
+      "parent": "T1583",
+      "scenarios": [
+        "SIM-TIM-004"
+      ],
+      "planes": [
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0146"
+      ],
+      "detections": {
+        "biocs": 1,
+        "correlation_rules": 1,
+        "iocs": 9,
+        "xql_queries": 3
+      },
+      "evidence": "authored"
+    },
+    "T1584.001": {
+      "parent": "T1584",
+      "scenarios": [
+        "SIM-TIM-008"
+      ],
+      "planes": [
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0108",
+        "TTP-2026-0174"
+      ],
+      "detections": {
+        "abiocs": 3,
+        "analytics_modules": 4,
+        "correlation_rules": 2,
+        "iocs": 10,
+        "xql_queries": 7
+      },
+      "evidence": "authored"
+    },
+    "T1584.006": {
+      "parent": "T1584",
+      "scenarios": [
+        "SIM-TIM-008"
+      ],
+      "planes": [
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0174"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 3,
+        "correlation_rules": 1,
+        "iocs": 1,
+        "xql_queries": 5
+      },
+      "evidence": "authored"
+    },
+    "T1585": {
+      "parent": "T1585",
+      "scenarios": [
+        "SIM-TIM-002"
+      ],
+      "planes": [
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0079"
+      ],
+      "detections": {
+        "analytics_modules": 3,
+        "biocs": 1,
+        "correlation_rules": 1,
+        "iocs": 5,
+        "xql_queries": 5
+      },
+      "evidence": "authored"
+    },
+    "T1587.001": {
+      "parent": "T1587",
+      "scenarios": [
+        "SIM-TIM-009"
+      ],
+      "planes": [
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0175"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 3,
+        "correlation_rules": 1,
+        "iocs": 1,
+        "xql_queries": 6
+      },
+      "evidence": "authored"
+    },
+    "T1587.002": {
+      "parent": "T1587",
+      "scenarios": [
+        "SIM-TIM-005"
+      ],
+      "planes": [
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0149"
+      ],
+      "detections": {
+        "analytics_modules": 2,
+        "biocs": 1,
+        "correlation_rules": 1,
+        "iocs": 5,
+        "xql_queries": 3
+      },
+      "evidence": "authored"
+    },
+    "T1587.003": {
+      "parent": "T1587",
+      "scenarios": [
+        "SIM-TIM-004"
+      ],
+      "planes": [
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0146"
+      ],
+      "detections": {
+        "biocs": 1,
+        "correlation_rules": 1,
+        "iocs": 9,
+        "xql_queries": 3
+      },
+      "evidence": "authored"
+    },
+    "T1588.002": {
+      "parent": "T1588",
+      "scenarios": [
+        "SIM-TIM-009"
+      ],
+      "planes": [
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0175"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 3,
+        "correlation_rules": 1,
+        "iocs": 1,
+        "xql_queries": 6
+      },
+      "evidence": "authored"
+    },
+    "T1589.002": {
+      "parent": "T1589",
+      "scenarios": [
+        "SIM-MP-035"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0194"
+      ],
+      "detections": {
+        "abiocs": 4,
+        "analytics_modules": 1,
+        "biocs": 7,
+        "correlation_rules": 2,
+        "iocs": 2,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1590": {
+      "parent": "T1590",
+      "scenarios": [
+        "SIM-MP-007",
+        "SIM-TIM-006"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0150"
+      ],
+      "detections": {
+        "analytics_modules": 1,
+        "biocs": 1,
+        "correlation_rules": 1,
+        "iocs": 9,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1590.002": {
+      "parent": "T1590",
+      "scenarios": [
+        "SIM-TIM-008"
+      ],
+      "planes": [
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0174"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 3,
+        "correlation_rules": 1,
+        "iocs": 1,
+        "xql_queries": 5
+      },
+      "evidence": "authored"
+    },
+    "T1595": {
+      "parent": "T1595",
+      "scenarios": [
+        "SIM-MP-007",
+        "SIM-MP-019"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [
+        "TTP-2026-0140"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 1,
+        "biocs": 3,
+        "correlation_rules": 1,
+        "iocs": 2,
+        "xql_queries": 6
+      },
+      "evidence": "authored"
+    },
+    "T1595.001": {
+      "parent": "T1595",
+      "scenarios": [
+        "SIM-TIM-006"
+      ],
+      "planes": [
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0150"
+      ],
+      "detections": {
+        "analytics_modules": 1,
+        "biocs": 1,
+        "correlation_rules": 1,
+        "iocs": 9,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1595.002": {
+      "parent": "T1595",
+      "scenarios": [
+        "SIM-MP-035",
+        "SIM-TIM-006"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0150",
+        "TTP-2026-0194"
+      ],
+      "detections": {
+        "abiocs": 4,
+        "analytics_modules": 2,
+        "biocs": 8,
+        "correlation_rules": 3,
+        "iocs": 11,
+        "xql_queries": 8
+      },
+      "evidence": "authored"
+    },
+    "T1595.003": {
+      "parent": "T1595",
+      "scenarios": [
+        "SIM-MP-019"
+      ],
+      "planes": [
+        "ANALYTICS"
+      ],
+      "cards": [],
+      "detections": {},
+      "evidence": "authored"
+    },
+    "T1598": {
+      "parent": "T1598",
+      "scenarios": [
+        "SIM-EMAIL-001"
+      ],
+      "planes": [
+        "EMAIL"
+      ],
+      "cards": [
+        "TTP-2026-0090"
+      ],
+      "detections": {
+        "analytics_modules": 2,
+        "biocs": 1,
+        "correlation_rules": 1,
+        "iocs": 3,
+        "xql_queries": 3
+      },
+      "evidence": "authored"
+    },
+    "T1608": {
+      "parent": "T1608",
+      "scenarios": [],
+      "planes": [],
+      "cards": [
+        "TTP-2026-0149"
+      ],
+      "detections": {
+        "analytics_modules": 2,
+        "biocs": 1,
+        "correlation_rules": 1,
+        "iocs": 5,
+        "xql_queries": 3
+      },
+      "evidence": "authored"
+    },
+    "T1608.001": {
+      "parent": "T1608",
+      "scenarios": [
+        "SIM-TIM-002"
+      ],
+      "planes": [
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0079"
+      ],
+      "detections": {
+        "analytics_modules": 3,
+        "biocs": 1,
+        "correlation_rules": 1,
+        "iocs": 5,
+        "xql_queries": 5
+      },
+      "evidence": "authored"
+    },
+    "T1608.003": {
+      "parent": "T1608",
+      "scenarios": [
+        "SIM-TIM-004"
+      ],
+      "planes": [
+        "TIM"
+      ],
+      "cards": [
+        "TTP-2026-0146"
+      ],
+      "detections": {
+        "biocs": 1,
+        "correlation_rules": 1,
+        "iocs": 9,
+        "xql_queries": 3
+      },
+      "evidence": "authored"
+    },
+    "T1609": {
+      "parent": "T1609",
+      "scenarios": [
+        "SIM-CDR-025"
+      ],
+      "planes": [
+        "CDR"
+      ],
+      "cards": [
+        "TTP-2026-0162"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 2,
+        "correlation_rules": 1,
+        "xql_queries": 1
+      },
+      "evidence": "authored"
+    },
+    "T1610": {
+      "parent": "T1610",
+      "scenarios": [
+        "SIM-CDR-003",
+        "SIM-CDR-009",
+        "SIM-CDR-011",
+        "SIM-CDR-012",
+        "SIM-CDR-013",
+        "SIM-CDR-015",
+        "SIM-MP-018"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR"
+      ],
+      "cards": [
+        "TTP-2026-0024",
+        "TTP-2026-0080",
+        "TTP-2026-0081",
+        "TTP-2026-0083",
+        "TTP-2026-0084",
+        "TTP-2026-0085",
+        "TTP-2026-0137"
+      ],
+      "detections": {
+        "abiocs": 4,
+        "analytics_modules": 10,
+        "biocs": 19,
+        "correlation_rules": 6,
+        "iocs": 13,
+        "modeling_rules": 1,
+        "xql_queries": 15
+      },
+      "evidence": "authored"
+    },
+    "T1611": {
+      "parent": "T1611",
+      "scenarios": [
+        "SIM-CDR-003",
+        "SIM-CDR-009",
+        "SIM-CDR-010",
+        "SIM-CDR-011"
+      ],
+      "planes": [
+        "CDR"
+      ],
+      "cards": [
+        "TTP-2026-0024",
+        "TTP-2026-0080",
+        "TTP-2026-0082",
+        "TTP-2026-0083"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 7,
+        "biocs": 14,
+        "correlation_rules": 4,
+        "iocs": 2,
+        "xql_queries": 9
+      },
+      "evidence": "authored"
+    },
+    "T1613": {
+      "parent": "T1613",
+      "scenarios": [
+        "SIM-CDR-001",
+        "SIM-CDR-007",
+        "SIM-CDR-015",
+        "SIM-MP-017",
+        "SIM-MP-018"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "CDR"
+      ],
+      "cards": [
+        "TTP-2026-0022",
+        "TTP-2026-0025",
+        "TTP-2026-0076",
+        "TTP-2026-0081",
+        "TTP-2026-0136",
+        "TTP-2026-0137"
+      ],
+      "detections": {
+        "abiocs": 7,
+        "analytics_modules": 10,
+        "biocs": 25,
+        "correlation_rules": 6,
+        "iocs": 9,
+        "modeling_rules": 1,
+        "xql_queries": 17
+      },
+      "evidence": "authored"
+    },
+    "T1619": {
+      "parent": "T1619",
+      "scenarios": [
+        "SIM-CDR-021"
+      ],
+      "planes": [
+        "CDR"
+      ],
+      "cards": [
+        "TTP-2026-0156"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 2,
+        "correlation_rules": 1,
+        "xql_queries": 3
+      },
+      "evidence": "authored"
+    },
+    "T1620": {
+      "parent": "T1620",
+      "scenarios": [
+        "SIM-EDR-013",
+        "SIM-EDR-014",
+        "SIM-MP-032",
+        "SIM-MP-037"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "EDR"
+      ],
+      "cards": [
+        "TTP-2026-0109",
+        "TTP-2026-0119",
+        "TTP-2026-0191",
+        "TTP-2026-0196"
+      ],
+      "detections": {
+        "abiocs": 4,
+        "analytics_modules": 3,
+        "biocs": 18,
+        "correlation_rules": 4,
+        "iocs": 15,
+        "xql_queries": 11
+      },
+      "evidence": "authored"
+    },
+    "T1621": {
+      "parent": "T1621",
+      "scenarios": [
+        "SIM-ITDR-002",
+        "SIM-ITDR-009",
+        "SIM-MP-008"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0038",
+        "TTP-2026-0104"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 4,
+        "biocs": 2,
+        "correlation_rules": 2,
+        "iocs": 3,
+        "xql_queries": 4
+      },
+      "evidence": "authored"
+    },
+    "T1649": {
+      "parent": "T1649",
+      "scenarios": [
+        "SIM-ITDR-017"
+      ],
+      "planes": [
+        "ITDR"
+      ],
+      "cards": [
+        "TTP-2026-0145"
+      ],
+      "detections": {
+        "abiocs": 1,
+        "analytics_modules": 1,
+        "biocs": 4,
+        "correlation_rules": 1,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1651": {
+      "parent": "T1651",
+      "scenarios": [
+        "SIM-CDR-017"
+      ],
+      "planes": [
+        "CDR"
+      ],
+      "cards": [
+        "TTP-2026-0112"
+      ],
+      "detections": {
+        "abiocs": 2,
+        "analytics_modules": 1,
+        "correlation_rules": 1,
+        "iocs": 17,
+        "xql_queries": 2
+      },
+      "evidence": "authored"
+    },
+    "T1656": {
+      "parent": "T1656",
+      "scenarios": [
+        "SIM-AIACC-004",
+        "SIM-AIRS-001",
+        "SIM-AIRS-002",
+        "SIM-AIRS-004",
+        "SIM-EMAIL-003",
+        "SIM-ITDR-008",
+        "SIM-KOI-002",
+        "SIM-KOI-005",
+        "SIM-KOI-006",
+        "SIM-KOI-007"
+      ],
+      "planes": [
+        "AIRS",
+        "AI_ACCESS",
+        "EMAIL",
+        "ITDR",
+        "KOI"
+      ],
+      "cards": [
+        "TTP-2026-0001",
+        "TTP-2026-0010",
+        "TTP-2026-0012",
+        "TTP-2026-0013",
+        "TTP-2026-0014",
+        "TTP-2026-0015",
+        "TTP-2026-0043",
+        "TTP-2026-0046",
+        "TTP-2026-0092",
+        "TTP-2026-0095",
+        "TTP-2026-0110",
+        "TTP-2026-0114"
+      ],
+      "detections": {
+        "abiocs": 4,
+        "analytics_modules": 27,
+        "biocs": 15,
+        "correlation_rules": 12,
+        "iocs": 32,
+        "xql_queries": 36
+      },
+      "evidence": "authored"
+    },
+    "T1657": {
+      "parent": "T1657",
+      "scenarios": [
+        "SIM-BROWSER-006",
+        "SIM-CDR-017",
+        "SIM-MP-022",
+        "SIM-MP-038"
+      ],
+      "planes": [
+        "ANALYTICS",
+        "BROWSER",
+        "CDR"
+      ],
+      "cards": [
+        "TTP-2026-0112",
+        "TTP-2026-0114",
+        "TTP-2026-0171",
+        "TTP-2026-0551"
+      ],
+      "detections": {
+        "abiocs": 6,
+        "analytics_modules": 5,
+        "biocs": 1,
+        "correlation_rules": 5,
+        "iocs": 34,
+        "xql_queries": 20
+      },
+      "evidence": "authored"
+    }
+  }
+}
