@@ -15,6 +15,7 @@ from __future__ import annotations
 import datetime as dt
 import importlib.util
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -23,6 +24,12 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = REPO_ROOT / "scripts" / "detections_sync.py"
 SECRET_BODY = "UNIQUE_RULE_BODY_MARKER_7f3a"
+
+pytestmark = pytest.mark.skipif(
+    shutil.which("git") is None,
+    reason="needs git to build pinned fixture checkouts; the prod image has none, "
+    "so CI enforces this in the host-run `python` job",
+)
 
 
 def _load_module():
