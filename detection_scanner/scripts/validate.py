@@ -135,6 +135,11 @@ KNOWN_DATASETS = frozenset({
     # the modeling rule maps into XDM fields). Registered so the modeling-rule
     # source name does not WARN as an invented dataset.
     "cortexsim_container_raw",
+    # AIRS AI Gateway OTel spans (HTTP collector, vendor paloaltonetworks /
+    # product airs) and the agent IdP audit stream (CyberArk Identity Security
+    # Platform). Both named by the ai-security-lab; neither confirmed in a
+    # tenant (SIM-AIRS-006/007).
+    "paloaltonetworks_airs_raw", "cyberark_isp_raw",
     # Plan 04 — EMAIL plane ingestion sources (Proofpoint TAP / M365 / Defender
     # for Office 365 message + threat telemetry).
     "proofpoint_tap_raw", "msft_o365_email", "msft_defender_o365",
