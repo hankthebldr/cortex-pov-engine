@@ -101,11 +101,12 @@ steps:
     name: "Preflight — gateway reachable, agent token accepted, one MCP session opened"
     command: |
       set -u
+      D=/tmp/cortexsim-airs-010; rm -rf "$D" || { echo "sandbox $D could not be cleared: an earlier run's state would leak into this one" >&2; exit 1; }
       for V in CORTEXSIM_AIRS_GW_URL CORTEXSIM_AIRS_GW_KEY CORTEXSIM_AGENT_TOKEN; do
         [ -n "$(printenv "$V" || true)" ] || { echo "OPERATOR_INPUT_MISSING var=$V: set it before this run. Nothing was sent." >&2; exit 1; }
       done
       case "$CORTEXSIM_AIRS_GW_URL" in https://*|http://*) ;; *) echo "CORTEXSIM_AIRS_GW_URL must start with https:// or http://" >&2; exit 1;; esac
-      D=/tmp/cortexsim-airs-010; rm -rf "$D" && mkdir -m 700 "$D" || { echo "sandbox $D could not be created fresh" >&2; exit 1; }
+      mkdir -m 700 "$D" || { echo "sandbox $D could not be created fresh" >&2; exit 1; }
       GW="${CORTEXSIM_AIRS_GW_URL%/}"; TAG="${CORTEXSIM_RUN_TAG:-cortexsim-airs-010-$(date +%s)}"
       printf '%s\n' "$GW${CORTEXSIM_AIRS_MODEL_PATH:-/v1/messages}" > "$D/model.url"
       printf '%s\n' "$GW${CORTEXSIM_AIRS_MCP_PREFIX:-}/${CORTEXSIM_AIRS_MCP_SLUG:-gitlab}/mcp" > "$D/mcp.url"

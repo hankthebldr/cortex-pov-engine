@@ -113,11 +113,12 @@ steps:
     name: "Preflight — open MCP sessions through the gateway as the agent and list tools (repeated)"
     command: |
       set -u
+      D=/tmp/cortexsim-airs-006; rm -rf "$D" || { echo "sandbox $D could not be cleared: an earlier run's state would leak into this one" >&2; exit 1; }
       for V in CORTEXSIM_AIRS_GW_URL CORTEXSIM_AIRS_GW_KEY CORTEXSIM_AGENT_TOKEN; do
         [ -n "$(printenv "$V" || true)" ] || { echo "OPERATOR_INPUT_MISSING var=$V: set it before this run. Nothing was sent." >&2; exit 1; }
       done
       case "$CORTEXSIM_AIRS_GW_URL" in https://*|http://*) ;; *) echo "CORTEXSIM_AIRS_GW_URL must start with https:// or http://" >&2; exit 1;; esac
-      D=/tmp/cortexsim-airs-006; rm -rf "$D" && mkdir -m 700 "$D" || { echo "sandbox $D could not be created fresh" >&2; exit 1; }
+      mkdir -m 700 "$D" || { echo "sandbox $D could not be created fresh" >&2; exit 1; }
       N="${CORTEXSIM_AIRS_REPEAT:-25}"; case "$N" in ''|*[!0-9]*) N=25;; esac; [ "$N" -ge 1 ] || N=1; [ "$N" -le 500 ] || N=500
       TAG="${CORTEXSIM_RUN_TAG:-cortexsim-airs-006-$(date +%s)}"
       MCP="${CORTEXSIM_AIRS_GW_URL%/}${CORTEXSIM_AIRS_MCP_PREFIX:-}/${CORTEXSIM_AIRS_MCP_SLUG:-gitlab}/mcp"
