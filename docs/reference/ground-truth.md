@@ -7,22 +7,22 @@ Every number below comes from `python3 scripts/generate_ground_truth.py`, which 
 
 | Metric | Value |
 |---|---:|
-| Loadable scenarios | 187 |
+| Loadable scenarios | 190 |
 | Scenarios rejected at load | 0 |
-| TTP cards | 185 |
+| TTP cards | 188 |
 | Detection planes | 13 |
-| Step-detections | 1328 |
-| Catalog detection objects | 2149 |
-| ABIOC+Analytics share (step-detections) | 16.4% |
-| Correlation share (step-detections) | 10.3% |
-| Distinct MITRE techniques (base) | 236 (125) |
+| Step-detections | 1344 |
+| Catalog detection objects | 2165 |
+| ABIOC+Analytics share (step-detections) | 16.2% |
+| Correlation share (step-detections) | 10.4% |
+| Distinct MITRE techniques (base) | 237 (126) |
 | EAL plugins | 27 |
 
 ### Scenarios per plane
 
 | Plane | Scenarios |
 |---|---:|
-| AIRS | 5 |
+| AIRS | 8 |
 | AI_ACCESS | 6 |
 | ANALYTICS | 39 |
 | BROWSER | 6 |
@@ -41,8 +41,8 @@ Every number below comes from `python3 scripts/generate_ground_truth.py`, which 
 | Metric | Value |
 |---|---:|
 | Stitched chains | 13 |
-| High-quality signals (stitched, non-marker step-detections) | 236/1328 (17.8%) |
-| Marker-only steps | 84/779 (10.8%) |
+| High-quality signals (stitched, non-marker step-detections) | 236/1344 (17.6%) |
+| Marker-only steps | 84/789 (10.7%) |
 | Scenarios with indicators | 16 |
 | Indicators (in-band) | 95 |
 | Indicators (not in-band) | 11 |
@@ -53,22 +53,22 @@ Every number below comes from `python3 scripts/generate_ground_truth.py`, which 
 |---|---:|
 | ABIOC | 161 |
 | Analytics | 56 |
-| BIOC | 361 |
-| Correlation | 137 |
+| BIOC | 366 |
+| Correlation | 140 |
 | IOC | 107 |
 | Prevention | 2 |
-| XQL | 504 |
+| XQL | 512 |
 
 ### Grouping keys (`make check-grouping`)
 
-1328 step-detections in 187 scenarios, analysed by key class (never by value). Only G-03 fails the gate. G-04 is the number of step-detections whose grouping key or severity the corpus does not yet declare.
+1344 step-detections in 190 scenarios, analysed by key class (never by value). Only G-03 fails the gate. G-04 is the number of step-detections whose grouping key or severity the corpus does not yet declare.
 
 | Code | Outcome | Count |
 |---|---|---:|
 | G-01 | WARN: Medium+ detections share no native key | 0 |
 | G-02 | WARN: stitched step carries only below-Medium detections | 2 |
 | G-03 | ERROR: stitching_key mapped to a custom destination | 0 |
-| G-04 | INFO: `GROUPING_KEY_UNKNOWN` | 972 |
+| G-04 | INFO: `GROUPING_KEY_UNKNOWN` | 983 |
 | G-05 | INFO: `BRIDGEABLE_IP_HOST` | 0 |
 
 ## Tool adapters
@@ -98,7 +98,7 @@ Every number below comes from `python3 scripts/generate_ground_truth.py`, which 
 |---|---:|
 | Index TCs evidenced by a scenario | 71/266 |
 | DET/HNT TCs evidenced | 69/107 |
-| S-13 tier disagreements | 120 |
+| S-13 tier disagreements | 121 |
 | S-14 posture-class-primary bindings | 1 |
 | PLT assertions authored | 6/43 rows (6 artifact(s), 6 row(s) no scenario reaches, 0 tenant-proven) |
 | POS assertions authored | 5/110 rows (5 artifact(s), 5 row(s) no scenario reaches, 0 tenant-proven) |

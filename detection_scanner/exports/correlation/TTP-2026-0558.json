@@ -1,0 +1,19 @@
+{
+  "content_note": "Every rule here is intent-only: a name, an id and a logic line that names the detections the rule would join. There is no query, schedule, severity or alert mapping, so nothing in this file can be imported into a tenant as-is. Author the rule in the XSIAM console from the logic line.",
+  "importable_rules": 0,
+  "mitre_techniques": [
+    "T1190",
+    "T1552",
+    "T1485"
+  ],
+  "rules": [
+    {
+      "content_status": "intent-only",
+      "deploy": null,
+      "logic": "(BIOC(AIRS GW Prompt Injection Guardrail Tripped On Agent Model Call) OR BIOC(AIRS GW Sensitive Data Guardrail Tripped On Agent Prompt PII Or Secret)) AND BIOC(AIRS GW MCP Tool Call Refused Outside Agent Tool Policy) GROUP BY agent_sub WITHIN 3600s",
+      "name": "AIRS GW Agent Trips Content Guardrail And Is Refused A Denied Tool",
+      "rule_id": "CR-AIRS-0010"
+    }
+  ],
+  "ttp_ref": "TTP-2026-0558"
+}

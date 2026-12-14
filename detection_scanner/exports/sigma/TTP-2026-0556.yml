@@ -1,0 +1,29 @@
+title: "AIRS AI Gateway \u2014 MCP Tool Policy Holds for an Identified Agent \u2014 AIRS GW MCP Tool Call Refused Outside Agent Tool Policy"
+id: ttp-2026-0556-bioc-01
+status: experimental
+description: |
+  The AI Gateway refused an MCP tools/call because the tool is outside the calling agent's policy. The span names the agent identity, the MCP server and the tool. UNVERIFIED FIELD NAMES. paloaltonetworks_airs_raw is the dataset the gateway's OTel export lands in through an XSIAM HTTP collector (ai-security-lab detections/xsiam/parsing-rules/airs-gateway-otel-normalize.xql). That parsing rule assumes a Portkey-style OTel schema and today normalises span_name, span_status_code, user_id, tool_name and guardrail_result. These cards also read http_status_code, mcp_server_name, agent_sub and auth_error, which the rule must be extended to extract. Read `describe dataset paloaltonetworks_airs_raw` on the tenant and correct the names before relying on any row count. tenant-verified is 0.
+  Canonical Cortex XQL body follows (preserve verbatim for XSIAM):
+  ----
+    dataset = paloaltonetworks_airs_raw
+    | filter span_name contains "tools/call"
+    | filter guardrail_result in ("deny", "block", "blocked") or http_status_code in (403, 401)
+    | filter agent_sub != null and tool_name != null
+    | fields _time, agent_sub, user_id, mcp_server_name, tool_name, guardrail_id, guardrail_result, http_status_code, trace_id
+  ----
+references:
+  - https://attack.mitre.org/techniques/T1485/
+author: CortexSim detection_scanner
+tags:
+    - attack.t1485
+    - attack.t1087
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    placeholder: replace_with_target_dialect_translation_of_xql
+  condition: selection
+falsepositives:
+  - Legitimate administrative tooling that mirrors the same telemetry shape.
+level: high

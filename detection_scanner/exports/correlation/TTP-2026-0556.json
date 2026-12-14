@@ -1,0 +1,19 @@
+{
+  "content_note": "Every rule here is intent-only: a name, an id and a logic line that names the detections the rule would join. There is no query, schedule, severity or alert mapping, so nothing in this file can be imported into a tenant as-is. Author the rule in the XSIAM console from the logic line.",
+  "importable_rules": 0,
+  "mitre_techniques": [
+    "T1059",
+    "T1087",
+    "T1485"
+  ],
+  "rules": [
+    {
+      "content_status": "intent-only",
+      "deploy": null,
+      "logic": "BIOC(AIRS GW MCP Tool Call Refused Outside Agent Tool Policy) GROUP BY agent_sub WITHIN 3600s HAVING count_distinct(tool_name) >= 2",
+      "name": "AIRS GW Agent Probes Multiple Denied MCP Tools",
+      "rule_id": "CR-AIRS-0006"
+    }
+  ],
+  "ttp_ref": "TTP-2026-0556"
+}

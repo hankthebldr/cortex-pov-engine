@@ -36,22 +36,22 @@
     "warnings": 0
   },
   "corpus": {
-    "abioc_analytics_share": 0.1637,
-    "catalog_detections": 2149,
+    "abioc_analytics_share": 0.1617,
+    "catalog_detections": 2165,
     "catalog_detections_by_kind": {
       "abioc": 169,
       "analytics": 322,
-      "bioc": 370,
-      "correlation": 203,
+      "bioc": 375,
+      "correlation": 206,
       "ioc": 448,
       "modeling": 5,
       "prevention": 3,
-      "xql": 629
+      "xql": 637
     },
-    "correlation_share": 0.1032,
+    "correlation_share": 0.1042,
     "detection_planes": 13,
     "methodology_family_counts": {
-      "F1": 140,
+      "F1": 143,
       "F10": 2,
       "F2": 28,
       "F3": 1,
@@ -62,11 +62,11 @@
       "F8": 1,
       "F9": 2
     },
-    "mitre_distinct_base_techniques": 125,
-    "mitre_distinct_techniques": 236,
-    "scenarios_loadable": 187,
+    "mitre_distinct_base_techniques": 126,
+    "mitre_distinct_techniques": 237,
+    "scenarios_loadable": 190,
     "scenarios_per_plane": {
-      "AIRS": 5,
+      "AIRS": 8,
       "AI_ACCESS": 6,
       "ANALYTICS": 39,
       "BROWSER": 6,
@@ -81,17 +81,17 @@
       "TIM": 9
     },
     "scenarios_rejected": 0,
-    "step_detections": 1328,
+    "step_detections": 1344,
     "step_detections_by_type": {
       "ABIOC": 161,
       "Analytics": 56,
-      "BIOC": 361,
-      "Correlation": 137,
+      "BIOC": 366,
+      "Correlation": 140,
       "IOC": 107,
       "Prevention": 2,
-      "XQL": 504
+      "XQL": 512
     },
-    "ttp_cards": 185
+    "ttp_cards": 188
   },
   "eal_plugins": 27,
   "generated_by": "scripts/generate_ground_truth.py",
@@ -100,11 +100,11 @@
       "G-01": 0,
       "G-02": 2,
       "G-03": 0,
-      "G-04": 972,
+      "G-04": 983,
       "G-05": 0
     },
-    "scenarios_analyzed": 187,
-    "step_detections_analyzed": 1328
+    "scenarios_analyzed": 190,
+    "step_detections_analyzed": 1344
   },
   "http_routes": {
     "apirouter_instances": 31,
@@ -120,7 +120,7 @@
   },
   "schema_version": 1,
   "signal_quality": {
-    "hq_share": 0.1777,
+    "hq_share": 0.1756,
     "hq_signals": 236,
     "indicators": 95,
     "indicators_not_in_band": 11,
@@ -137,11 +137,11 @@
       "KOI": "endpoint",
       "NDR": "network"
     },
-    "marker_only_share": 0.1078,
+    "marker_only_share": 0.1065,
     "marker_only_steps": 84,
     "scenarios_with_indicators": 16,
-    "step_detections": 1328,
-    "steps": 779,
+    "step_detections": 1344,
+    "steps": 789,
     "stitched_chain_ids": [
       "SIM-MP-023",
       "SIM-MP-024",
@@ -175,7 +175,7 @@
     },
     "det_hnt_evidenced": 69,
     "det_hnt_total": 107,
-    "payload_resolved": 187,
+    "payload_resolved": 190,
     "payload_unresolved": 0,
     "plt_assertions": {
       "artifacts": 6,
@@ -196,6 +196,6 @@
     "posture_class_primary_s14": 1,
     "tc_evidenced": 71,
     "tc_total": 266,
-    "tier_drift_s13": 120
+    "tier_drift_s13": 121
   }
 }

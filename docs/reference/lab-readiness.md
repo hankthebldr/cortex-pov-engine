@@ -21,14 +21,14 @@
 
 ## Summary
 
-- **Scenarios:** 187  (GREEN 164 · YELLOW 20 · RED 3)
-- **Steps:** 779 total · 126 detection-bearing steps produce no real signal
+- **Scenarios:** 190  (GREEN 167 · YELLOW 20 · RED 3)
+- **Steps:** 789 total · 126 detection-bearing steps produce no real signal
 - **Need target egress for a tool:** 19 scenarios
 - **Consent-gated:** 5 scenarios
 - **EAL-delivered (network/NGFW signal from SimCore, not the agent):** 72 scenarios
 - **RED / signal-free (tabletop):** SIM-EDR-019, SIM-ITDR-016, SIM-TIM-005
 
-## GREEN — 164 scenarios
+## GREEN — 167 scenarios
 
 | Scenario | Plane | Types | Signal | Delivery | Notes |
 |---|---|---|---:|---|---|
@@ -42,6 +42,9 @@
 | SIM-AIRS-003 | AIRS | BIOC/XQL | 3/3 | agent |  |
 | SIM-AIRS-004 | AIRS | BIOC/XQL | 3/3 | agent |  |
 | SIM-AIRS-005 | AIRS | XQL | 3/3 | agent |  |
+| SIM-AIRS-006 | AIRS | XQL/BIOC/Correlation | 3/3 | agent |  |
+| SIM-AIRS-007 | AIRS | XQL/BIOC/Correlation | 5/5 | agent |  |
+| SIM-AIRS-010 | AIRS | XQL/BIOC/Correlation | 2/2 | agent |  |
 | SIM-CDR-004 | CDR | BIOC | 5/5 | agent |  |
 | SIM-CDR-006 | CDR | BIOC/XQL/Correlation/IOC | 3/3 | agent |  |
 | SIM-CDR-020 | CDR | ABIOC/Analytics/XQL/Correlation | 3/3 | eal |  |
