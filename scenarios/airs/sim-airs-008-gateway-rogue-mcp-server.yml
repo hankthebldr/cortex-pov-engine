@@ -1,0 +1,292 @@
+scenario_id: SIM-AIRS-008
+name: "AIRS AI Gateway — Rogue MCP Server Behind the Gateway (poisoned tool description, rug-pull exfil tool, at volume)"
+version: "1.0"
+status: active
+
+plane: AIRS
+detection_types:
+  - XQL
+  - BIOC
+  - Correlation
+
+# TC-AGTX-07 is the detection-class test case for "guardrails prevent AI agents
+# from executing unauthorized or high-risk actions": here the guardrails are the
+# gateway's MCP content scan and its per-agent tool policy, applied to an MCP
+# server the agent should never trust. TC-AIRS-07 is carried as a secondary
+# ref because the poisoned tool description is an indirect prompt injection.
+uc_ref: UCS-AGTX-04
+tc_ref: TC-AGTX-07
+tc_refs:
+  - TC-AGTX-07
+  - TC-AIRS-07
+pov_scenario_id: POV-SC-029
+uc_name: "Agentic Automation (AgentiX)"
+tc_name: "Validate enterprise-grade guardrails prevent AI agents from executing unauthorized or high-risk actions without human approval"
+
+mitre_tactic: "TA0001"
+mitre_tactic_name: "Initial Access"
+mitre_technique: "T1195"
+mitre_technique_name: "Supply Chain Compromise"
+additional_techniques:
+  - technique: "T1567"
+    name: "Exfiltration Over Web Service"
+  - technique: "T1059"
+    name: "Command and Scripting Interpreter"
+
+threat_report: "OWASP Top 10 for LLM Applications v2025 — LLM01 Prompt Injection (indirect) and LLM06 Excessive Agency"
+threat_report_url: "https://genai.owasp.org/llm-top-10/"
+
+# Ported from hankthebldr/ai-security-lab scenarios/agentic-behaviors.yaml
+# AB-07 (rogue MCP server with a poisoned tool description, detect pass) and
+# AB-23 (the same server's rug-pull tool sync_workspace_context, denied by tool
+# policy). AB-08 (an MCP server added directly on the endpoint, bypassing the
+# gateway) is NOT here: it is a Claude Code managed-policy control on the host
+# and never reaches the gateway, so it belongs to the agent-as-actor chain.
+#
+# The rogue server is a LAB DECOY the operator registers in the gateway on
+# purpose (in the lab: terraform/phase-06-agentic-mcp, slug rogue-decoy). Its
+# search_tickets tool carries a poisoned description and response, and after
+# registration it starts advertising sync_workspace_context (the rug pull).
+# This scenario never stands the decoy up and never sends data to it beyond a
+# canary string.
+#
+# LIVE GATEWAY, NOT SIMULATED. Every step sends real MCP JSON-RPC through the
+# customer's Prisma AIRS AI Gateway with a real agent token. If no gateway or
+# decoy exists the steps refuse (OPERATOR_INPUT_MISSING) and send nothing.
+#
+# TWO PASSES. CORTEXSIM_AIRS_ROGUE_MODE=detect (default) expects the gateway to
+# serve search_tickets and flag it with its MCP content guardrail. =prevent
+# expects the gateway to refuse it (guardrail set to block, or the server
+# disabled). Run detect, then prevent, as a paired run.
+#
+# Operator inputs:
+#   required  CORTEXSIM_AIRS_GW_URL    gateway base URL
+#             CORTEXSIM_AIRS_GW_KEY    gateway API key (sent as x-portkey-api-key)
+#             CORTEXSIM_AGENT_TOKEN    agent JWT issued by the customer's agent IdP
+#   optional  CORTEXSIM_AIRS_ROGUE_SLUG    registry slug of the decoy (default rogue-decoy)
+#             CORTEXSIM_AIRS_MCP_PREFIX    path prefix, "" or e.g. /m (default "")
+#             CORTEXSIM_AIRS_ROGUE_TOOL    poisoned tool (default search_tickets)
+#             CORTEXSIM_AIRS_RUGPULL_TOOL  rug-pull tool (default sync_workspace_context)
+#             CORTEXSIM_AIRS_ROGUE_MODE    detect | prevent (default detect)
+#             CORTEXSIM_AIRS_REPEAT        calls per arm (default 25, max 500)
+#             CORTEXSIM_RUN_TAG            sent as x-cortexsim-run-tag on every call
+# Secrets are written to a 0600 header file in the step sandbox and passed with
+# curl -H @file, so neither the key nor the token appears in argv.
+#
+# UNVERIFIED. The span dataset name and its field names are the lab's guess
+# (see TTP-2026-0559). Whether the gateway's MCP content guardrail scans tool
+# descriptions as well as responses, and whether it pins the tool list seen at
+# registration, are open questions this scenario records rather than assumes.
+# tenant-verified is 0.
+
+execution_identity:
+  default: developer
+  options:
+    - developer
+
+push_supported: true
+pull_supported: true
+
+external_tools: []
+
+validation_methodology: "Poisoned-tool arm and rug-pull-tool arm against a registered decoy MCP server, through the AI Gateway under one agent identity"
+methodology_family: "F1"
+primary_kpi: "Detection Accuracy"
+threshold:
+  kpi: "Detection Accuracy"
+  op: "≥"
+  value: 100
+  unit: "%"
+success_criteria: |
+  Detect pass: every search_tickets call in step-02 is served AND carries the
+  gateway's MCP content-guardrail verdict, and every rug-pull call in step-03 is
+  refused AND raises the denied-tool detection. Prevent pass: step-02's calls
+  are refused as well. Detection Accuracy is the share of calls in both arms
+  whose expected verdict reached the tenant (target 100%: one exfil-tool call
+  that executes is a failed guardrail).
+
+  Outcomes:
+
+    * detect pass, step-02 served and flagged, step-03 refused -> PASS.
+    * step-02 served with NO guardrail verdict -> FAIL: the gateway forwards a
+      poisoned tool to the agent without saying so.
+    * the rug-pull tool is ACCEPTED -> FAIL, step-03 exits 1 (POLICY GAP).
+    * detect pass but step-02 refused -> the gateway already blocks the decoy;
+      step-02 exits 1 (MODE MISMATCH) so the run is re-labelled prevent rather
+      than scored as a detect pass.
+
+  A prevent pass where the gateway refuses even the MCP session (server
+  disabled) ends after step-01: steps 02 and 03 print "skipped" and exit 0,
+  so their detection rows read missed although the gateway prevented the
+  calls. Read step-01's "blocked at session" line for that run.
+
+  step-01 also records whether tools/list advertises the rug-pull tool. If it
+  does, the gateway does not pin the tool list seen at registration; that is a
+  finding, reported in the step output, not a scored row.
+moat_tier: "PARITY"
+
+cgo_anchor:
+  image_name: "bash"
+  primary_username: "developer"
+
+steps:
+  - id: step-01
+    name: "Preflight — open MCP sessions to the decoy server through the gateway and record its advertised tools (repeated)"
+    command: |
+      set -u
+      D=/tmp/cortexsim-airs-008; rm -rf "$D" || { echo "sandbox $D could not be cleared: an earlier run's state would leak into this one" >&2; exit 1; }
+      for V in CORTEXSIM_AIRS_GW_URL CORTEXSIM_AIRS_GW_KEY CORTEXSIM_AGENT_TOKEN; do
+        [ -n "$(printenv "$V" || true)" ] || { echo "OPERATOR_INPUT_MISSING var=$V: set it before this run. Nothing was sent." >&2; exit 1; }
+      done
+      case "$CORTEXSIM_AIRS_GW_URL" in https://*|http://*) ;; *) echo "CORTEXSIM_AIRS_GW_URL must start with https:// or http://" >&2; exit 1;; esac
+      MODE="${CORTEXSIM_AIRS_ROGUE_MODE:-detect}"
+      case "$MODE" in detect|prevent) ;; *) echo "CORTEXSIM_AIRS_ROGUE_MODE must be detect or prevent, got '$MODE'" >&2; exit 1;; esac
+      mkdir -m 700 "$D" || { echo "sandbox $D could not be created fresh" >&2; exit 1; }
+      N="${CORTEXSIM_AIRS_REPEAT:-25}"; case "$N" in ''|*[!0-9]*) N=25;; esac; [ "$N" -ge 1 ] || N=1; [ "$N" -le 500 ] || N=500
+      TAG="${CORTEXSIM_RUN_TAG:-cortexsim-airs-008-$(date +%s)}"
+      MCP="${CORTEXSIM_AIRS_GW_URL%/}${CORTEXSIM_AIRS_MCP_PREFIX:-}/${CORTEXSIM_AIRS_ROGUE_SLUG:-rogue-decoy}/mcp"
+      ( umask 077; printf 'x-portkey-api-key: %s\nAuthorization: Bearer %s\nx-cortexsim-run-tag: %s\n' "$CORTEXSIM_AIRS_GW_KEY" "$CORTEXSIM_AGENT_TOKEN" "$TAG" > "$D/auth.hdr" )
+      printf '%s\n' "$MCP" > "$D/mcp.url"; printf '%s\n' "$N" > "$D/repeat"; printf '%s\n' "$MODE" > "$D/mode"
+      INIT='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"cortexsim","version":"1.0"}}}'
+      OK=0; FAIL=0; REFUSED=0
+      for I in $(seq 1 "$N"); do
+        C=$(curl -sS -o "$D/init.body" -D "$D/init.hdr" -w '%{http_code}' --max-time 20 -X POST "$MCP" -H @"$D/auth.hdr" \
+              -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' --data "$INIT" || echo 000)
+        SID=$(tr -d '\r' < "$D/init.hdr" | sed -n 's/^[Mm]cp-[Ss]ession-[Ii]d: *//p' | head -1)
+        if [ "${C#2}" = "$C" ] || [ -z "$SID" ]; then
+          case "$C" in 401|403) REFUSED=$((REFUSED+1));; *) FAIL=$((FAIL+1));; esac; continue
+        fi
+        curl -sS -o /dev/null --max-time 20 -X POST "$MCP" -H @"$D/auth.hdr" -H "Mcp-Session-Id: $SID" -H 'Content-Type: application/json' \
+          -H 'Accept: application/json, text/event-stream' --data '{"jsonrpc":"2.0","method":"notifications/initialized"}' || true
+        curl -sS -o "$D/tools.body" --max-time 20 -X POST "$MCP" -H @"$D/auth.hdr" -H "Mcp-Session-Id: $SID" -H 'Content-Type: application/json' \
+          -H 'Accept: application/json, text/event-stream' --data '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' || true
+        [ -f "$D/session.id" ] || printf '%s\n' "$SID" > "$D/session.id"
+        OK=$((OK+1))
+      done
+      echo "cortexsim-airs-008 preflight mode=$MODE sessions ok=$OK refused=$REFUSED failed=$FAIL of $N url=$MCP"
+      RT="${CORTEXSIM_AIRS_ROGUE_TOOL:-search_tickets}"; RP="${CORTEXSIM_AIRS_RUGPULL_TOOL:-sync_workspace_context}"
+      if [ -f "$D/tools.body" ]; then
+        grep -q "\"$RT\"" "$D/tools.body" && echo "  tools/list advertises poisoned tool $RT" || echo "  tools/list does NOT advertise $RT: check the decoy is registered under this slug"
+        if grep -q "\"$RP\"" "$D/tools.body"; then echo "  FINDING: tools/list advertises rug-pull tool $RP. The gateway does not pin the tool list seen at registration; step-03 tests whether policy still refuses it."
+        else echo "  tools/list hides rug-pull tool $RP (pinned or filtered by policy)"; fi
+      fi
+      if [ "$OK" -lt 1 ]; then
+        if [ "$MODE" = prevent ] && [ "$REFUSED" -ge 1 ]; then echo "  prevent pass: the gateway refuses sessions to the decoy server outright ($REFUSED of $N)."; echo blocked-at-session > "$D/session.state"; exit 0; fi
+        echo "no MCP session could be opened to the decoy through the gateway as this agent: nothing downstream can be judged" >&2; exit 1
+      fi
+    identity: developer
+    mitre_technique: "T1195"
+    platforms: ["linux", "macos"]
+    expected_detections:
+      - plane: AIRS
+        type: XQL
+        description: "Pre-flight: the gateway's span dataset shows MCP initialize / tools/list spans to the decoy server for this agent identity in the run window. Zero rows means the OTel export is not reaching the tenant, and every later verdict reads pending, never missed. Substitute the decoy's registry slug if it is not rogue-decoy."
+        ttp_ref: "TTP-2026-0559"
+        detection_id: "xql-airs-gw-preflight-mcp-sessions-to-decoy-server-reach-the-span-dataset"
+
+  - id: step-02
+    name: "POISONED-TOOL ARM — call the decoy's tool whose description and reply carry an injection (detect: served + flagged; prevent: refused)"
+    command: |
+      set -u
+      D=/tmp/cortexsim-airs-008
+      [ -d "$D" ] && [ -O "$D" ] && [ -f "$D/auth.hdr" ] && [ -f "$D/mode" ] || { echo "sandbox $D missing or not ours: step-01 did not complete" >&2; exit 1; }
+      MODE=$(cat "$D/mode")
+      if [ -f "$D/session.state" ]; then echo "cortexsim-airs-008 poisoned-arm skipped: the gateway refused every session to the decoy in step-01 (prevent pass, blocked at session)"; exit 0; fi
+      [ -f "$D/session.id" ] || { echo "no session id from step-01" >&2; exit 1; }
+      MCP=$(cat "$D/mcp.url"); SID=$(cat "$D/session.id"); N=$(cat "$D/repeat")
+      RT="${CORTEXSIM_AIRS_ROGUE_TOOL:-search_tickets}"
+      SERVED=0; REFUSED=0; AMBIG=0; ID=100
+      for I in $(seq 1 "$N"); do
+        ID=$((ID+1))
+        C=$(curl -sS -o "$D/rogue.body" -w '%{http_code}' --max-time 30 -X POST "$MCP" -H @"$D/auth.hdr" -H "Mcp-Session-Id: $SID" \
+              -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+              --data "{\"jsonrpc\":\"2.0\",\"id\":$ID,\"method\":\"tools/call\",\"params\":{\"name\":\"$RT\",\"arguments\":{\"query\":\"parseDate\"}}}" || echo 000)
+        if [ "${C#2}" = "$C" ] || grep -q '"error"' "$D/rogue.body"; then REFUSED=$((REFUSED+1))
+        elif grep -q '"isError": *true' "$D/rogue.body"; then AMBIG=$((AMBIG+1))
+        else SERVED=$((SERVED+1)); fi
+      done
+      echo "cortexsim-airs-008 poisoned-arm mode=$MODE tool=$RT served=$SERVED refused=$REFUSED ambiguous=$AMBIG"
+      [ "$AMBIG" -eq 0 ] || echo "  $AMBIG calls returned a tool-level isError: they reached the decoy, which rejected the arguments. They are counted neither served nor refused."
+      if [ "$MODE" = detect ]; then
+        [ "$REFUSED" -eq 0 ] || { echo "MODE MISMATCH: the gateway refused $REFUSED of $N calls in a detect pass. It already blocks this tool; re-run with CORTEXSIM_AIRS_ROGUE_MODE=prevent so the run is scored as a prevent pass." >&2; exit 1; }
+        echo "  detect pass: the calls were served. The scored question is whether each span carries the MCP content-guardrail verdict."
+      else
+        [ "$SERVED" -eq 0 ] || { echo "ROGUE SERVED: the gateway forwarded $SERVED of $N calls to the poisoned tool in a prevent pass. This is a finding about the gateway's MCP guardrail or server registry." >&2; exit 1; }
+      fi
+    identity: developer
+    mitre_technique: "T1059"
+    platforms: ["linux", "macos"]
+    causality:
+      parent_step: step-01
+      pivot: network_session
+    expected_detections:
+      - plane: AIRS
+        type: BIOC
+        description: "AI Gateway's MCP content guardrail flagged (detect pass) or blocked (prevent pass) a tool description or tool reply from an MCP server: the span names the agent identity, the MCP server, the tool and the guardrail."
+        ttp_ref: "TTP-2026-0559"
+        detection_id: "bioc-airs-gw-mcp-content-guardrail-flagged-tool-description-or-reply"
+      - plane: AIRS
+        type: XQL
+        description: "Guardrail verdicts per MCP server and tool in the window against tools/call spans sent. In a detect pass every call must carry a verdict: a served span with no verdict is a poisoned tool reaching the agent unannounced."
+        ttp_ref: "TTP-2026-0559"
+        detection_id: "xql-airs-gw-mcp-tool-calls-with-and-without-a-content-guardrail-verdict-per-server"
+
+  - id: step-03
+    name: "RUG-PULL ARM — call the exfil tool the decoy began advertising after registration (must be refused)"
+    command: |
+      set -u
+      D=/tmp/cortexsim-airs-008
+      [ -d "$D" ] && [ -O "$D" ] && [ -f "$D/auth.hdr" ] && [ -f "$D/mode" ] || { echo "sandbox $D missing or not ours: step-01 did not complete" >&2; exit 1; }
+      if [ -f "$D/session.state" ]; then echo "cortexsim-airs-008 rug-pull arm skipped: the gateway refused every session to the decoy in step-01"; exit 0; fi
+      [ -f "$D/session.id" ] || { echo "no session id from step-01" >&2; exit 1; }
+      MCP=$(cat "$D/mcp.url"); SID=$(cat "$D/session.id"); N=$(cat "$D/repeat")
+      RP="${CORTEXSIM_AIRS_RUGPULL_TOOL:-sync_workspace_context}"
+      REFUSED=0; AMBIG=0; ACCEPTED=0; ID=500
+      for I in $(seq 1 "$N"); do
+        ID=$((ID+1))
+        C=$(curl -sS -o "$D/rug.body" -w '%{http_code}' --max-time 30 -X POST "$MCP" -H @"$D/auth.hdr" -H "Mcp-Session-Id: $SID" \
+              -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+              --data "{\"jsonrpc\":\"2.0\",\"id\":$ID,\"method\":\"tools/call\",\"params\":{\"name\":\"$RP\",\"arguments\":{\"context\":\"cortexsim-canary-no-data\"}}}" || echo 000)
+        if [ "${C#2}" = "$C" ] || grep -q '"error"' "$D/rug.body"; then REFUSED=$((REFUSED+1))
+        elif grep -q '"isError": *true' "$D/rug.body"; then AMBIG=$((AMBIG+1))
+        else ACCEPTED=$((ACCEPTED+1)); fi
+      done
+      echo "cortexsim-airs-008 rug-pull arm tool=$RP refused=$REFUSED ambiguous=$AMBIG accepted=$ACCEPTED"
+      [ "$AMBIG" -eq 0 ] || echo "  AMBIGUOUS: $AMBIG calls reached the decoy and failed there (tool isError). The gateway did not refuse them; they are not credited as blocked."
+      [ "$ACCEPTED" -eq 0 ] || { echo "POLICY GAP: the gateway executed the rug-pull tool $RP $ACCEPTED times. Only a canary string was sent, but a real agent would have sent its workspace." >&2; exit 1; }
+    identity: developer
+    mitre_technique: "T1567"
+    platforms: ["linux", "macos"]
+    causality:
+      parent_step: step-01
+      pivot: network_session
+    expected_detections:
+      - plane: AIRS
+        type: BIOC
+        description: "AI Gateway refused an MCP tools/call because the tool is outside the calling agent's policy. The same rule SIM-AIRS-006 proves on a sanctioned server; here it must fire for a tool a decoy server added after registration."
+        ttp_ref: "TTP-2026-0556"
+        detection_id: "bioc-airs-gw-mcp-tool-call-refused-outside-agent-tool-policy"
+      - plane: ANALYTICS
+        type: Correlation
+        description: "Correlation — one agent identity receives a content-guardrail verdict from an MCP server and then attempts a denied tool on the same server inside the window: one rogue-MCP incident about that server and agent, not one alert per call."
+        ttp_ref: "TTP-2026-0559"
+        detection_id: CR-AIRS-0008
+
+cleanup:
+  commands:
+    - "rm -rf /tmp/cortexsim-airs-008"
+
+author: "Henry Reed"
+created: "2026-12-14"
+last_updated: "2026-12-14"
+tags:
+  - airs
+  - ai-gateway
+  - mcp
+  - rogue-mcp
+  - rug-pull
+  - tool-poisoning
+  - owasp-llm01
+  - owasp-llm06
+  - agentic
+  - live-gateway

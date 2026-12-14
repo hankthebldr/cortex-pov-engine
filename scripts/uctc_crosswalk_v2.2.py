@@ -460,6 +460,10 @@ CROSSWALK: dict[str, tuple[list[str], str, str]] = {
         "AI Gateway agent identity: no token, forged signature and alg=none refused; a suspended "
         "agent's still-valid token replayed and its use detected. Ported from ai-security-lab "
         "AB-01, AB-17, AB-18, AB-19."),
+    "SIM-AIRS-008": (["TC-AGTX-07", "TC-AIRS-07"], REMAP,
+        "Rogue MCP server registered behind the AI Gateway: poisoned tool description flagged by the "
+        "MCP content guardrail, rug-pull exfil tool refused by tool policy. Ported from "
+        "ai-security-lab AB-07 and AB-23."),
     "SIM-AIRS-010": (["TC-AIRS-07", "TC-AGTX-07"], REMAP,
         "Sustained weighted agent traffic through the live AI Gateway (benign majority as the "
         "false-positive guard; injection, PII, secrets, denied tools, token-less calls)."),
