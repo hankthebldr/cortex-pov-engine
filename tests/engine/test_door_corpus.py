@@ -84,6 +84,16 @@ detections) moved to feature/scenarios-cloud-posture for a 1.4.x release. Total
 ngfw_threat fall; NO_DATASET 223 -> 199, DOORS_UNKNOWN 61 -> 60, NO_PROVIDER
 39 -> 20. The collector route is unchanged. With every door open, ready
 155 -> 138 and not_evaluated 8 -> 7; with none, needs_doors 197 -> 180.
+
+Re-pinned 2026-12-14 for SIM-AIRS-006 / -007 / -010 (TTP-2026-0556..0558), the
+AI Gateway scenarios ported from ai-security-lab: total 1,328 -> 1,344. Their 13
+paloaltonetworks_airs_raw detections are DOORS_UNKNOWN: the gateway exports its
+own spans to a tenant HTTP collector, which no door models (http_collector is a
+SimCore target they never POST to; prisma_airs verifies panw_prisma_airs_raw).
+With the cyberark_isp_raw row that is DOORS_UNKNOWN 60 -> 74; the two Correlation
+rows are NO_DATASET (199 -> 201). All three read ``not_evaluated`` with every door
+open or none (7 -> 10). XDR_AGENT_SOLE, DOOR_COUNTS and the collector route are
+unchanged.
 """
 from __future__ import annotations
 
@@ -158,7 +168,7 @@ DOOR_COUNTS: dict[str, tuple[int, int]] = {
 # the 68 on collector steps (47 IOC, 21 correlation), less the 2 the beta merge
 # removed, plus SIM-KOI-012's Prevention row, less SIM-EDR-025's (now an ABIOC).
 UNDERIVED: dict[str, int] = {
-    "CARD_NOT_FOUND": 0, "NO_DATASET": 199, "DOORS_UNKNOWN": 60, "NO_PROVIDER": 20,
+    "CARD_NOT_FOUND": 0, "NO_DATASET": 201, "DOORS_UNKNOWN": 74, "NO_PROVIDER": 20,
     "UNREGISTERED_DATASET": 0,
 }
 COLLECTOR_BY_TYPE: dict[str, int] = {
@@ -203,7 +213,7 @@ def test_corpus_door_counts(corpus):
                 for door in {d for element in req.all_of for d in element}:
                     door_dets[door] += 1
                     door_scen.setdefault(door, set()).add(sc["scenario_id"])
-    assert total == 1328
+    assert total == 1344
     assert collector == 216
     assert door_dets["xdr_agent"] == 522, (
         "509 (514 xdr_data less the 5 on collector steps) less 5 the beta merge removed, "
@@ -222,9 +232,9 @@ def test_corpus_door_counts(corpus):
 
 # With every door open for one agent, a scenario still falls short only on what no
 # door can open here: collector routes (no target resolved) and underived rows.
-# needs_doors 11 are collector-only scenarios; not_evaluated 8 derive no detection.
-ALL_OPEN_STATES: dict[str, int] = {"ready": 138, "partial": 31, "needs_doors": 11, "not_evaluated": 7}
-NONE_OPEN_STATES: dict[str, int] = {"needs_doors": 180, "not_evaluated": 7}
+# needs_doors 11 are collector-only scenarios; not_evaluated 10 derive no detection (3 are the AI Gateway scenarios, DOORS_UNKNOWN).
+ALL_OPEN_STATES: dict[str, int] = {"ready": 138, "partial": 31, "needs_doors": 11, "not_evaluated": 10}
+NONE_OPEN_STATES: dict[str, int] = {"needs_doors": 180, "not_evaluated": 10}
 
 
 def test_corpus_readiness(corpus):
@@ -239,11 +249,11 @@ def test_corpus_readiness(corpus):
         for key in ("total", "scorable", "underived", "route_blocked", "unevaluated"):
             sums[key] += out[key]
         none_open[scenario_readiness(sc, set(), agent_id="a1", catalog=cat, registry=registry)["state"]] += 1
-    assert sums["total"] == 1328
+    assert sums["total"] == 1344
     assert sums["route_blocked"] == 216
     assert sums["unevaluated"] == 0
     assert sums["underived"] == sum(UNDERIVED.values())
     # Every derived detection off the collector route is scorable when every door is open.
-    assert sums["scorable"] == 1328 - 216 - sum(UNDERIVED.values())
+    assert sums["scorable"] == 1344 - 216 - sum(UNDERIVED.values())
     assert dict(all_open) == ALL_OPEN_STATES
     assert dict(none_open) == NONE_OPEN_STATES

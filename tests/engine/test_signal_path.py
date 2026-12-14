@@ -163,7 +163,10 @@ def test_corpus_signal_paths():
 
     2026-11-15: the CSPM, ASM and AI_SPM planes moved to
     feature/scenarios-cloud-posture for a 1.4.x release: ENDPOINT 549 -> 516,
-    CLOUD 41 -> 19, NONE 111 -> 95."""
+    CLOUD 41 -> 19, NONE 111 -> 95.
+
+    SIM-AIRS-006 / -007 / -010 on 2026-12-14: ENDPOINT 516 -> 526 (their
+    10 steps, all curl calls to the AI Gateway from the beacon host)."""
     counts: dict[str, int] = {}
     unplaced = []
     for sid, step in _corpus_steps():
@@ -172,4 +175,4 @@ def test_corpus_signal_paths():
         if sig["unplaced"]:
             unplaced.append((sid, step.get("id"), sig["unplaced"]))
     assert unplaced == []
-    assert counts == {"ENDPOINT": 516, "COLLECTOR": 100, "WIRE": 49, "CLOUD": 19, "NONE": 95}
+    assert counts == {"ENDPOINT": 526, "COLLECTOR": 100, "WIRE": 49, "CLOUD": 19, "NONE": 95}
