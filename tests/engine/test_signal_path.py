@@ -166,7 +166,9 @@ def test_corpus_signal_paths():
     CLOUD 41 -> 19, NONE 111 -> 95.
 
     SIM-AIRS-006 / -007 / -010 on 2026-12-14: ENDPOINT 516 -> 526 (their
-    10 steps, all curl calls to the AI Gateway from the beacon host)."""
+    10 steps, all curl calls to the AI Gateway from the beacon host).
+
+    SIM-AIRS-008 on 2026-12-14: ENDPOINT 526 -> 529 (its 3 steps, same shape)."""
     counts: dict[str, int] = {}
     unplaced = []
     for sid, step in _corpus_steps():
@@ -175,4 +177,4 @@ def test_corpus_signal_paths():
         if sig["unplaced"]:
             unplaced.append((sid, step.get("id"), sig["unplaced"]))
     assert unplaced == []
-    assert counts == {"ENDPOINT": 526, "COLLECTOR": 100, "WIRE": 49, "CLOUD": 19, "NONE": 95}
+    assert counts == {"ENDPOINT": 529, "COLLECTOR": 100, "WIRE": 49, "CLOUD": 19, "NONE": 95}
