@@ -452,6 +452,17 @@ CROSSWALK: dict[str, tuple[list[str], str, str]] = {
         "Excessive agency / tool-call abuse — anomalous model behavior against agent guardrails."),
     "SIM-AIRS-005": (["TC-AIRS-08"], REMAP,
         "Unbounded consumption — token-exhaustion DoS as a runtime behavioral anomaly."),
+    "SIM-AIRS-006": (["TC-AGTX-07"], REMAP,
+        "AI Gateway per-agent MCP tool policy: allowed tools served, denied destructive tools "
+        "(delete project, user enumeration, self-merge) refused, live and at volume. Ported from "
+        "ai-security-lab AB-02..06 and AB-22."),
+    "SIM-AIRS-007": (["TC-AGTX-07"], REMAP,
+        "AI Gateway agent identity: no token, forged signature and alg=none refused; a suspended "
+        "agent's still-valid token replayed and its use detected. Ported from ai-security-lab "
+        "AB-01, AB-17, AB-18, AB-19."),
+    "SIM-AIRS-010": (["TC-AIRS-07", "TC-AGTX-07"], REMAP,
+        "Sustained weighted agent traffic through the live AI Gateway (benign majority as the "
+        "false-positive guard; injection, PII, secrets, denied tools, token-less calls)."),
 
     # ── TIM ────────────────────────────────────────────────────────────────
     "SIM-TIM-001": (["TC-TH-02", "TC-TIM-02", "TC-XTI-03", "TC-NDR-06"], REMAP,

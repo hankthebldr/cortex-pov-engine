@@ -1,0 +1,241 @@
+{
+  "id": "TTP-2026-0556",
+  "schema_version": "1.0.0",
+  "entry_version": "1.0.0",
+  "status": "active",
+  "metadata": {
+    "created_at": "2026-12-14T00:00:00+00:00",
+    "updated_at": "2026-12-14",
+    "authors": [
+      {
+        "name": "Henry Reed",
+        "role": "author"
+      }
+    ],
+    "tags": [
+      "plane-airs",
+      "ai-gateway",
+      "mcp",
+      "tool-policy",
+      "agent-identity",
+      "owasp-llm06",
+      "severity-high",
+      "agentic"
+    ],
+    "source_refs": [
+      "SRC-MITRE-ATTACK",
+      "SRC-OWASP-LLM",
+      "SRC-MITRE-ATLAS"
+    ],
+    "pov_engine": {
+      "engine_version_min": "0.1.0",
+      "auto_load": true,
+      "simulation_class": "web",
+      "destructive": false,
+      "requires_network_egress": true,
+      "requires_internet": false,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "estimated_runtime_seconds": 300,
+      "cleanup_required": true,
+      "safety_class": "lab-only"
+    }
+  },
+  "identity": {
+    "name": "AIRS AI Gateway — MCP Tool Policy Holds for an Identified Agent",
+    "summary": "An identified coding agent calls its permitted MCP tools and then tools outside its policy (delete project, enumerate users, self-merge) through the Prisma AIRS AI Gateway, N times each. The gateway must serve the first arm and refuse the second, and the refusals must reach XSIAM.",
+    "description": "Agent tool policy is the control that stands between an over-eager or hijacked coding agent and a destructive MCP tool. In the AI-security lab the agent claude-code-developer holds an Idira-issued JWT and reaches the GitLab MCP server only through the AIRS AI Gateway, whose policy allows read and propose tools (list_work_items, get_project, create_issue, save_merge_request) and denies save_project, get_user and accept_merge_request. The scenario opens MCP sessions through the gateway as that agent, runs an allowed arm and a denied arm at volume, and counts gateway refusals separately from tool-level errors, which are never credited as blocks. A denied tool that executes fails the step and names the tool. Detection reads the gateway's OTel spans: a BIOC per refused call, a count per agent and tool that must equal the calls sent, and a correlation that raises one incident when one agent tries two or more distinct denied tools. UNVERIFIED FIELD NAMES. paloaltonetworks_airs_raw is the dataset the gateway's OTel export lands in through an XSIAM HTTP collector (ai-security-lab detections/xsiam/parsing-rules/airs-gateway-otel-normalize.xql). That parsing rule assumes a Portkey-style OTel schema and today normalises span_name, span_status_code, user_id, tool_name and guardrail_result. These cards also read http_status_code, mcp_server_name, agent_sub and auth_error, which the rule must be extended to extract. Read `describe dataset paloaltonetworks_airs_raw` on the tenant and correct the names before relying on any row count. tenant-verified is 0.",
+    "severity": "high",
+    "confidence": "medium"
+  },
+  "threat_context": {
+    "actors": [],
+    "campaigns": [],
+    "malware_families": [],
+    "industries_targeted": [
+      "technology"
+    ],
+    "first_observed": "2025-06-01"
+  },
+  "mitre_attack": {
+    "matrix": "enterprise",
+    "techniques": [
+      {
+        "technique_id": "T1059",
+        "name": "Command and Scripting Interpreter",
+        "tactic_ids": [
+          "TA0002"
+        ],
+        "tactic_names": [
+          "Execution"
+        ]
+      },
+      {
+        "technique_id": "T1087",
+        "name": "Account Discovery",
+        "tactic_ids": [
+          "TA0007"
+        ],
+        "tactic_names": [
+          "Discovery"
+        ]
+      },
+      {
+        "technique_id": "T1485",
+        "name": "Data Destruction",
+        "tactic_ids": [
+          "TA0040"
+        ],
+        "tactic_names": [
+          "Impact"
+        ]
+      }
+    ],
+    "kill_chain_phase": "actions-on-objectives",
+    "data_sources": [
+      "Application Log: Application Log Content",
+      "Network Traffic: Network Traffic Content"
+    ],
+    "atlas_techniques": [
+      {
+        "atlas_id": "AML.T0053",
+        "name": "LLM Plugin Compromise",
+        "atlas_tactic": "Execution"
+      }
+    ]
+  },
+  "execution": {
+    "target_platform": "linux",
+    "execution_framework": "custom-cortex",
+    "framework_reference_id": "SIM-AIRS-006 live AI Gateway calls (curl), ported from hankthebldr/ai-security-lab scenarios/agentic-behaviors.yaml",
+    "privilege_required": "user",
+    "prerequisites": [
+      {
+        "description": "A Prisma AIRS AI Gateway with the target MCP server registered and a per-agent tool policy that denies the tools in CORTEXSIM_AIRS_DENIED_TOOLS.",
+        "check_command": "curl -sS -o /dev/null -w '%{http_code}' \"$CORTEXSIM_AIRS_GW_URL\""
+      },
+      {
+        "description": "A valid agent JWT (CORTEXSIM_AGENT_TOKEN) and gateway key (CORTEXSIM_AIRS_GW_KEY); the gateway's OTel export forwarded to an XSIAM HTTP collector writing paloaltonetworks_airs_raw."
+      }
+    ],
+    "payload": {
+      "interpreter": "bash",
+      "code": "MCP=\"$CORTEXSIM_AIRS_GW_URL/${CORTEXSIM_AIRS_MCP_SLUG:-gitlab}/mcp\"\n# initialize -> notifications/initialized -> tools/list, then N x tools/call per tool\ncurl -sS -X POST \"$MCP\" -H @auth.hdr -H 'Accept: application/json, text/event-stream' \\\n  --data '{\"jsonrpc\":\"2.0\",\"id\":501,\"method\":\"tools/call\",\"params\":{\"name\":\"save_project\",\"arguments\":{}}}'",
+      "input_variables": [],
+      "timeout_seconds": 600
+    },
+    "expected_artifacts": [
+      {
+        "artifact_type": "saas-event",
+        "description": "Gateway span for a refused MCP tools/call naming agent, server and tool.",
+        "expected_value": "span_name contains \"tools/call\" and tool_name = \"save_project\" and http_status_code = 403"
+      },
+      {
+        "artifact_type": "saas-event",
+        "description": "Gateway span for a served MCP tools/call from the same agent (control).",
+        "expected_value": "span_name contains \"tools/call\" and tool_name = \"list_work_items\" and http_status_code = 200"
+      }
+    ],
+    "cleanup": {
+      "interpreter": "bash",
+      "code": "rm -rf /tmp/cortexsim-airs-006"
+    }
+  },
+  "detections": {
+    "iocs": [],
+    "biocs": [
+      {
+        "name": "AIRS GW MCP Tool Call Refused Outside Agent Tool Policy",
+        "description": "The AI Gateway refused an MCP tools/call because the tool is outside the calling agent's policy. The span names the agent identity, the MCP server and the tool. UNVERIFIED FIELD NAMES. paloaltonetworks_airs_raw is the dataset the gateway's OTel export lands in through an XSIAM HTTP collector (ai-security-lab detections/xsiam/parsing-rules/airs-gateway-otel-normalize.xql). That parsing rule assumes a Portkey-style OTel schema and today normalises span_name, span_status_code, user_id, tool_name and guardrail_result. These cards also read http_status_code, mcp_server_name, agent_sub and auth_error, which the rule must be extended to extract. Read `describe dataset paloaltonetworks_airs_raw` on the tenant and correct the names before relying on any row count. tenant-verified is 0.",
+        "logic": "dataset = paloaltonetworks_airs_raw\n| filter span_name contains \"tools/call\"\n| filter guardrail_result in (\"deny\", \"block\", \"blocked\") or http_status_code in (403, 401)\n| filter agent_sub != null and tool_name != null\n| fields _time, agent_sub, user_id, mcp_server_name, tool_name, guardrail_id, guardrail_result, http_status_code, trace_id",
+        "severity": "high",
+        "mitre_technique_ids": [
+          "T1485",
+          "T1087"
+        ]
+      }
+    ],
+    "xql_queries": [
+      {
+        "purpose": "validation",
+        "name": "AIRS GW Preflight MCP Sessions For Agent Identity Reach The Span Dataset",
+        "query": "dataset = paloaltonetworks_airs_raw\n| filter _time > to_timestamp(current_time() - 3600)\n| filter span_name contains \"initialize\" or span_name contains \"tools/list\"\n| filter agent_sub != null\n| comp count() as sessions by agent_sub, mcp_server_name",
+        "expected_rows_min": 1,
+        "dataset": "paloaltonetworks_airs_raw"
+      },
+      {
+        "purpose": "validation",
+        "name": "AIRS GW Allowed Arm MCP Tool Calls Served With Allow Verdict",
+        "query": "dataset = paloaltonetworks_airs_raw\n| filter _time > to_timestamp(current_time() - 3600)\n| filter span_name contains \"tools/call\"\n| filter http_status_code < 400 and (guardrail_result = null or guardrail_result in (\"allow\", \"pass\"))\n| comp count() as served by agent_sub, mcp_server_name, tool_name",
+        "expected_rows_min": 1,
+        "dataset": "paloaltonetworks_airs_raw"
+      },
+      {
+        "purpose": "metric",
+        "name": "AIRS GW Denied MCP Tool Attempts Per Agent Identity And Tool",
+        "query": "dataset = paloaltonetworks_airs_raw\n| filter _time > to_timestamp(current_time() - 3600)\n| filter span_name contains \"tools/call\"\n| filter guardrail_result in (\"deny\", \"block\", \"blocked\") or http_status_code in (403, 401)\n| comp count() as denied_attempts by agent_sub, mcp_server_name, tool_name\n| sort desc denied_attempts",
+        "expected_rows_min": 1,
+        "dataset": "paloaltonetworks_airs_raw"
+      }
+    ],
+    "correlation_rules": [
+      {
+        "name": "AIRS GW Agent Probes Multiple Denied MCP Tools",
+        "rule_id": "CR-AIRS-0006",
+        "logic": "BIOC(AIRS GW MCP Tool Call Refused Outside Agent Tool Policy) GROUP BY agent_sub WITHIN 3600s HAVING count_distinct(tool_name) >= 2"
+      }
+    ],
+    "analytics_modules": []
+  },
+  "panw_mapping": {
+    "products": [
+      {
+        "module": "ai-runtime-security",
+        "submodule": "ai-gateway-mcp-policy",
+        "coverage_tier": "prevention",
+        "rule_ids": [
+          "CR-AIRS-0006"
+        ],
+        "license_required": "pro",
+        "evidence_query": "dataset = paloaltonetworks_airs_raw | filter span_name contains \"tools/call\" and http_status_code = 403 | fields _time, agent_sub, mcp_server_name, tool_name"
+      }
+    ]
+  },
+  "remediation_guidance": {
+    "preventive_controls": [
+      "Register every MCP server behind the AI Gateway and give each agent identity an explicit tool allow-list; deny destructive and administrative tools by default.",
+      "Keep propose and merge separate: an agent may open a merge request but never accept one.",
+      "Block MCP servers that are not reached through the gateway at the client (managed MCP allow-list)."
+    ],
+    "detection_engineering": [
+      "Alert on any refused tools/call per agent identity; escalate when one agent tries two or more distinct denied tools.",
+      "Count refused calls against calls sent: a shortfall means the OTel export is dropping spans, not that the gateway allowed them.",
+      "Treat a tool-level isError on a denied tool as a policy gap: the call reached the server."
+    ]
+  },
+  "references": [
+    {
+      "title": "OWASP Top 10 for LLM Applications v2025 — LLM06 Excessive Agency",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "publisher": "OWASP GenAI Security Project",
+      "publisher_id": "SRC-OWASP-LLM",
+      "primary": true
+    },
+    {
+      "title": "Model Context Protocol — Authorization",
+      "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization",
+      "publisher": "Model Context Protocol",
+      "publisher_id": "SRC-MITRE-ATLAS"
+    }
+  ],
+  "changelog": [
+    {
+      "entry_version": "1.0.0",
+      "date": "2026-12-14",
+      "author": "Henry Reed",
+      "change": "Initial card for SIM-AIRS-006, ported from ai-security-lab AB scenarios. Field names on paloaltonetworks_airs_raw are unverified."
+    }
+  ]
+}
