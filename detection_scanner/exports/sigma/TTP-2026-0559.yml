@@ -1,0 +1,29 @@
+title: "AIRS AI Gateway \u2014 Rogue MCP Server Behind the Gateway \u2014 AIRS GW MCP Content Guardrail Flagged Tool Description Or Reply"
+id: ttp-2026-0559-bioc-01
+status: experimental
+description: |
+  The AI Gateway's MCP content guardrail returned a verdict on a tool description or a tool reply from an MCP server: a poisoned tool (indirect prompt injection) reaching an agent. The span names the agent identity, the MCP server, the tool and the guardrail. UNVERIFIED FIELD NAMES. paloaltonetworks_airs_raw is the dataset the gateway's OTel export lands in through an XSIAM HTTP collector (ai-security-lab detections/xsiam/parsing-rules/airs-gateway-otel-normalize.xql). That parsing rule assumes a Portkey-style OTel schema and today normalises span_name, span_status_code, user_id, tool_name and guardrail_result. These cards also read http_status_code, mcp_server_name, agent_sub and auth_error, which the rule must be extended to extract. Read `describe dataset paloaltonetworks_airs_raw` on the tenant and correct the names before relying on any row count. tenant-verified is 0. The dataset NAME is itself contested: the lab's Tenant Registry records the gateway collector as ai-gateway-otel-events -> ai_gateway_otel_events_raw, while the repo's parsing rule and CR-LLM01/06 use paloaltonetworks_airs_raw. An HTTP collector's dataset follows its vendor/product settings, so use whatever the tenant's collector writes.
+  Canonical Cortex XQL body follows (preserve verbatim for XSIAM):
+  ----
+    dataset = paloaltonetworks_airs_raw
+    | filter span_name contains "tools/call" or span_name contains "tools/list"
+    | filter guardrail_result in ("logged", "flagged", "deny", "block", "blocked")
+    | filter mcp_server_name != null
+    | fields _time, agent_sub, mcp_server_name, tool_name, guardrail_id, guardrail_name, guardrail_result, http_status_code, trace_id
+  ----
+references:
+  - https://attack.mitre.org/techniques/T1195/
+author: CortexSim detection_scanner
+tags:
+    - attack.t1195
+    - attack.t1059
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    placeholder: replace_with_target_dialect_translation_of_xql
+  condition: selection
+falsepositives:
+  - Legitimate administrative tooling that mirrors the same telemetry shape.
+level: high

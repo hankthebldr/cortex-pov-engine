@@ -7,13 +7,13 @@ Every number below comes from `python3 scripts/generate_ground_truth.py`, which 
 
 | Metric | Value |
 |---|---:|
-| Loadable scenarios | 190 |
+| Loadable scenarios | 191 |
 | Scenarios rejected at load | 0 |
-| TTP cards | 188 |
+| TTP cards | 189 |
 | Detection planes | 13 |
-| Step-detections | 1344 |
-| Catalog detection objects | 2165 |
-| ABIOC+Analytics share (step-detections) | 16.2% |
+| Step-detections | 1349 |
+| Catalog detection objects | 2170 |
+| ABIOC+Analytics share (step-detections) | 16.1% |
 | Correlation share (step-detections) | 10.4% |
 | Distinct MITRE techniques (base) | 237 (126) |
 | EAL plugins | 27 |
@@ -22,7 +22,7 @@ Every number below comes from `python3 scripts/generate_ground_truth.py`, which 
 
 | Plane | Scenarios |
 |---|---:|
-| AIRS | 8 |
+| AIRS | 9 |
 | AI_ACCESS | 6 |
 | ANALYTICS | 39 |
 | BROWSER | 6 |
@@ -41,8 +41,8 @@ Every number below comes from `python3 scripts/generate_ground_truth.py`, which 
 | Metric | Value |
 |---|---:|
 | Stitched chains | 13 |
-| High-quality signals (stitched, non-marker step-detections) | 236/1344 (17.6%) |
-| Marker-only steps | 84/789 (10.7%) |
+| High-quality signals (stitched, non-marker step-detections) | 236/1349 (17.5%) |
+| Marker-only steps | 84/792 (10.6%) |
 | Scenarios with indicators | 16 |
 | Indicators (in-band) | 95 |
 | Indicators (not in-band) | 11 |
@@ -53,22 +53,22 @@ Every number below comes from `python3 scripts/generate_ground_truth.py`, which 
 |---|---:|
 | ABIOC | 161 |
 | Analytics | 56 |
-| BIOC | 366 |
-| Correlation | 140 |
+| BIOC | 368 |
+| Correlation | 141 |
 | IOC | 107 |
 | Prevention | 2 |
-| XQL | 512 |
+| XQL | 514 |
 
 ### Grouping keys (`make check-grouping`)
 
-1344 step-detections in 190 scenarios, analysed by key class (never by value). Only G-03 fails the gate. G-04 is the number of step-detections whose grouping key or severity the corpus does not yet declare.
+1349 step-detections in 191 scenarios, analysed by key class (never by value). Only G-03 fails the gate. G-04 is the number of step-detections whose grouping key or severity the corpus does not yet declare.
 
 | Code | Outcome | Count |
 |---|---|---:|
 | G-01 | WARN: Medium+ detections share no native key | 0 |
 | G-02 | WARN: stitched step carries only below-Medium detections | 2 |
 | G-03 | ERROR: stitching_key mapped to a custom destination | 0 |
-| G-04 | INFO: `GROUPING_KEY_UNKNOWN` | 983 |
+| G-04 | INFO: `GROUPING_KEY_UNKNOWN` | 986 |
 | G-05 | INFO: `BRIDGEABLE_IP_HOST` | 0 |
 
 ## Tool adapters
