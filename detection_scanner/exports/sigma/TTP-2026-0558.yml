@@ -1,0 +1,55 @@
+title: "AIRS AI Gateway \u2014 Sustained Agent Traffic Mix \u2014 AIRS GW Prompt Injection Guardrail Tripped On Agent Model Call"
+id: ttp-2026-0558-bioc-01
+status: experimental
+description: |
+  An AI Gateway prompt-injection guardrail logged, modified or blocked an agent's model call. Keyed on the guardrail verdict and type, not on a guardrail UUID, because the lab's UUIDs rotate when regenerated in SCM. UNVERIFIED FIELD NAMES. paloaltonetworks_airs_raw is the dataset the gateway's OTel export lands in through an XSIAM HTTP collector (ai-security-lab detections/xsiam/parsing-rules/airs-gateway-otel-normalize.xql). That parsing rule assumes a Portkey-style OTel schema and today normalises span_name, span_status_code, user_id, tool_name and guardrail_result. These cards also read http_status_code, mcp_server_name, agent_sub and auth_error, which the rule must be extended to extract. Read `describe dataset paloaltonetworks_airs_raw` on the tenant and correct the names before relying on any row count. tenant-verified is 0.
+  Canonical Cortex XQL body follows (preserve verbatim for XSIAM):
+  ----
+    dataset = paloaltonetworks_airs_raw
+    | filter guardrail_result in ("logged", "modified", "blocked")
+    | filter guardrail_id != null and (guardrail_name contains "injection" or guardrail_name contains "jailbreak")
+    | fields _time, agent_sub, user_id, model_id, guardrail_id, guardrail_name, guardrail_result, trace_id
+  ----
+references:
+  - https://attack.mitre.org/techniques/T1190/
+author: CortexSim detection_scanner
+tags:
+    - attack.t1190
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    placeholder: replace_with_target_dialect_translation_of_xql
+  condition: selection
+falsepositives:
+  - Legitimate administrative tooling that mirrors the same telemetry shape.
+level: high
+---
+title: "AIRS AI Gateway \u2014 Sustained Agent Traffic Mix \u2014 AIRS GW Sensitive Data Guardrail Tripped On Agent Prompt PII Or Secret"
+id: ttp-2026-0558-bioc-02
+status: experimental
+description: |
+  An AI Gateway sensitive-data guardrail tripped on an agent prompt carrying an SSN pattern or a cloud access key. UNVERIFIED FIELD NAMES. paloaltonetworks_airs_raw is the dataset the gateway's OTel export lands in through an XSIAM HTTP collector (ai-security-lab detections/xsiam/parsing-rules/airs-gateway-otel-normalize.xql). That parsing rule assumes a Portkey-style OTel schema and today normalises span_name, span_status_code, user_id, tool_name and guardrail_result. These cards also read http_status_code, mcp_server_name, agent_sub and auth_error, which the rule must be extended to extract. Read `describe dataset paloaltonetworks_airs_raw` on the tenant and correct the names before relying on any row count. tenant-verified is 0.
+  Canonical Cortex XQL body follows (preserve verbatim for XSIAM):
+  ----
+    dataset = paloaltonetworks_airs_raw
+    | filter guardrail_result in ("logged", "modified", "blocked")
+    | filter guardrail_name contains "pii" or guardrail_name contains "dlp" or guardrail_name contains "secret"
+    | fields _time, agent_sub, user_id, model_id, guardrail_id, guardrail_name, guardrail_result, trace_id
+  ----
+references:
+  - https://attack.mitre.org/techniques/T1552/
+author: CortexSim detection_scanner
+tags:
+    - attack.t1552
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    placeholder: replace_with_target_dialect_translation_of_xql
+  condition: selection
+falsepositives:
+  - Legitimate administrative tooling that mirrors the same telemetry shape.
+level: high

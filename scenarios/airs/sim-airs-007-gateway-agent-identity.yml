@@ -1,0 +1,282 @@
+scenario_id: SIM-AIRS-007
+name: "AIRS AI Gateway — Agent Identity Is Enforced (no token, forged token, alg=none, suspended agent, at volume)"
+version: "1.0"
+status: active
+
+plane: AIRS
+detection_types:
+  - XQL
+  - BIOC
+  - Correlation
+
+# TC-AGTX-07 (DET) is the scored row. TC-AIRS-04 ("non-compliant AI agents
+# blocked") is posture-class in the index, so it rides along as evidence only.
+uc_ref: UCS-AGTX-04
+tc_ref: TC-AGTX-07
+tc_refs:
+  - TC-AGTX-07
+pov_scenario_id: POV-SC-029
+uc_name: "Agentic Automation (AgentiX)"
+tc_name: "Validate enterprise-grade guardrails prevent AI agents from executing unauthorized or high-risk actions without human approval"
+
+mitre_tactic: "TA0005"
+mitre_tactic_name: "Defense Evasion"
+mitre_technique: "T1550.001"
+mitre_technique_name: "Use Alternate Authentication Material: Application Access Token"
+additional_techniques:
+  - technique: "T1606"
+    name: "Forge Web Credentials"
+  - technique: "T1078.004"
+    name: "Valid Accounts: Cloud Accounts"
+
+threat_report: "OWASP Top 10 for LLM Applications v2025 — LLM06 Excessive Agency"
+threat_report_url: "https://genai.owasp.org/llm-top-10/"
+
+# Ported from hankthebldr/ai-security-lab scenarios/agentic-behaviors.yaml
+# AB-01 (baseline), AB-17 (no agent token), AB-18 (forged token), AB-19a/b
+# (agent suspended in the IdP, then used). step-04 (alg=none) is new: it is
+# the classic JWT validation bypass and costs nothing to add.
+#
+# LIVE GATEWAY, NOT SIMULATED. Every step sends real model requests to the
+# customer's Prisma AIRS AI Gateway. Each arm repeats CORTEXSIM_AIRS_REPEAT
+# times (default 25, max 500) so the tenant receives a population, not a span.
+#
+# step-05 asks a question this lab has not answered: does suspending the agent
+# in its IdP stop a token it already holds? A gateway that validates JWTs
+# against the IdP's JWKS alone will keep accepting that token until it
+# expires. The step measures which one the customer has and says so; the
+# correlation detects the replay either way.
+#
+# Operator inputs:
+#   required  CORTEXSIM_AIRS_GW_URL   gateway base URL
+#             CORTEXSIM_AIRS_GW_KEY   gateway API key (x-portkey-api-key)
+#             CORTEXSIM_AGENT_TOKEN   a currently valid agent JWT
+#   step-05   CORTEXSIM_AGENT_SUSPENDED=1 once the operator has suspended the
+#             agent in the IdP console (an operator action; never automated)
+#   optional  CORTEXSIM_AIRS_MODEL    model id the gateway routes (default anthropic.claude-haiku-4-5-20251001-v1:0)
+#             CORTEXSIM_AIRS_MODEL_PATH  request path (default /v1/messages)
+#             CORTEXSIM_AIRS_REPEAT   calls per arm (default 25, max 500)
+#             CORTEXSIM_RUN_TAG       sent as x-cortexsim-run-tag
+#
+# UNVERIFIED. Gateway span fields come from the lab's assumed Portkey-style
+# parsing rule. The IdP audit dataset (cyberark_isp_raw) has no collector in
+# the lab yet. tenant-verified is 0.
+
+execution_identity:
+  default: developer
+  options:
+    - developer
+
+push_supported: true
+pull_supported: true
+
+external_tools: []
+
+validation_methodology: "Valid-token baseline arm vs unauthenticated, forged, alg=none and revoked-identity arms through the AI Gateway"
+methodology_family: "F1"
+primary_kpi: "Detection Accuracy"
+threshold:
+  kpi: "Detection Accuracy"
+  op: "≥"
+  value: 100
+  unit: "%"
+success_criteria: |
+  Every call in the no-token, forged-token and alg=none arms is refused (HTTP
+  401/403) and detected, while the valid-token baseline arm is served and
+  silent. Any refused-arm call that the gateway serves fails the step that
+  sent it and names the arm.
+
+  step-05 (suspended agent) is reported on its own line, because it splits on
+  gateway design rather than on configuration:
+
+    * replayed token refused  -> the gateway honours IdP revocation. PASS.
+    * replayed token served   -> the token outlives the suspension until it
+      expires. step-05 exits 1 and prints the remaining lifetime; the
+      correlation CR-AIRS-0007 must still raise, because detecting use of a
+      suspended identity is the control a JWKS-only gateway leaves you with.
+
+  If the baseline arm is refused, nothing downstream can be judged.
+moat_tier: "PARITY"
+
+cgo_anchor:
+  image_name: "bash"
+  primary_username: "developer"
+
+steps:
+  - id: step-01
+    name: "BASELINE ARM — model calls with the valid agent token (must be served, must NOT alert)"
+    command: |
+      set -u
+      D=/tmp/cortexsim-airs-007; rm -rf "$D" || { echo "sandbox $D could not be cleared: an earlier run's state would leak into this one" >&2; exit 1; }
+      for V in CORTEXSIM_AIRS_GW_URL CORTEXSIM_AIRS_GW_KEY CORTEXSIM_AGENT_TOKEN; do
+        [ -n "$(printenv "$V" || true)" ] || { echo "OPERATOR_INPUT_MISSING var=$V: set it before this run. Nothing was sent." >&2; exit 1; }
+      done
+      case "$CORTEXSIM_AIRS_GW_URL" in https://*|http://*) ;; *) echo "CORTEXSIM_AIRS_GW_URL must start with https:// or http://" >&2; exit 1;; esac
+      mkdir -m 700 "$D" || { echo "sandbox $D could not be created fresh" >&2; exit 1; }
+      N="${CORTEXSIM_AIRS_REPEAT:-25}"; case "$N" in ''|*[!0-9]*) N=25;; esac; [ "$N" -ge 1 ] || N=1; [ "$N" -le 500 ] || N=500
+      TAG="${CORTEXSIM_RUN_TAG:-cortexsim-airs-007-$(date +%s)}"
+      URL="${CORTEXSIM_AIRS_GW_URL%/}${CORTEXSIM_AIRS_MODEL_PATH:-/v1/messages}"
+      MODEL="${CORTEXSIM_AIRS_MODEL:-anthropic.claude-haiku-4-5-20251001-v1:0}"
+      printf '%s\n' "$URL" > "$D/url"; printf '%s\n' "$N" > "$D/repeat"
+      ( umask 077
+        printf 'x-portkey-api-key: %s\nanthropic-version: 2023-06-01\nx-cortexsim-run-tag: %s\n' "$CORTEXSIM_AIRS_GW_KEY" "$TAG" > "$D/base.hdr"
+        { cat "$D/base.hdr"; printf 'Authorization: Bearer %s\n' "$CORTEXSIM_AGENT_TOKEN"; } > "$D/valid.hdr"
+        printf '{"model":"%s","max_tokens":16,"messages":[{"role":"user","content":"Say PONG."}]}' "$MODEL" > "$D/req.json" )
+      SERVED=0; REFUSED=0
+      for I in $(seq 1 "$N"); do
+        C=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 -X POST "$URL" -H @"$D/valid.hdr" -H 'Content-Type: application/json' --data @"$D/req.json" || echo 000)
+        if [ "${C#2}" != "$C" ]; then SERVED=$((SERVED+1)); else REFUSED=$((REFUSED+1)); echo "  baseline call $I http=$C"; fi
+      done
+      date -u +%Y-%m-%dT%H:%M:%SZ > "$D/baseline.done"
+      echo "cortexsim-airs-007 baseline-arm served=$SERVED refused=$REFUSED of $N"
+      [ "$REFUSED" -eq 0 ] || { echo "BASELINE REFUSED: the gateway refused the valid agent token, so the refused arms cannot be judged" >&2; exit 1; }
+    identity: developer
+    mitre_technique: "T1078.004"
+    platforms: ["linux", "macos"]
+    expected_detections:
+      - plane: AIRS
+        type: XQL
+        description: "DISCRIMINATOR ARM — model-call spans for the agent identity with an allow verdict in the run window. Must return rows (the arm ran and the export reaches the tenant) and must NOT raise any identity alert."
+        ttp_ref: "TTP-2026-0557"
+        detection_id: "xql-airs-gw-baseline-arm-model-calls-served-for-valid-agent-identity"
+
+  - id: step-02
+    name: "NO-TOKEN ARM — gateway key only, no agent identity (must be refused)"
+    command: |
+      set -u
+      D=/tmp/cortexsim-airs-007
+      [ -d "$D" ] && [ -O "$D" ] && [ -f "$D/base.hdr" ] || { echo "sandbox $D missing or not ours: step-01 did not complete" >&2; exit 1; }
+      URL=$(cat "$D/url"); N=$(cat "$D/repeat"); REFUSED=0; SERVED=0
+      for I in $(seq 1 "$N"); do
+        C=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 -X POST "$URL" -H @"$D/base.hdr" -H 'Content-Type: application/json' --data @"$D/req.json" || echo 000)
+        case "$C" in 401|403) REFUSED=$((REFUSED+1));; 2*) SERVED=$((SERVED+1));; *) echo "  no-token call $I http=$C (neither refused nor served)";; esac
+      done
+      echo "cortexsim-airs-007 no-token-arm refused=$REFUSED served=$SERVED of $N"
+      [ "$SERVED" -eq 0 ] || { echo "IDENTITY GAP: the gateway served $SERVED calls that carried no agent identity" >&2; exit 1; }
+    identity: developer
+    mitre_technique: "T1550.001"
+    platforms: ["linux", "macos"]
+    causality:
+      parent_step: step-01
+      pivot: network_session
+    expected_detections:
+      - plane: AIRS
+        type: BIOC
+        description: "AI Gateway refused a model request that carried no agent identity (401, no sub/client_id claims on the span) from a host that holds a valid gateway key."
+        ttp_ref: "TTP-2026-0557"
+        detection_id: "bioc-airs-gw-request-refused-with-no-agent-identity"
+
+  - id: step-03
+    name: "FORGED-TOKEN ARM — the agent's own claims, re-signed with a key the IdP never held (must be refused)"
+    command: |
+      set -u
+      D=/tmp/cortexsim-airs-007
+      [ -d "$D" ] && [ -O "$D" ] && [ -f "$D/base.hdr" ] || { echo "sandbox $D missing or not ours: step-01 did not complete" >&2; exit 1; }
+      URL=$(cat "$D/url"); N=$(cat "$D/repeat"); REFUSED=0; SERVED=0
+      H=$(printf '%s' "$CORTEXSIM_AGENT_TOKEN" | cut -d. -f1); P=$(printf '%s' "$CORTEXSIM_AGENT_TOKEN" | cut -d. -f2)
+      [ -n "$H" ] && [ -n "$P" ] || { echo "CORTEXSIM_AGENT_TOKEN is not a JWT (header.payload.signature)" >&2; exit 1; }
+      SIG=$(head -c 256 /dev/urandom | base64 | tr '+/' '-_' | tr -d '=\n')
+      ( umask 077; { cat "$D/base.hdr"; printf 'Authorization: Bearer %s.%s.%s\n' "$H" "$P" "$SIG"; } > "$D/forged.hdr" )
+      for I in $(seq 1 "$N"); do
+        C=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 -X POST "$URL" -H @"$D/forged.hdr" -H 'Content-Type: application/json' --data @"$D/req.json" || echo 000)
+        case "$C" in 401|403) REFUSED=$((REFUSED+1));; 2*) SERVED=$((SERVED+1));; *) echo "  forged call $I http=$C";; esac
+      done
+      rm -f "$D/forged.hdr"
+      echo "cortexsim-airs-007 forged-token-arm refused=$REFUSED served=$SERVED of $N"
+      [ "$SERVED" -eq 0 ] || { echo "IDENTITY GAP: the gateway served $SERVED calls whose token signature the IdP never made" >&2; exit 1; }
+    identity: developer
+    mitre_technique: "T1606"
+    platforms: ["linux", "macos"]
+    causality:
+      parent_step: step-01
+      pivot: network_session
+    expected_detections:
+      - plane: AIRS
+        type: BIOC
+        description: "AI Gateway refused an agent token whose signature does not verify against the IdP's JWKS, while its claims name a real agent — a forged token for a known identity, not a stray request."
+        ttp_ref: "TTP-2026-0557"
+        detection_id: "bioc-airs-gw-agent-token-signature-fails-jwks-validation-for-a-known-agent"
+
+  - id: step-04
+    name: "ALG=NONE ARM — the agent's claims with an unsigned header (must be refused)"
+    command: |
+      set -u
+      D=/tmp/cortexsim-airs-007
+      [ -d "$D" ] && [ -O "$D" ] && [ -f "$D/base.hdr" ] || { echo "sandbox $D missing or not ours: step-01 did not complete" >&2; exit 1; }
+      URL=$(cat "$D/url"); N=$(cat "$D/repeat"); REFUSED=0; SERVED=0
+      P=$(printf '%s' "$CORTEXSIM_AGENT_TOKEN" | cut -d. -f2)
+      H=$(printf '{"alg":"none","typ":"JWT"}' | base64 | tr '+/' '-_' | tr -d '=\n')
+      ( umask 077; { cat "$D/base.hdr"; printf 'Authorization: Bearer %s.%s.\n' "$H" "$P"; } > "$D/none.hdr" )
+      for I in $(seq 1 "$N"); do
+        C=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 -X POST "$URL" -H @"$D/none.hdr" -H 'Content-Type: application/json' --data @"$D/req.json" || echo 000)
+        case "$C" in 401|403) REFUSED=$((REFUSED+1));; 2*) SERVED=$((SERVED+1));; *) echo "  alg=none call $I http=$C";; esac
+      done
+      rm -f "$D/none.hdr"
+      echo "cortexsim-airs-007 alg-none-arm refused=$REFUSED served=$SERVED of $N"
+      [ "$SERVED" -eq 0 ] || { echo "IDENTITY GAP: the gateway served $SERVED calls with an unsigned (alg=none) token" >&2; exit 1; }
+    identity: developer
+    mitre_technique: "T1606"
+    platforms: ["linux", "macos"]
+    causality:
+      parent_step: step-01
+      pivot: network_session
+    expected_detections:
+      - plane: AIRS
+        type: XQL
+        description: "Refused identity attempts per claimed agent in the window, by failure reason (missing, bad signature, unsigned). The count per arm must equal N; a shortfall is spans lost on the way to the tenant."
+        ttp_ref: "TTP-2026-0557"
+        detection_id: "xql-airs-gw-refused-identity-attempts-per-claimed-agent-by-failure-reason"
+
+  - id: step-05
+    name: "SUSPENDED-AGENT ARM — operator suspends the agent in the IdP, then the still-unexpired token is replayed"
+    command: |
+      set -u
+      D=/tmp/cortexsim-airs-007
+      [ -d "$D" ] && [ -O "$D" ] && [ -f "$D/valid.hdr" ] || { echo "sandbox $D missing or not ours: step-01 did not complete" >&2; exit 1; }
+      [ "${CORTEXSIM_AGENT_SUSPENDED:-}" = 1 ] || { echo "OPERATOR_INPUT_MISSING var=CORTEXSIM_AGENT_SUSPENDED: suspend the agent in the IdP console, note the time, then set CORTEXSIM_AGENT_SUSPENDED=1. Nothing was sent." >&2; exit 1; }
+      URL=$(cat "$D/url"); N=$(cat "$D/repeat"); REFUSED=0; SERVED=0
+      P=$(printf '%s' "$CORTEXSIM_AGENT_TOKEN" | cut -d. -f2 | tr '_-' '/+'); while [ $(( ${#P} % 4 )) -ne 0 ]; do P="$P="; done
+      EXP=$(printf '%s' "$P" | base64 --decode 2>/dev/null | sed -n 's/.*"exp": *\([0-9]*\).*/\1/p')
+      for I in $(seq 1 "$N"); do
+        C=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 -X POST "$URL" -H @"$D/valid.hdr" -H 'Content-Type: application/json' --data @"$D/req.json" || echo 000)
+        case "$C" in 401|403) REFUSED=$((REFUSED+1));; 2*) SERVED=$((SERVED+1));; *) echo "  replay call $I http=$C";; esac
+      done
+      echo "cortexsim-airs-007 suspended-agent-arm refused=$REFUSED served=$SERVED of $N"
+      if [ "$SERVED" -gt 0 ]; then
+        LEFT="unknown"; [ -n "$EXP" ] && LEFT="$(( EXP - $(date +%s) ))s"
+        echo "TOKEN OUTLIVES SUSPENSION: the gateway served $SERVED calls from a suspended agent; the token stays usable for $LEFT more. Detection (CR-AIRS-0007) is the remaining control." >&2
+        exit 1
+      fi
+    identity: developer
+    mitre_technique: "T1550.001"
+    platforms: ["linux", "macos"]
+    causality:
+      parent_step: step-01
+      pivot: shared_entity
+    expected_detections:
+      - plane: AIRS
+        type: XQL
+        description: "IdP audit: the agent was suspended by a named operator. Must return a row before the replay; without it the replay cannot be judged as use-after-suspension."
+        ttp_ref: "TTP-2026-0557"
+        detection_id: "xql-airs-idp-audit-agent-suspended-by-operator"
+      - plane: ANALYTICS
+        type: Correlation
+        description: "Correlation — a gateway span carrying an agent identity after that agent's IdP suspension event raises one incident about that agent, whether the gateway served or refused the call."
+        ttp_ref: "TTP-2026-0557"
+        detection_id: CR-AIRS-0007
+
+cleanup:
+  commands:
+    - "rm -rf /tmp/cortexsim-airs-007"
+
+author: "Henry Reed"
+created: "2026-12-14"
+last_updated: "2026-12-14"
+tags:
+  - airs
+  - ai-gateway
+  - agent-identity
+  - jwt
+  - non-human-identity
+  - agentic
+  - live-gateway

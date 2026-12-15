@@ -191,4 +191,7 @@ Do NOT edit them by hand. Edit the TTP entry, then re-run the export script.
 | `TTP-2026-0553` | Linux Archive-Then-SSH Exfiltration Attempt — tar and gzip Archive Handed to scp and Piped to ssh (.invalid host, fails by design) | [xql](xql/TTP-2026-0553.xql), [correlation](correlation/TTP-2026-0553.json) |
 | `TTP-2026-0554` | Sudoedit Execution Burst on a Linux Host — the CVE-2021-3156 Probe Form (sudoedit -s /) Repeated | [xql](xql/TTP-2026-0554.xql), [correlation](correlation/TTP-2026-0554.json) |
 | `TTP-2026-0555` | sshpass Credential-Stuffing Burst Against an Unreachable Host | [sigma](sigma/TTP-2026-0555.yml), [xql](xql/TTP-2026-0555.xql), [correlation](correlation/TTP-2026-0555.json) |
+| `TTP-2026-0556` | AIRS AI Gateway — MCP Tool Policy Holds for an Identified Agent | [sigma](sigma/TTP-2026-0556.yml), [xql](xql/TTP-2026-0556.xql), [correlation](correlation/TTP-2026-0556.json) |
+| `TTP-2026-0557` | AIRS AI Gateway — Agent Identity Is Enforced | [sigma](sigma/TTP-2026-0557.yml), [xql](xql/TTP-2026-0557.xql), [correlation](correlation/TTP-2026-0557.json) |
+| `TTP-2026-0558` | AIRS AI Gateway — Sustained Agent Traffic Mix | [sigma](sigma/TTP-2026-0558.yml), [xql](xql/TTP-2026-0558.xql), [correlation](correlation/TTP-2026-0558.json) |
 

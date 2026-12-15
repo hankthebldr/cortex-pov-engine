@@ -1,0 +1,250 @@
+{
+  "id": "TTP-2026-0557",
+  "schema_version": "1.0.0",
+  "entry_version": "1.0.0",
+  "status": "active",
+  "metadata": {
+    "created_at": "2026-12-14T00:00:00+00:00",
+    "updated_at": "2026-12-14",
+    "authors": [
+      {
+        "name": "Henry Reed",
+        "role": "author"
+      }
+    ],
+    "tags": [
+      "plane-airs",
+      "ai-gateway",
+      "agent-identity",
+      "jwt",
+      "non-human-identity",
+      "severity-high",
+      "agentic"
+    ],
+    "source_refs": [
+      "SRC-MITRE-ATTACK",
+      "SRC-OWASP-LLM",
+      "SRC-MITRE-ATLAS"
+    ],
+    "pov_engine": {
+      "engine_version_min": "0.1.0",
+      "auto_load": true,
+      "simulation_class": "web",
+      "destructive": false,
+      "requires_network_egress": true,
+      "requires_internet": false,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "estimated_runtime_seconds": 420,
+      "cleanup_required": true,
+      "safety_class": "lab-only"
+    }
+  },
+  "identity": {
+    "name": "AIRS AI Gateway — Agent Identity Is Enforced",
+    "summary": "Model calls through the Prisma AIRS AI Gateway with a valid agent token, then with no token, a forged signature, an alg=none header, and the valid token replayed after the agent is suspended in its IdP. Each arm runs N times; every arm but the first must be refused, and suspension-then-use must be detected.",
+    "description": "A coding agent's model and tool calls are only attributable if the gateway insists on the agent's identity. The lab issues claude-code-developer a short-lived JWT from Idira, and the AI Gateway validates it against Idira's JWKS. This scenario sends a valid-token baseline arm, then three arms the gateway must refuse: gateway key only, the agent's real claims re-signed with a random key, and the same claims under alg=none. Each step counts 401/403 replies and fails if any call is served. The last arm asks a question the lab has not answered: after an operator suspends the agent in the IdP, does the gateway still accept the token it already holds? A JWKS-only gateway will, until exp, and the step prints the remaining lifetime. The correlation CR-AIRS-0007 joins the IdP suspension event to any later gateway span for the same agent, so use-after-suspension is detected either way. UNVERIFIED FIELD NAMES. paloaltonetworks_airs_raw is the dataset the gateway's OTel export lands in through an XSIAM HTTP collector (ai-security-lab detections/xsiam/parsing-rules/airs-gateway-otel-normalize.xql). That parsing rule assumes a Portkey-style OTel schema and today normalises span_name, span_status_code, user_id, tool_name and guardrail_result. These cards also read http_status_code, mcp_server_name, agent_sub and auth_error, which the rule must be extended to extract. Read `describe dataset paloaltonetworks_airs_raw` on the tenant and correct the names before relying on any row count. tenant-verified is 0. The IdP audit dataset cyberark_isp_raw has no collector in the lab yet.",
+    "severity": "high",
+    "confidence": "medium"
+  },
+  "threat_context": {
+    "actors": [],
+    "campaigns": [],
+    "malware_families": [],
+    "industries_targeted": [
+      "technology"
+    ],
+    "first_observed": "2025-06-01"
+  },
+  "mitre_attack": {
+    "matrix": "enterprise",
+    "techniques": [
+      {
+        "technique_id": "T1550",
+        "name": "Use Alternate Authentication Material: Application Access Token",
+        "tactic_ids": [
+          "TA0005"
+        ],
+        "tactic_names": [
+          "Defense Evasion"
+        ],
+        "subtechnique_id": "T1550.001"
+      },
+      {
+        "technique_id": "T1606",
+        "name": "Forge Web Credentials",
+        "tactic_ids": [
+          "TA0006"
+        ],
+        "tactic_names": [
+          "Credential Access"
+        ]
+      },
+      {
+        "technique_id": "T1078",
+        "name": "Valid Accounts: Cloud Accounts",
+        "tactic_ids": [
+          "TA0001"
+        ],
+        "tactic_names": [
+          "Initial Access"
+        ],
+        "subtechnique_id": "T1078.004"
+      }
+    ],
+    "kill_chain_phase": "exploitation",
+    "data_sources": [
+      "Application Log: Application Log Content",
+      "Network Traffic: Network Traffic Content"
+    ],
+    "atlas_techniques": [
+      {
+        "atlas_id": "AML.T0012",
+        "name": "Valid Accounts",
+        "atlas_tactic": "Initial Access"
+      }
+    ]
+  },
+  "execution": {
+    "target_platform": "linux",
+    "execution_framework": "custom-cortex",
+    "framework_reference_id": "SIM-AIRS-007 live AI Gateway calls (curl), ported from hankthebldr/ai-security-lab scenarios/agentic-behaviors.yaml",
+    "privilege_required": "user",
+    "prerequisites": [
+      {
+        "description": "A Prisma AIRS AI Gateway that validates agent JWTs (jwt_validation against the IdP JWKS).",
+        "check_command": "curl -sS -o /dev/null -w '%{http_code}' \"$CORTEXSIM_AIRS_GW_URL\""
+      },
+      {
+        "description": "A valid agent JWT, the gateway key, and an operator able to suspend the agent in the IdP console for step-05; IdP audit events forwarded to cyberark_isp_raw."
+      }
+    ],
+    "payload": {
+      "interpreter": "bash",
+      "code": "curl -sS -o /dev/null -w '%{http_code}' -X POST \"$CORTEXSIM_AIRS_GW_URL/v1/messages\" -H @valid.hdr \\\n  -H 'Content-Type: application/json' --data @req.json   # then no token, forged, alg=none, replay",
+      "input_variables": [],
+      "timeout_seconds": 600
+    },
+    "expected_artifacts": [
+      {
+        "artifact_type": "saas-event",
+        "description": "Gateway span for a refused request with no agent claims.",
+        "expected_value": "http_status_code = 401 and agent_sub = null"
+      },
+      {
+        "artifact_type": "saas-event",
+        "description": "IdP audit event: agent suspended by an operator.",
+        "expected_value": "event_type contains \"suspend\" and agent_name = \"claude-code-developer\""
+      }
+    ],
+    "cleanup": {
+      "interpreter": "bash",
+      "code": "rm -rf /tmp/cortexsim-airs-007"
+    }
+  },
+  "detections": {
+    "iocs": [],
+    "biocs": [
+      {
+        "name": "AIRS GW Request Refused With No Agent Identity",
+        "description": "The AI Gateway refused a model request that carried no agent identity: HTTP 401, no sub/client_id claims on the span, from a caller holding a valid gateway key. UNVERIFIED FIELD NAMES. paloaltonetworks_airs_raw is the dataset the gateway's OTel export lands in through an XSIAM HTTP collector (ai-security-lab detections/xsiam/parsing-rules/airs-gateway-otel-normalize.xql). That parsing rule assumes a Portkey-style OTel schema and today normalises span_name, span_status_code, user_id, tool_name and guardrail_result. These cards also read http_status_code, mcp_server_name, agent_sub and auth_error, which the rule must be extended to extract. Read `describe dataset paloaltonetworks_airs_raw` on the tenant and correct the names before relying on any row count. tenant-verified is 0.",
+        "logic": "dataset = paloaltonetworks_airs_raw\n| filter http_status_code in (401, 403)\n| filter agent_sub = null and (auth_error = null or auth_error contains \"missing\")\n| fields _time, source_ip, user_agent, gateway_key_id, auth_error, http_status_code, trace_id",
+        "severity": "medium",
+        "mitre_technique_ids": [
+          "T1550.001"
+        ]
+      },
+      {
+        "name": "AIRS GW Agent Token Signature Fails JWKS Validation For A Known Agent",
+        "description": "The AI Gateway refused an agent token whose signature does not verify against the IdP's JWKS while its claims name a real agent: a forged token for a known identity. UNVERIFIED FIELD NAMES. paloaltonetworks_airs_raw is the dataset the gateway's OTel export lands in through an XSIAM HTTP collector (ai-security-lab detections/xsiam/parsing-rules/airs-gateway-otel-normalize.xql). That parsing rule assumes a Portkey-style OTel schema and today normalises span_name, span_status_code, user_id, tool_name and guardrail_result. These cards also read http_status_code, mcp_server_name, agent_sub and auth_error, which the rule must be extended to extract. Read `describe dataset paloaltonetworks_airs_raw` on the tenant and correct the names before relying on any row count. tenant-verified is 0.",
+        "logic": "dataset = paloaltonetworks_airs_raw\n| filter http_status_code in (401, 403)\n| filter auth_error contains \"signature\" or auth_error contains \"alg\"\n| filter agent_sub != null\n| fields _time, agent_sub, source_ip, user_agent, auth_error, http_status_code, trace_id",
+        "severity": "high",
+        "mitre_technique_ids": [
+          "T1606"
+        ]
+      }
+    ],
+    "xql_queries": [
+      {
+        "purpose": "validation",
+        "name": "AIRS GW Baseline Arm Model Calls Served For Valid Agent Identity",
+        "query": "dataset = paloaltonetworks_airs_raw\n| filter _time > to_timestamp(current_time() - 3600)\n| filter http_status_code < 400 and agent_sub != null\n| comp count() as served by agent_sub, model_id",
+        "expected_rows_min": 1,
+        "dataset": "paloaltonetworks_airs_raw"
+      },
+      {
+        "purpose": "metric",
+        "name": "AIRS GW Refused Identity Attempts Per Claimed Agent By Failure Reason",
+        "query": "dataset = paloaltonetworks_airs_raw\n| filter _time > to_timestamp(current_time() - 3600)\n| filter http_status_code in (401, 403)\n| alter reason = if(agent_sub = null, \"missing\", if(auth_error contains \"alg\", \"unsigned\", \"bad_signature\"))\n| comp count() as refused by agent_sub, reason",
+        "expected_rows_min": 1,
+        "dataset": "paloaltonetworks_airs_raw"
+      },
+      {
+        "purpose": "validation",
+        "name": "AIRS IdP Audit Agent Suspended By Operator",
+        "query": "dataset = cyberark_isp_raw\n| filter _time > to_timestamp(current_time() - 3600)\n| filter event_type contains \"suspend\"\n| fields _time, agent_name, actor, event_type",
+        "expected_rows_min": 1,
+        "dataset": "cyberark_isp_raw"
+      }
+    ],
+    "correlation_rules": [
+      {
+        "name": "AIRS GW Agent Identity Used After IdP Suspension",
+        "rule_id": "CR-AIRS-0007",
+        "logic": "XQL(AIRS IdP Audit Agent Suspended By Operator) FOLLOWED BY dataset = paloaltonetworks_airs_raw | filter agent_sub = agent_name WITHIN 3600s (served or refused, either is the incident)"
+      }
+    ],
+    "analytics_modules": []
+  },
+  "panw_mapping": {
+    "products": [
+      {
+        "module": "ai-runtime-security",
+        "submodule": "ai-gateway-jwt-validation",
+        "coverage_tier": "prevention",
+        "rule_ids": [
+          "CR-AIRS-0007"
+        ],
+        "license_required": "pro",
+        "evidence_query": "dataset = paloaltonetworks_airs_raw | filter http_status_code in (401, 403) | fields _time, agent_sub, auth_error, source_ip"
+      }
+    ]
+  },
+  "remediation_guidance": {
+    "preventive_controls": [
+      "Require a valid agent JWT on every gateway route; never accept the gateway key alone as identity.",
+      "Pin accepted algorithms and reject alg=none.",
+      "Keep agent token lifetimes short, or have the gateway check revocation, so suspending an agent takes effect before the token expires."
+    ],
+    "detection_engineering": [
+      "Alert on refused identity attempts per claimed agent, by reason; a forged token naming a real agent is high severity.",
+      "Correlate IdP suspension events with later gateway spans for the same agent.",
+      "Compare refused counts with calls sent to catch a dropping OTel export."
+    ]
+  },
+  "references": [
+    {
+      "title": "OWASP Top 10 for LLM Applications v2025 — LLM06 Excessive Agency",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "publisher": "OWASP GenAI Security Project",
+      "publisher_id": "SRC-OWASP-LLM",
+      "primary": true
+    },
+    {
+      "title": "Model Context Protocol — Authorization",
+      "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization",
+      "publisher": "Model Context Protocol",
+      "publisher_id": "SRC-MITRE-ATLAS"
+    }
+  ],
+  "changelog": [
+    {
+      "entry_version": "1.0.0",
+      "date": "2026-12-14",
+      "author": "Henry Reed",
+      "change": "Initial card for SIM-AIRS-007, ported from ai-security-lab AB scenarios. Field names on paloaltonetworks_airs_raw are unverified."
+    }
+  ]
+}

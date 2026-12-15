@@ -129,6 +129,20 @@ cortexsim_airs_raw:
       verified: {by: "", "on": "", how: ""}
   emulated_by: []
 
+cyberark_isp_raw:
+  produced_by: idira
+  doors_unknown: "The cards read agent lifecycle audit events (suspend, unsuspend, token issuance) from the agent IdP; no collector for them exists in the lab and the dataset name is the lab's guess."
+  cortex_side:
+    - kind: data_source
+      name: null
+      verified: {by: "", "on": "", how: ""}
+  source_side:
+    - product: idira
+      requirement: log_forwarding
+      detail: "The cards read agent lifecycle audit events (event_type, agent_name, actor); which integration forwards them and the dataset it writes are not confirmed."
+      verified: {by: "", "on": "", how: ""}
+  emulated_by: []
+
 cortexsim_cloud_audit_raw:
   produced_by: cortexsim-synthetic
   doors: [http_collector]
@@ -320,6 +334,20 @@ okta_sso:
       detail: "The Okta System Log is pulled into the Cortex tenant through an API integration."
       verified: {by: "", "on": "", how: ""}
   emulated_by: [idp_signin_emulator]
+
+paloaltonetworks_airs_raw:
+  produced_by: prisma-airs
+  doors_unknown: "The AI Gateway exports its own OpenTelemetry spans to an XSIAM HTTP collector the operator creates in the tenant. No door models that path: http_collector is a SimCore collector target these scenarios never POST to, and prisma_airs verifies panw_prisma_airs_raw, a different dataset."
+  cortex_side:
+    - kind: collector
+      name: null
+      verified: {by: "", "on": "", how: ""}
+  source_side:
+    - product: prisma-airs
+      requirement: log_forwarding
+      detail: "The AI Gateway's OpenTelemetry trace export is sent to an XSIAM HTTP collector, and a parsing rule extracts span_name, http_status_code, agent_sub, mcp_server_name, tool_name, guardrail_result and auth_error. The span schema and field names are assumed (Portkey-style OTel), not read from a tenant. Distinct from panw_prisma_airs_raw, which carries AIRS API-intercept scan logs."
+      verified: {by: "", "on": "", how: ""}
+  emulated_by: []
 
 pan_dns:
   produced_by: strata-ngfw

@@ -1,0 +1,19 @@
+{
+  "content_note": "Every rule here is intent-only: a name, an id and a logic line that names the detections the rule would join. There is no query, schedule, severity or alert mapping, so nothing in this file can be imported into a tenant as-is. Author the rule in the XSIAM console from the logic line.",
+  "importable_rules": 0,
+  "mitre_techniques": [
+    "T1550.001",
+    "T1606",
+    "T1078.004"
+  ],
+  "rules": [
+    {
+      "content_status": "intent-only",
+      "deploy": null,
+      "logic": "XQL(AIRS IdP Audit Agent Suspended By Operator) FOLLOWED BY dataset = paloaltonetworks_airs_raw | filter agent_sub = agent_name WITHIN 3600s (served or refused, either is the incident)",
+      "name": "AIRS GW Agent Identity Used After IdP Suspension",
+      "rule_id": "CR-AIRS-0007"
+    }
+  ],
+  "ttp_ref": "TTP-2026-0557"
+}

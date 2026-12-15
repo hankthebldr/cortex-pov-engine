@@ -43,6 +43,18 @@
     "bash": "a349c13494302e8d76e5ff2b68b4d3177fc5464ef56f820b333f8916c2154324",
     "powershell": null
   },
+  "SIM-AIRS-006": {
+    "bash": "f50f084c8bb2cef8b5b44ffc7ea336e2abe15b4d00591b3cef78aa0d0e7ec11b",
+    "powershell": null
+  },
+  "SIM-AIRS-007": {
+    "bash": "40f3691ac6e835dce8bfb4f126a38345def6291d8f307c9b581e937d19f51dfd",
+    "powershell": null
+  },
+  "SIM-AIRS-010": {
+    "bash": "1f0d7109cab67589f6a701b02184be5bf50fd5995af6d5b01b3403bc55f32936",
+    "powershell": null
+  },
   "SIM-APB-001": {
     "bash": "6b8db0aefbc4c8fb2b44bc7f783d958b124e3045da27b9bc591bb8a1b24febb5",
     "powershell": null
