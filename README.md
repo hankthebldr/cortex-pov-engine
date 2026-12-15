@@ -5,9 +5,9 @@
 **A detection quality-assurance engine for Palo Alto Networks Cortex.**
 
 [![CI](https://github.com/hankthebldr/cortex-pov-engine/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hankthebldr/cortex-pov-engine/actions/workflows/ci.yml)
-[![scenarios](https://img.shields.io/badge/scenarios-187-00994d)](docs/reference/ground-truth.md)
+[![scenarios](https://img.shields.io/badge/scenarios-190-00994d)](docs/reference/ground-truth.md)
 [![planes](https://img.shields.io/badge/detection%20planes-13-00994d)](docs/reference/ground-truth.md)
-[![step-detections](https://img.shields.io/badge/step--detections-1328-00994d)](docs/reference/ground-truth.md)
+[![step-detections](https://img.shields.io/badge/step--detections-1344-00994d)](docs/reference/ground-truth.md)
 [![tenant-verified](https://img.shields.io/badge/tenant--verified-0-c62828)](#read-this-before-anything-else)
 
 [![python](https://img.shields.io/badge/python-3.11-3776ab?logo=python&logoColor=white)](core/requirements.txt)
@@ -23,12 +23,29 @@ environment (XSIAM/XDR) so a Domain Consultant can validate detection logic —
 SOC has to. Think *"MITRE Caldera's opinionated nephew"*: not a red-team C2, a
 **detection quality-assurance engine**.
 
-It runs **187 scenarios across 13 detection planes** through either a pull-model
+It runs **190 scenarios across 13 detection planes** through either a pull-model
 Go beacon or a self-contained push bundle, under a per-step **identity harness**
 so XDR sees real process-causality chains instead of everything running as one
 account. Every scenario reference — use case, test case, TTP card, detection id,
 tool adapter, staged payload — is a **validated foreign key checked at boot**,
-not free text.
+not free text. On this branch the AIRS plane also carries three live AI
+Gateway scenarios (`SIM-AIRS-006/007/010`: MCP tool policy, agent identity,
+sustained agent traffic) that call an operator-supplied gateway and expect
+detections on its span dataset in the tenant.
+
+In the One Cortex FY27 program this is the **execute** end of the chain: the
+FY27 UC/TC master index (v2.2 snapshot, `docs/uc_tc_mapping/`) defines what a
+POV must prove, and CortexSim runs the simulation, seeds the expected results
+and, when a tenant is connected read-only, scores them against observed alerts.
+
+| Branch | What it is | Scenarios | Step-detections |
+|---|---|---:|---:|
+| `main` | What a DC deploys into a customer lab (release 1.2.5) | 187 | 1,328 |
+| `dev` | Integration branch; promoted to `main` through Gate B | 190 | 1,344 |
+
+Every count in this file is copied from the generated
+[`ground-truth.md`](docs/reference/ground-truth.md) on this branch, which CI
+holds to the corpus on disk.
 
 > [!IMPORTANT]
 > **There is no login and no API key anywhere in this app.** It is built for a
@@ -77,12 +94,13 @@ not free text.
 
 > [!WARNING]
 > **A meaningful slice of the corpus is placeholder.**
-> 98 of the corpus's 850 steps are marker-only, pure `echo`/`printf` a sensor
+> 84 of the corpus's 789 steps are marker-only, pure `echo`/`printf` a sensor
 > cannot see (`signal_quality` in
 > [`ground-truth.md`](docs/reference/ground-truth.md)), and the
-> [lab-readiness manifest](docs/reference/lab-readiness.md) counts 142
+> [lab-readiness manifest](docs/reference/lab-readiness.md) counts 126
 > detection-bearing steps that declare `expected_detections` without producing
-> the underlying signal. Open a scenario's YAML under `scenarios/{plane}/` and
+> the underlying signal. Its tiers read GREEN 167 · YELLOW 20 · RED 3; start a demo
+> in GREEN. Open a scenario's YAML under `scenarios/{plane}/` and
 > read the `command:` lines before you build a POV plan around it.
 
 > [!CAUTION]
@@ -259,14 +277,14 @@ has no toolchain and no internet.
 ```mermaid
 flowchart LR
     subgraph AUTHOR["Authored content — source of truth, on disk"]
-        SC["scenarios/<br/>187 scenario YAML"]
-        TTP["detection_scanner/ttps/<br/>185 TTP cards"]
+        SC["scenarios/<br/>190 scenario YAML"]
+        TTP["detection_scanner/ttps/<br/>188 TTP cards"]
         ASRT["assertions/<br/>POS · PLT · AUT"]
         PACK["tools/packs/<br/>91 adapter packs"]
         IDX["UC/TC index v2.2<br/>266 test cases"]
     end
 
-    subgraph CORE["SimCore — FastAPI :8888 · 175 routes"]
+    subgraph CORE["SimCore — FastAPI :8888 · 162 route decorators"]
         LOAD["scenario_loader<br/>S-01..S-30"]
         ORCH["orchestrator<br/>durable queue"]
         SHELF["payload_shelf<br/>digest-pinned"]
@@ -467,7 +485,7 @@ erDiagram
 
 ### API surface
 
-**166 route decorators across 29 router files** (`docs/reference/ground-truth.md`, `http_routes`); the app serves **176 routes**, counted with the walker in [`api-and-agent-surface.md`](docs/reference/api-and-agent-surface.md) §0 (166, plus the six shelf artifact routes a helper registers on both `/api/k8s` and `/api/shelf` without a decorator, plus FastAPI's four docs routes). Interactive docs ship with the app at
+**162 route decorators across 29 router files** (`docs/reference/ground-truth.md`, `http_routes`); the app serves **172 routes**, counted with the walker in [`api-and-agent-surface.md`](docs/reference/api-and-agent-surface.md) §0 (162, plus the six shelf artifact routes a helper registers on both `/api/k8s` and `/api/shelf` without a decorator, plus FastAPI's four docs routes). Interactive docs ship with the app at
 `/api/docs` (Swagger) and `/api/redoc`.
 
 <details>
@@ -707,19 +725,19 @@ per-sweep query cap, and a circuit breaker; **a spent budget degrades to
 | TIM | Cortex Threat Intel Management | 9 | mocktaxii · IOC feeds |
 | AI_ACCESS | Cortex AI Access Security | 6 | `llm_provider_egress` |
 | Browser | Prisma Browser | 6 | `browser_attack_runner` (Playwright) |
-| AIRS | Cortex AI Runtime Security | 5 | `cortex-prompt-attacker` |
+| AIRS | Cortex AI Runtime Security | 8 | `cortex-prompt-attacker` · live AI Gateway calls |
 | Email | XSIAM / NG-SIEM (3rd-party ingestion) | 5 | `email_emitter` |
 | DLP | Data Security (DSPM · DDR · Endpoint DLP) | 5 | endpoint + cloud data movement |
-| **Total** | | **187** | |
+| **Total** | | **190** | |
 
 The CSPM, ASM and AI_SPM planes and the IaC topology generator live on
 [`feature/scenarios-cloud-posture`](https://github.com/hankthebldr/cortex-pov-engine/tree/feature/scenarios-cloud-posture),
 targeted for a 1.4.x release.
 
-**1,328 step-level expected detections** resolve against **2,149 catalog
+**1,344 step-level expected detections** resolve against **2,165 catalog
 detection objects** across the seven-value `detection_type` vocabulary
 (`Prevention` is the seventh, with 2 step-detections today), covering
-**236 MITRE techniques (125 base)**. XDM modeling rules are a normalization
+**237 MITRE techniques (126 base)**. XDM modeling rules are a normalization
 *substrate*: surfaced and exported, counted informationally, not a detection type.
 
 <details>
@@ -727,14 +745,14 @@ detection objects** across the seven-value `detection_type` vocabulary
 
 | Type | Count | What it is |
 |---|---:|---|
-| `XQL` | 504 | query-defined detection |
-| `BIOC` | 361 | behavioral IOC |
+| `XQL` | 512 | query-defined detection |
+| `BIOC` | 366 | behavioral IOC |
 | `ABIOC` | 161 | PANW-authored, auto-tuned behavioral ML with a causality chain |
-| `Correlation` | 137 | multi-source stitched rule |
+| `Correlation` | 140 | multi-source stitched rule |
 | `IOC` | 107 | atomic indicator |
 | `Analytics` | 56 | baseline-deviation analytic |
 | `Prevention` | 2 | agent prevention-module block (two-witness rule) |
-| **Total** | **1328** | `docs/reference/ground-truth.md` → `step_detections_by_type` |
+| **Total** | **1344** | `docs/reference/ground-truth.md` → `step_detections_by_type` |
 
 </details>
 
@@ -1064,6 +1082,15 @@ Top 10 class, deterministic regex canary, no real LLM calls ever.
 pipeline; promptmap-compatible probe YAML (schema only, no GPL import);
 JSONL output mirrors garak's `Attempt` shape.
 
+The canary pair covers `SIM-AIRS-001..005`. `SIM-AIRS-006`, `-007` and `-010`
+work differently: they send live requests to an AI Gateway the operator names
+(URL and agent token supplied at run time, the token through a `0600` header
+file, never argv) and expect detections on the gateway's span dataset once its
+OTel export reaches the tenant. Each carries an arm that must return rows
+first (a pre-flight span check or an allowed or benign discriminator), so a
+missing export, or a gateway that blocks everything, is told apart from a
+missed detection.
+
 ---
 
 ## Repository layout
@@ -1074,7 +1101,7 @@ cortex-pov-engine/
 ├── scripts/dev-up-native.sh  ← Docker-free twin
 ├── install.sh                ← full source bootstrap (contributors)
 ├── core/                     ← SimCore FastAPI app (Python 3.11)
-│   ├── api/                    29 router files · 166 route decorators · 176 served routes
+│   ├── api/                    29 router files · 162 route decorators · 172 served routes
 │   ├── engine/                 43 modules — loader · orchestrator · verifier
 │   │                           payload_shelf · assertions · causality_graph
 │   │                           push_generator · uctc_registry · storyline
@@ -1087,9 +1114,9 @@ cortex-pov-engine/
 │   └── models.py               20 ORM models
 ├── agent/                    ← Go beacon, stdlib only, 5-target matrix
 ├── ui/                       ← React 18 + Vite console
-├── scenarios/                ← 187 scenario YAML, per plane
+├── scenarios/                ← 190 scenario YAML, per plane
 ├── assertions/{pos,plt,aut}/ ← POS · PLT · AUT artifacts
-├── detection_scanner/ttps/   ← 185 TTP cards → 2,149 detection objects
+├── detection_scanner/ttps/   ← 188 TTP cards → 2,165 detection objects
 ├── tools/packs/              ← 91 adapter packs across 5 tiers
 ├── payloads/                 ← digest-pinned shelf (manifest is generated)
 ├── spec/                     ← identity_harness.json (shared push/pull spec)
@@ -1137,8 +1164,8 @@ without evidence**.
 Two of these are load-bearing in a non-obvious way:
 
 - **The Windows cross-compile arm.** The beacon once silently could not compile
-  for Windows while 71 scenarios declared `platforms: [windows]` (65 of 187 do
-  today). Compiling is not executing: only the `windows` job runs the beacon on
+  for Windows while 71 scenarios declared `platforms: [windows]` (65 of 187 did
+  on 2026-11-15). Compiling is not executing: only the `windows` job runs the beacon on
   Windows. Every third-party action in every workflow is pinned to a commit
   SHA.
 - **The ground-truth drift gate.** `docs/reference/ground-truth.{json,md}` is
