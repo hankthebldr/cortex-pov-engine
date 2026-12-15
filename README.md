@@ -30,6 +30,20 @@ account. Every scenario reference — use case, test case, TTP card, detection i
 tool adapter, staged payload — is a **validated foreign key checked at boot**,
 not free text.
 
+In the One Cortex FY27 program this is the **execute** end of the chain: the
+FY27 UC/TC master index (v2.2 snapshot, `docs/uc_tc_mapping/`) defines what a
+POV must prove, and CortexSim runs the simulation, seeds the expected results
+and, when a tenant is connected read-only, scores them against observed alerts.
+
+| Branch | What it is | Scenarios | Step-detections |
+|---|---|---:|---:|
+| `main` | What a DC deploys into a customer lab (release 1.2.5) | 187 | 1,328 |
+| `dev` | Integration branch, ahead of `main`; promoted here through Gate B | its README | its README |
+
+Every count in this file is copied from the generated
+[`ground-truth.md`](docs/reference/ground-truth.md) on this branch, which CI
+holds to the corpus on disk.
+
 > [!IMPORTANT]
 > **There is no login and no API key anywhere in this app.** It is built for a
 > customer-lab jumpbox where the operating DC already has full admin access.
@@ -77,12 +91,13 @@ not free text.
 
 > [!WARNING]
 > **A meaningful slice of the corpus is placeholder.**
-> 98 of the corpus's 850 steps are marker-only, pure `echo`/`printf` a sensor
+> 84 of the corpus's 779 steps are marker-only, pure `echo`/`printf` a sensor
 > cannot see (`signal_quality` in
 > [`ground-truth.md`](docs/reference/ground-truth.md)), and the
-> [lab-readiness manifest](docs/reference/lab-readiness.md) counts 142
+> [lab-readiness manifest](docs/reference/lab-readiness.md) counts 126
 > detection-bearing steps that declare `expected_detections` without producing
-> the underlying signal. Open a scenario's YAML under `scenarios/{plane}/` and
+> the underlying signal. Its tiers read GREEN 164 · YELLOW 20 · RED 3; start a demo
+> in GREEN. Open a scenario's YAML under `scenarios/{plane}/` and
 > read the `command:` lines before you build a POV plan around it.
 
 > [!CAUTION]
@@ -266,7 +281,7 @@ flowchart LR
         IDX["UC/TC index v2.2<br/>266 test cases"]
     end
 
-    subgraph CORE["SimCore — FastAPI :8888 · 175 routes"]
+    subgraph CORE["SimCore — FastAPI :8888 · 162 route decorators"]
         LOAD["scenario_loader<br/>S-01..S-30"]
         ORCH["orchestrator<br/>durable queue"]
         SHELF["payload_shelf<br/>digest-pinned"]
