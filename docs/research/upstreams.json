@@ -1,0 +1,42 @@
+{
+  "note": "Public detection corpora read by scripts/detections_sync.py. Refs are pinned commits; change them only by a reviewed PR (scripts/detections_sync.py --bump). Licenses confirmed from each repo's LICENSE file on 2026-12-09. No rule text from any of these is ever copied into this repo.",
+  "upstreams": [
+    {
+      "id": "sigma",
+      "repo": "SigmaHQ/sigma",
+      "ref": "06c6890432a01ba6112b448642308ac0e52696d9",
+      "license": "LicenseRef-DRL-1.1",
+      "pattern_only": true,
+      "parser": "sigma",
+      "paths": ["rules", "rules-emerging-threats", "rules-threat-hunting"]
+    },
+    {
+      "id": "elastic",
+      "repo": "elastic/detection-rules",
+      "ref": "03dd06eced6e20a456d62529202b1b648df18088",
+      "license": "Elastic-2.0",
+      "pattern_only": true,
+      "parser": "elastic",
+      "paths": ["rules", "rules_building_block"]
+    },
+    {
+      "id": "splunk",
+      "repo": "splunk/security_content",
+      "ref": "684fc9acc18cbde75821ad1702a0232b91bc2ded",
+      "license": "Apache-2.0",
+      "pattern_only": false,
+      "parser": "splunk",
+      "paths": ["detections"]
+    },
+    {
+      "id": "unit42",
+      "repo": "PaloAltoNetworks/Unit42-timely-threat-intel",
+      "ref": "c9215eeeaabf6cd4723695ae1affbf1ac2298b74",
+      "license": "GPL-3.0-only",
+      "pattern_only": true,
+      "parser": "unit42_notes",
+      "paths": [],
+      "recent_days": 45
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+name: Research intake
+description: Score an outside tool, technique or report for the POV engine (see docs/research/CHARTER.md).
+title: "[intake] "
+labels: [research-intake, needs-review]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One item per issue. Score it against the charter's gates and criteria. Never paste customer names, deal data or upstream rule text here: this repo is public.
+  - type: input
+    id: ledger
+    attributes: { label: Ledger ID, description: "The row ID in the intake ledger, e.g. CI-2026-014", placeholder: CI-2026- }
+    validations: { required: true }
+  - type: dropdown
+    id: program
+    attributes: { label: Program, options: [One Cortex, RoB] }
+    validations: { required: true }
+  - type: dropdown
+    id: lane
+    attributes: { label: Lane, options: [product, engine, detection] }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Source URL, description: The tool, repo, rule or report itself }
+    validations: { required: true }
+  - type: input
+    id: license
+    attributes: { label: License, description: "SPDX id as the upstream states it, or 'unclear'", placeholder: Apache-2.0 }
+    validations: { required: true }
+  - type: dropdown
+    id: gate
+    attributes:
+      label: Gate
+      options:
+        - clear (permissive license, not an attack tool)
+        - pattern only (copyleft, source-available or unclear license)
+        - detect only (abused or attack tool)
+        - archive (live malware or customer data)
+    validations: { required: true }
+  - type: input
+    id: attack
+    attributes: { label: ATT&CK / ATLAS IDs, placeholder: "T1055.012, AML.T0051" }
+  - type: textarea
+    id: scores
+    attributes:
+      label: Scores (0 to 5 each)
+      value: |
+        Coverage gap:
+        POV value:
+        Feasibility:
+        Effort:
+        Durability:
+        Total (out of 25):
+        Decision (Recreate 18+, Borrow 12-17, Archive under 12):
+    validations: { required: true }
+  - type: textarea
+    id: build
+    attributes:
+      label: What to build
+      description: The scenario, TTP card and XQL or BIOC pair we'd write ourselves, and which product line it lights up.
+    validations: { required: true }

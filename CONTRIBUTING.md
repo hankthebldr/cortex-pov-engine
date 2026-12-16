@@ -59,6 +59,22 @@ hotfix/<area>-<short-slug>      hotfix/vault-key-rotation
 **One branch, one task.** If your branch needs the word "and" to describe it, it
 is two branches.
 
+### Research intake branches
+
+Intake work follows the same pattern, with the issue number in the slug so the
+ledger, the issue and the branch line up (see `docs/research/CHARTER.md`):
+
+```
+feature/scenarios-intake-<issue>-<slug>   feature/scenarios-intake-212-rogue-mcp
+feature/ttp-intake-<issue>-<slug>         feature/ttp-intake-215-poisoned-gguf
+chore/ttp-feed-<YYYY>-<WW>                chore/ttp-feed-2026-50
+```
+
+Intake branches cut from `dev` like any other and never touch a sprint branch.
+The generated `coverage.json` and `detection-queue.json` live only on the
+`research-data` branch, which a workflow owns; never commit them to `dev` or
+`main`, and never open a PR from `research-data`.
+
 ### Keeping current
 
 Topic branches **rebase** onto `dev` (linear history, readable diffs). `dev` ->
