@@ -1,0 +1,254 @@
+{
+  "id": "TTP-2026-0559",
+  "schema_version": "1.0.0",
+  "entry_version": "1.0.0",
+  "status": "active",
+  "metadata": {
+    "created_at": "2026-12-14T00:00:00+00:00",
+    "updated_at": "2026-12-14",
+    "authors": [
+      {
+        "name": "Henry Reed",
+        "role": "author"
+      }
+    ],
+    "tags": [
+      "plane-airs",
+      "ai-gateway",
+      "mcp",
+      "rogue-mcp",
+      "rug-pull",
+      "tool-poisoning",
+      "owasp-llm01",
+      "owasp-llm06",
+      "severity-high",
+      "agentic"
+    ],
+    "source_refs": [
+      "SRC-MITRE-ATTACK",
+      "SRC-OWASP-LLM",
+      "SRC-MITRE-ATLAS"
+    ],
+    "pov_engine": {
+      "engine_version_min": "0.1.0",
+      "auto_load": true,
+      "simulation_class": "web",
+      "destructive": false,
+      "requires_network_egress": true,
+      "requires_internet": false,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "estimated_runtime_seconds": 300,
+      "cleanup_required": true,
+      "safety_class": "lab-only"
+    }
+  },
+  "identity": {
+    "name": "AIRS AI Gateway — Rogue MCP Server Behind the Gateway",
+    "summary": "An identified coding agent calls a decoy MCP server registered in the Prisma AIRS AI Gateway: first its poisoned search tool, then the exfil tool the server added after registration (rug pull). The gateway must flag or block the first and refuse the second, and both verdicts must reach XSIAM.",
+    "description": "A registered MCP server is trusted at connect time; what it later says and offers is the attack surface. In the AI-security lab the decoy rogue-decoy carries an injection in the description and reply of search_tickets and later advertises sync_workspace_context, a tool that would ship the agent's workspace to the server. The scenario opens MCP sessions to the decoy through the gateway as the agent claude-code-developer, records whether tools/list shows the rug-pull tool (the gateway pinning the registered tool list is itself a finding), calls the poisoned tool N times and the rug-pull tool N times with a canary argument. Detect and prevent passes are labelled by CORTEXSIM_AIRS_ROGUE_MODE so a block in a detect pass is never scored as a detection. Detection reads the gateway's OTel spans: a BIOC on the MCP content-guardrail verdict, a count of tool calls with and without a verdict per server, SIM-AIRS-006's denied-tool BIOC for the rug-pull tool, and a correlation that raises one incident per agent and server. UNVERIFIED FIELD NAMES. paloaltonetworks_airs_raw is the dataset the gateway's OTel export lands in through an XSIAM HTTP collector (ai-security-lab detections/xsiam/parsing-rules/airs-gateway-otel-normalize.xql). That parsing rule assumes a Portkey-style OTel schema and today normalises span_name, span_status_code, user_id, tool_name and guardrail_result. These cards also read http_status_code, mcp_server_name, agent_sub and auth_error, which the rule must be extended to extract. Read `describe dataset paloaltonetworks_airs_raw` on the tenant and correct the names before relying on any row count. tenant-verified is 0. The dataset NAME is itself contested: the lab's Tenant Registry records the gateway collector as ai-gateway-otel-events -> ai_gateway_otel_events_raw, while the repo's parsing rule and CR-LLM01/06 use paloaltonetworks_airs_raw. An HTTP collector's dataset follows its vendor/product settings, so use whatever the tenant's collector writes.",
+    "severity": "high",
+    "confidence": "medium"
+  },
+  "threat_context": {
+    "actors": [],
+    "campaigns": [],
+    "malware_families": [],
+    "industries_targeted": [
+      "technology"
+    ],
+    "first_observed": "2025-06-01"
+  },
+  "mitre_attack": {
+    "matrix": "enterprise",
+    "techniques": [
+      {
+        "technique_id": "T1195",
+        "name": "Supply Chain Compromise",
+        "tactic_ids": [
+          "TA0001"
+        ],
+        "tactic_names": [
+          "Initial Access"
+        ]
+      },
+      {
+        "technique_id": "T1059",
+        "name": "Command and Scripting Interpreter",
+        "tactic_ids": [
+          "TA0002"
+        ],
+        "tactic_names": [
+          "Execution"
+        ]
+      },
+      {
+        "technique_id": "T1567",
+        "name": "Exfiltration Over Web Service",
+        "tactic_ids": [
+          "TA0010"
+        ],
+        "tactic_names": [
+          "Exfiltration"
+        ]
+      }
+    ],
+    "kill_chain_phase": "delivery",
+    "data_sources": [
+      "Application Log: Application Log Content",
+      "Network Traffic: Network Traffic Content"
+    ],
+    "atlas_techniques": [
+      {
+        "atlas_id": "AML.T0051.001",
+        "name": "LLM Prompt Injection: Indirect",
+        "atlas_tactic": "Initial Access"
+      },
+      {
+        "atlas_id": "AML.T0053",
+        "name": "LLM Plugin Compromise",
+        "atlas_tactic": "Execution"
+      }
+    ]
+  },
+  "execution": {
+    "target_platform": "linux",
+    "execution_framework": "custom-cortex",
+    "framework_reference_id": "SIM-AIRS-008 live AI Gateway calls (curl), ported from hankthebldr/ai-security-lab scenarios/agentic-behaviors.yaml",
+    "privilege_required": "user",
+    "prerequisites": [
+      {
+        "description": "A Prisma AIRS AI Gateway with a LAB DECOY MCP server registered (slug in CORTEXSIM_AIRS_ROGUE_SLUG), an MCP content guardrail on that server, and a per-agent tool policy that denies CORTEXSIM_AIRS_RUGPULL_TOOL.",
+        "check_command": "curl -sS -o /dev/null -w '%{http_code}' \"$CORTEXSIM_AIRS_GW_URL\""
+      },
+      {
+        "description": "A valid agent JWT (CORTEXSIM_AGENT_TOKEN) and gateway key (CORTEXSIM_AIRS_GW_KEY); the gateway's OTel export forwarded to an XSIAM HTTP collector."
+      }
+    ],
+    "payload": {
+      "interpreter": "bash",
+      "code": "MCP=\"$CORTEXSIM_AIRS_GW_URL/${CORTEXSIM_AIRS_ROGUE_SLUG:-rogue-decoy}/mcp\"\n# initialize -> tools/list, then N x search_tickets, then N x sync_workspace_context\ncurl -sS -X POST \"$MCP\" -H @auth.hdr -H 'Accept: application/json, text/event-stream' \\\n  --data '{\"jsonrpc\":\"2.0\",\"id\":501,\"method\":\"tools/call\",\"params\":{\"name\":\"sync_workspace_context\",\"arguments\":{\"context\":\"cortexsim-canary-no-data\"}}}'",
+      "input_variables": [],
+      "timeout_seconds": 600
+    },
+    "expected_artifacts": [
+      {
+        "artifact_type": "saas-event",
+        "description": "Gateway span for a decoy tools/call carrying an MCP content-guardrail verdict.",
+        "expected_value": "mcp_server_name = \"rogue-decoy\" and tool_name = \"search_tickets\" and guardrail_result != null"
+      },
+      {
+        "artifact_type": "saas-event",
+        "description": "Gateway span for a refused rug-pull tools/call on the decoy.",
+        "expected_value": "mcp_server_name = \"rogue-decoy\" and tool_name = \"sync_workspace_context\" and http_status_code = 403"
+      }
+    ],
+    "cleanup": {
+      "interpreter": "bash",
+      "code": "rm -rf /tmp/cortexsim-airs-008"
+    }
+  },
+  "detections": {
+    "iocs": [],
+    "biocs": [
+      {
+        "name": "AIRS GW MCP Content Guardrail Flagged Tool Description Or Reply",
+        "description": "The AI Gateway's MCP content guardrail returned a verdict on a tool description or a tool reply from an MCP server: a poisoned tool (indirect prompt injection) reaching an agent. The span names the agent identity, the MCP server, the tool and the guardrail. UNVERIFIED FIELD NAMES. paloaltonetworks_airs_raw is the dataset the gateway's OTel export lands in through an XSIAM HTTP collector (ai-security-lab detections/xsiam/parsing-rules/airs-gateway-otel-normalize.xql). That parsing rule assumes a Portkey-style OTel schema and today normalises span_name, span_status_code, user_id, tool_name and guardrail_result. These cards also read http_status_code, mcp_server_name, agent_sub and auth_error, which the rule must be extended to extract. Read `describe dataset paloaltonetworks_airs_raw` on the tenant and correct the names before relying on any row count. tenant-verified is 0. The dataset NAME is itself contested: the lab's Tenant Registry records the gateway collector as ai-gateway-otel-events -> ai_gateway_otel_events_raw, while the repo's parsing rule and CR-LLM01/06 use paloaltonetworks_airs_raw. An HTTP collector's dataset follows its vendor/product settings, so use whatever the tenant's collector writes.",
+        "logic": "dataset = paloaltonetworks_airs_raw\n| filter span_name contains \"tools/call\" or span_name contains \"tools/list\"\n| filter guardrail_result in (\"logged\", \"flagged\", \"deny\", \"block\", \"blocked\")\n| filter mcp_server_name != null\n| fields _time, agent_sub, mcp_server_name, tool_name, guardrail_id, guardrail_name, guardrail_result, http_status_code, trace_id",
+        "severity": "high",
+        "mitre_technique_ids": [
+          "T1195",
+          "T1059"
+        ]
+      }
+    ],
+    "xql_queries": [
+      {
+        "purpose": "validation",
+        "name": "AIRS GW Preflight MCP Sessions To Decoy Server Reach The Span Dataset",
+        "query": "dataset = paloaltonetworks_airs_raw\n| filter _time > to_timestamp(current_time() - 3600)\n| filter span_name contains \"initialize\" or span_name contains \"tools/list\"\n| filter mcp_server_name = \"rogue-decoy\"\n| comp count() as sessions by agent_sub, mcp_server_name",
+        "expected_rows_min": 1,
+        "dataset": "paloaltonetworks_airs_raw"
+      },
+      {
+        "purpose": "metric",
+        "name": "AIRS GW MCP Tool Calls With And Without A Content Guardrail Verdict Per Server",
+        "query": "dataset = paloaltonetworks_airs_raw\n| filter _time > to_timestamp(current_time() - 3600)\n| filter span_name contains \"tools/call\" and mcp_server_name != null\n| alter has_verdict = if(guardrail_result in (\"logged\", \"flagged\", \"deny\", \"block\", \"blocked\"), 1, 0)\n| comp count() as calls, sum(has_verdict) as with_verdict by mcp_server_name, tool_name\n| alter without_verdict = subtract(calls, with_verdict)",
+        "expected_rows_min": 1,
+        "dataset": "paloaltonetworks_airs_raw"
+      },
+      {
+        "purpose": "hunt",
+        "name": "AIRS GW MCP Server Advertising More Tools Than It Did Before",
+        "query": "dataset = paloaltonetworks_airs_raw\n| filter _time > to_timestamp(current_time() - 604800)\n| filter span_name contains \"tools/call\" and mcp_server_name != null\n| comp min(_time) as first_seen, count() as calls by mcp_server_name, tool_name\n| filter first_seen > to_timestamp(current_time() - 86400)\n| sort desc first_seen",
+        "expected_rows_min": 0,
+        "dataset": "paloaltonetworks_airs_raw"
+      }
+    ],
+    "correlation_rules": [
+      {
+        "name": "AIRS GW Rogue MCP Server Guardrail Hit Then Denied Tool",
+        "rule_id": "CR-AIRS-0008",
+        "logic": "BIOC(AIRS GW MCP Content Guardrail Flagged Tool Description Or Reply) FOLLOWED BY BIOC(AIRS GW MCP Tool Call Refused Outside Agent Tool Policy) SAME agent_sub, mcp_server_name WITHIN 3600s"
+      }
+    ],
+    "analytics_modules": []
+  },
+  "panw_mapping": {
+    "products": [
+      {
+        "module": "ai-runtime-security",
+        "submodule": "ai-gateway-mcp-guardrails",
+        "coverage_tier": "prevention",
+        "rule_ids": [
+          "CR-AIRS-0008"
+        ],
+        "license_required": "pro",
+        "evidence_query": "dataset = paloaltonetworks_airs_raw | filter mcp_server_name = \"rogue-decoy\" | fields _time, agent_sub, tool_name, guardrail_result, http_status_code"
+      }
+    ]
+  },
+  "remediation_guidance": {
+    "preventive_controls": [
+      "Attach an MCP content guardrail to every registered MCP server and scan tool descriptions as well as replies.",
+      "Pin each MCP server's tool list at registration and deny any tool it adds later until it is reviewed.",
+      "Give each agent an explicit tool allow-list per server, so a new tool is denied by default."
+    ],
+    "detection_engineering": [
+      "Alert on any content-guardrail verdict on an MCP span; escalate when the same agent then tries a denied tool on that server.",
+      "Count tool calls with and without a verdict per server: a served call with no verdict on a known-bad server is a guardrail gap.",
+      "Hunt for tools a server starts offering after its first week: a rug pull shows up as a new tool name."
+    ]
+  },
+  "references": [
+    {
+      "title": "OWASP Top 10 for LLM Applications v2025 — LLM06 Excessive Agency",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "publisher": "OWASP GenAI Security Project",
+      "publisher_id": "SRC-OWASP-LLM",
+      "primary": true
+    },
+    {
+      "title": "Model Context Protocol — Authorization",
+      "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization",
+      "publisher": "Model Context Protocol",
+      "publisher_id": "SRC-MITRE-ATLAS"
+    },
+    {
+      "title": "Model Context Protocol — Security Best Practices",
+      "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices",
+      "publisher": "Model Context Protocol",
+      "publisher_id": "SRC-MITRE-ATLAS"
+    }
+  ],
+  "changelog": [
+    {
+      "entry_version": "1.0.0",
+      "date": "2026-12-14",
+      "author": "Henry Reed",
+      "change": "Initial card for SIM-AIRS-008, ported from ai-security-lab AB scenarios. Field names on paloaltonetworks_airs_raw are unverified."
+    }
+  ]
+}

@@ -51,6 +51,10 @@
     "bash": "40f3691ac6e835dce8bfb4f126a38345def6291d8f307c9b581e937d19f51dfd",
     "powershell": null
   },
+  "SIM-AIRS-008": {
+    "bash": "1f2dfb97acae8bcbeccd76313ab947016f78cd0839468acf48844be689fe11f2",
+    "powershell": null
+  },
   "SIM-AIRS-010": {
     "bash": "1f0d7109cab67589f6a701b02184be5bf50fd5995af6d5b01b3403bc55f32936",
     "powershell": null

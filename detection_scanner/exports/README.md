@@ -194,4 +194,5 @@ Do NOT edit them by hand. Edit the TTP entry, then re-run the export script.
 | `TTP-2026-0556` | AIRS AI Gateway — MCP Tool Policy Holds for an Identified Agent | [sigma](sigma/TTP-2026-0556.yml), [xql](xql/TTP-2026-0556.xql), [correlation](correlation/TTP-2026-0556.json) |
 | `TTP-2026-0557` | AIRS AI Gateway — Agent Identity Is Enforced | [sigma](sigma/TTP-2026-0557.yml), [xql](xql/TTP-2026-0557.xql), [correlation](correlation/TTP-2026-0557.json) |
 | `TTP-2026-0558` | AIRS AI Gateway — Sustained Agent Traffic Mix | [sigma](sigma/TTP-2026-0558.yml), [xql](xql/TTP-2026-0558.xql), [correlation](correlation/TTP-2026-0558.json) |
+| `TTP-2026-0559` | AIRS AI Gateway — Rogue MCP Server Behind the Gateway | [sigma](sigma/TTP-2026-0559.yml), [xql](xql/TTP-2026-0559.xql), [correlation](correlation/TTP-2026-0559.json) |
 

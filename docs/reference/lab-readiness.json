@@ -347,6 +347,35 @@
         "Correlation"
       ],
       "egress_tools": [],
+      "name": "AIRS AI Gateway \u2014 Rogue MCP Server Behind the Gateway (poisoned tool description, rug-pull exfil tool, at volume)",
+      "needs_target_egress": false,
+      "plane": "AIRS",
+      "reason": "real signal, all tools stock/shelf-backed \u2014 runs offline on a provisioned target",
+      "requires_interpreters": [],
+      "scenario_id": "SIM-AIRS-008",
+      "service_identities": [
+        "developer"
+      ],
+      "shelf_backed_tools": [],
+      "signal_ratio": 1.0,
+      "status": "active",
+      "steps_real_signal": 3,
+      "steps_total": 3,
+      "steps_with_detections": 3,
+      "tier": "GREEN",
+      "unknown_adapter_refs": []
+    },
+    {
+      "c2_tools": [],
+      "consent_gated": false,
+      "delivery": "agent",
+      "detection_steps_without_signal": 0,
+      "detection_types": [
+        "XQL",
+        "BIOC",
+        "Correlation"
+      ],
+      "egress_tools": [],
       "name": "AIRS AI Gateway \u2014 Sustained Agent Traffic Mix (benign, tool calls, denied tools, injection, PII, secrets) for a Live Baseline",
       "needs_target_egress": false,
       "plane": "AIRS",
@@ -5660,7 +5689,7 @@
   ],
   "summary": {
     "by_tier": {
-      "GREEN": 167,
+      "GREEN": 168,
       "RED": 3,
       "YELLOW": 20
     },
@@ -5668,12 +5697,12 @@
     "eal_delivered": 72,
     "scenarios_consent_gated": 5,
     "scenarios_needing_target_egress": 19,
-    "scenarios_total": 190,
+    "scenarios_total": 191,
     "signal_free_scenarios": [
       "SIM-EDR-019",
       "SIM-ITDR-016",
       "SIM-TIM-005"
     ],
-    "total_steps": 789
+    "total_steps": 792
   }
 }

@@ -74,7 +74,8 @@ def test_the_corpus_is_the_expected_size(parsed):
     # 204 -> 205 on 2026-11-13: SIM-EDR-028 (sudoedit burst in the CVE-2021-3156 probe form, binds already-evidenced TC-EDR-05; promoted from the staged draft library).
     # 205 -> 187 on 2026-11-15: the CSPM, ASM and AI_SPM planes (18 scenarios) moved to feature/scenarios-cloud-posture for a 1.4.x release.
     # 187 -> 190 on 2026-12-14: SIM-AIRS-006 (gateway MCP tool policy), SIM-AIRS-007 (gateway agent identity) and SIM-AIRS-010 (sustained gateway traffic mix), ported from ai-security-lab AB-01..AB-22; first scenarios with TC-AGTX-07 as the primary ref (SIM-AIRS-004 already binds it secondarily), so evidenced pins are unchanged.
-    assert len(parsed) == 190
+    # 190 -> 191 on 2026-12-14: SIM-AIRS-008 (rogue MCP server behind the gateway), ported from ai-security-lab AB-07 and AB-23; TC-AGTX-07 primary and TC-AIRS-07 secondary, both already evidenced.
+    assert len(parsed) == 191
 
 
 def test_every_scenario_passes_strict_ref_validation(parsed, monkeypatch):
