@@ -129,12 +129,14 @@ Nothing carries over from another SimCore.
 
 ## 5. First runs
 
-1. **Smoke:** one Linux scenario with a cleanup block (SIM-EDR-003), watching
-   the live log, with a **Review** during the run. Expect cleanup clean and
-   every step framed.
+1. **Smoke:** one Linux scenario with a cleanup block (SIM-EDR-003). Watch the
+   live log while it runs; **Review** appears once the run ends, so Review it
+   then. Expect cleanup clean and every step framed.
 2. **Detection pass:** the alert-raising scenarios from sweep 2 (#346). Review
-   each run and check that every alert Cortex raised is credited or listed on
-   its own run, never on another.
+   each run once it ends and check that every alert Cortex raised is credited
+   or listed on its own run, never on another. While one of these runs is
+   live, Review an earlier finished run from **Runs** and note whether the live
+   run's steps stall (#359).
 3. Download each run's report before the environment's TTL expires. Record
    what ran, and on what, in #224.
 
