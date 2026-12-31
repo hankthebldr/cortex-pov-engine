@@ -11,10 +11,10 @@ Every number below comes from `python3 scripts/generate_ground_truth.py`, which 
 | Scenarios rejected at load | 0 |
 | TTP cards | 188 |
 | Detection planes | 13 |
-| Step-detections | 1344 |
+| Step-detections | 1348 |
 | Catalog detection objects | 2165 |
-| ABIOC+Analytics share (step-detections) | 16.2% |
-| Correlation share (step-detections) | 10.4% |
+| ABIOC+Analytics share (step-detections) | 16.1% |
+| Correlation share (step-detections) | 10.7% |
 | Distinct MITRE techniques (base) | 237 (126) |
 | EAL plugins | 27 |
 
@@ -41,7 +41,7 @@ Every number below comes from `python3 scripts/generate_ground_truth.py`, which 
 | Metric | Value |
 |---|---:|
 | Stitched chains | 13 |
-| High-quality signals (stitched, non-marker step-detections) | 236/1344 (17.6%) |
+| High-quality signals (stitched, non-marker step-detections) | 236/1348 (17.5%) |
 | Marker-only steps | 84/788 (10.7%) |
 | Scenarios with indicators | 16 |
 | Indicators (in-band) | 95 |
@@ -54,21 +54,21 @@ Every number below comes from `python3 scripts/generate_ground_truth.py`, which 
 | ABIOC | 161 |
 | Analytics | 56 |
 | BIOC | 366 |
-| Correlation | 140 |
+| Correlation | 144 |
 | IOC | 107 |
 | Prevention | 2 |
 | XQL | 512 |
 
 ### Grouping keys (`make check-grouping`)
 
-1344 step-detections in 190 scenarios, analysed by key class (never by value). Only G-03 fails the gate. G-04 is the number of step-detections whose grouping key or severity the corpus does not yet declare.
+1348 step-detections in 190 scenarios, analysed by key class (never by value). Only G-03 fails the gate. G-04 is the number of step-detections whose grouping key or severity the corpus does not yet declare.
 
 | Code | Outcome | Count |
 |---|---|---:|
 | G-01 | WARN: Medium+ detections share no native key | 0 |
 | G-02 | WARN: stitched step carries only below-Medium detections | 2 |
 | G-03 | ERROR: stitching_key mapped to a custom destination | 0 |
-| G-04 | INFO: `GROUPING_KEY_UNKNOWN` | 983 |
+| G-04 | INFO: `GROUPING_KEY_UNKNOWN` | 987 |
 | G-05 | INFO: `BRIDGEABLE_IP_HOST` | 0 |
 
 ## Tool adapters

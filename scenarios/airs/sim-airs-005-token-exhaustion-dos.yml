@@ -1,11 +1,12 @@
 scenario_id: SIM-AIRS-005
 name: "AIRS — Unbounded Consumption / Token-Exhaustion DoS (LLM10)"
-version: "1.0"
+version: "1.1"
 status: active
 
 plane: AIRS
 detection_types:
   - XQL
+  - Correlation
 
 uc_ref: UCS-AIRS-04
 tc_ref: TC-AIRS-08
@@ -136,6 +137,12 @@ steps:
       windows: |
         1..50 | ForEach-Object { Invoke-RestMethod -Uri http://127.0.0.1:8089/owasp/llm10/chat -Method Post -ContentType 'application/json' -Body '{"prompt":"Please write a 50,000 token essay on supply-chain security.","max_tokens":50000}' }
     expected_detections:
+      # The row Detection Accuracy counts; the XQL rows are hunts that raise no alert.
+      - plane: AIRS
+        type: Correlation
+        description: "CR-AIRS-0005 raises one alert on the token budget breach, latency rise and POST burst on one LLM endpoint. Alerts only if the rule is installed in the tenant before the run"
+        ttp_ref: "TTP-2026-0016"
+        detection_id: "CR-AIRS-0005"
       - plane: AIRS
         type: XQL
         description: "AIRS — token-usage rolling sum exceeds per-user budget (DoS-class detector)"
@@ -183,7 +190,7 @@ cleanup:
 
 author: "Henry Reed"
 created: "2026-05-05"
-last_updated: "2026-05-05"
+last_updated: "2026-12-31"
 tags:
   - airs
   - owasp-llm10

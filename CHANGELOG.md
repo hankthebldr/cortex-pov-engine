@@ -30,6 +30,16 @@ the earlier `0.y.z` pre-releases (see `v0.1.0`) predate that commitment.
   target of a pull run**: a current beacon hands that step to SimCore.
 - A corpus test refuses any card whose detection matches the harness.
 
+### Changed — four scenarios can now be scored (#352)
+
+- **SIM-AIACC-003, SIM-AIACC-005, SIM-AIRS-005 and SIM-CLOUD-004 expect their
+  card's correlation rule.** Every row they had was a hunting query, which
+  raises no alert, so a Detection Accuracy verdict stayed `pending` for good.
+- **Install the rule in the tenant before the run.** Without it the row reads
+  missed and the verdict FAIL, as for every other Correlation row. The rules
+  are authoring notes: a DC writes the XQL.
+- A corpus test refuses an accuracy scenario with no alert-backed row.
+
 ## [1.2.5] - 2026-11-16
 
 **The 1.2.x close-out: pull runs clean up after themselves, show their output

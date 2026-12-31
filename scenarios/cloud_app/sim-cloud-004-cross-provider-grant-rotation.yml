@@ -1,11 +1,12 @@
 scenario_id: SIM-CLOUD-004
 name: "Cloud App — Cross-Provider OAuth Grant Rotation (Okta → MS → Google)"
-version: "1.0"
+version: "1.1"
 status: active
 
 plane: CLOUD_APP
 detection_types:
   - XQL
+  - Correlation
 
 uc_ref: UCS-ITDR-02
 tc_ref: TC-ITDR-03
@@ -174,6 +175,12 @@ steps:
       parent_step: step-02
       pivot: shared_entity
     expected_detections:
+      # The row Detection Accuracy counts; the XQL rows are hunts that raise no alert.
+      - plane: CLOUD_APP
+        type: Correlation
+        description: "CR-CLOUDAPP-0004 raises one alert on one identity requesting grants at three identity providers inside five minutes. Alerts only if the rule is installed in the tenant before the run"
+        ttp_ref: "TTP-2026-0030"
+        detection_id: "CR-CLOUDAPP-0004"
       - plane: CLOUD_APP
         type: XQL
         description: "Cloud App — three IdPs within 5 min from same identity — provider-hopping policy evasion alert"
@@ -196,7 +203,7 @@ cleanup:
 
 author: "Henry Reed"
 created: "2026-05-15"
-last_updated: "2026-05-15"
+last_updated: "2026-12-31"
 tags:
   - cloud-app
   - casb

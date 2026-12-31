@@ -1,11 +1,12 @@
 scenario_id: SIM-AIACC-005
 name: "AI Access — Cross-Provider Rotation (OpenAI → Gemini → Anthropic)"
-version: "1.1"
+version: "1.2"
 status: active
 
 plane: AI_ACCESS
 detection_types:
   - XQL
+  - Correlation
 
 uc_ref: UCS-DLP-06
 tc_ref: TC-DLP-11
@@ -205,6 +206,12 @@ steps:
       pivot: shared_entity
     platforms: ["linux", "container"]
     expected_detections:
+      # The row Detection Accuracy counts; the XQL rows are hunts that raise no alert.
+      - plane: AI_ACCESS
+        type: Correlation
+        description: "CR-AIACC-0005 raises one alert on one user reaching three AI providers inside five minutes. Alerts only if the rule is installed in the tenant before the run"
+        ttp_ref: "TTP-2026-0011"
+        detection_id: "CR-AIACC-0005"
       - plane: AI_ACCESS
         type: XQL
         description: "AI Access — three providers within 5 min from same user — provider-hopping policy evasion alert"
@@ -227,7 +234,7 @@ cleanup:
 
 author: "Henry Reed"
 created: "2026-05-05"
-last_updated: "2026-05-07"
+last_updated: "2026-12-31"
 tags:
   - ai-access
   - cross-provider

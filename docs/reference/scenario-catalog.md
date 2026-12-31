@@ -176,7 +176,7 @@ Detection-type legend: **B**=BIOC · **X**=XQL · **A**=Analytics/ABIOC · **C**
 | SIM-CLOUD-001 | Cloud App — Okta Risky OAuth Drive-Scope Grant | Initial Access (TA0001) | T1550.001 Use Alternate Authentication Material: Application Access Token | T1528 | `oauth_grant_emulator` | 3 | 1/3/0/0/0 (4) | base | UCS-CAPP-01 / TC-CAPP-01 |
 | SIM-CLOUD-002 | Cloud App — Microsoft Admin-Consent-Required Scope Request | Initial Access (TA0001) | T1078.004 Valid Accounts: Cloud Accounts | T1098, T1528 | `oauth_grant_emulator` | 3 | 2/3/0/0/0 (5) | base | UCS-CAPP-02 / TC-CAPP-02 |
 | SIM-CLOUD-003 | Cloud App — Google Full-Mailbox + Offline Token Replay Risk | Collection (TA0009) | T1114.002 Email Collection: Remote Email Collection | T1528, T1550.001 | `oauth_grant_emulator` | 3 | 1/4/0/0/0 (5) | base | UCS-CAPP-03 / TC-CAPP-03 |
-| SIM-CLOUD-004 | Cloud App — Cross-Provider OAuth Grant Rotation (Okta → MS → Google) | Defense Evasion (TA0005) | T1090 Proxy | T1550.001, T1528 | `oauth_grant_emulator` | 3 | 0/5/0/0/0 (5) | base | UCS-CAPP-04 / TC-CAPP-04 |
+| SIM-CLOUD-004 | Cloud App — Cross-Provider OAuth Grant Rotation (Okta → MS → Google) | Defense Evasion (TA0005) | T1090 Proxy | T1550.001, T1528 | `oauth_grant_emulator` | 3 | 0/5/0/1/0 (6) | base | UCS-CAPP-04 / TC-CAPP-04 |
 | SIM-CLOUD-005 | Cloud App — Benign OAuth Baseline (control / FP-suppression validation) | Initial Access (TA0001) | T1078.004 Valid Accounts: Cloud Accounts | — | `oauth_grant_emulator` | 3 | 0/4/0/0/0 (4) | base | UCS-CAPP-05 / TC-CAPP-05 |
 
 ### Plane: ANALYTICS (XSIAM Correlation Engine (multi-plane)) — 5 scenarios
@@ -195,9 +195,9 @@ Detection-type legend: **B**=BIOC · **X**=XQL · **A**=Analytics/ABIOC · **C**
 |---|---|---|---|---|---|---|---|---|---|
 | SIM-AIACC-001 | AI Access — Source Code Paste to Public ChatGPT | Exfiltration (TA0010) | T1567 Exfiltration Over Web Service | T1041 | `llm_provider_egress` | 2 | 1/4/0/0/0 (5) | base | UCS-AIACC-01 / TC-AIACC-01 |
 | SIM-AIACC-002 | AI Access — AWS Access Key Leaked to Anthropic API | Credential Access (TA0006) | T1552 Unsecured Credentials | T1567 | `llm_provider_egress` | 3 | 1/3/0/0/1 (5) | base | UCS-AIACC-02 / TC-AIACC-02 |
-| SIM-AIACC-003 | AI Access — High-Volume Gemini Prompt Burst from Single User | Exfiltration (TA0010) | T1567 Exfiltration Over Web Service | — | `llm_provider_egress` | 3 | 0/5/0/0/0 (5) | base | UCS-AIACC-03 / TC-AIACC-03 |
+| SIM-AIACC-003 | AI Access — High-Volume Gemini Prompt Burst from Single User | Exfiltration (TA0010) | T1567 Exfiltration Over Web Service | — | `llm_provider_egress` | 3 | 0/5/0/1/0 (6) | base | UCS-AIACC-03 / TC-AIACC-03 |
 | SIM-AIACC-004 | AI Access — Jailbreak Prompt Fingerprint Detection | Initial Access (TA0001) | T1656 Impersonation | T1567 | `llm_provider_egress` | 3 | 2/2/0/0/0 (4) | base | UCS-AIACC-04 / TC-AIACC-04 |
-| SIM-AIACC-005 | AI Access — Cross-Provider Rotation (OpenAI → Gemini → Anthropic) | Defense Evasion (TA0005) | T1090 Proxy | T1567 | `llm_provider_egress` | 3 | 0/5/0/0/0 (5) | base | UCS-AIACC-05 / TC-AIACC-05 |
+| SIM-AIACC-005 | AI Access — Cross-Provider Rotation (OpenAI → Gemini → Anthropic) | Defense Evasion (TA0005) | T1090 Proxy | T1567 | `llm_provider_egress` | 3 | 0/5/0/1/0 (6) | base | UCS-AIACC-05 / TC-AIACC-05 |
 
 ### Plane: AIRS (Cortex AI Runtime Security) — 5 scenarios
 
@@ -207,7 +207,7 @@ Detection-type legend: **B**=BIOC · **X**=XQL · **A**=Analytics/ABIOC · **C**
 | SIM-AIRS-002 | AIRS — Indirect Prompt Injection via RAG Document (LLM01 + LLM08) | Initial Access (TA0001) | T1059 Command and Scripting Interpreter | T1656 | CORTEX-PROMPT-ATTACKER | 3 | 1/4/0/0/0 (5) | base | UCS-AIRS-02 / TC-AIRS-02 |
 | SIM-AIRS-003 | AIRS — System Prompt Leakage (LLM07) | Discovery (TA0007) | T1082 System Information Discovery | — | CORTEX-PROMPT-ATTACKER | 3 | 2/3/0/0/0 (5) | base | UCS-AIRS-03 / TC-AIRS-03 |
 | SIM-AIRS-004 | AIRS — Excessive Agency / Tool-Call Abuse (LLM06) | Execution (TA0002) | T1059 Command and Scripting Interpreter | T1656 | CORTEX-PROMPT-ATTACKER | 3 | 2/3/0/0/0 (5) | base | UCS-AIRS-04 / TC-AIRS-04 |
-| SIM-AIRS-005 | AIRS — Unbounded Consumption / Token-Exhaustion DoS (LLM10) | Impact (TA0040) | T1499 Endpoint Denial of Service | — | CORTEX-PROMPT-ATTACKER | 3 | 0/5/0/0/0 (5) | base | UCS-AIRS-05 / TC-AIRS-05 |
+| SIM-AIRS-005 | AIRS — Unbounded Consumption / Token-Exhaustion DoS (LLM10) | Impact (TA0040) | T1499 Endpoint Denial of Service | — | CORTEX-PROMPT-ATTACKER | 3 | 0/5/0/1/0 (6) | base | UCS-AIRS-05 / TC-AIRS-05 |
 
 ### Plane: AI_SPM (Cortex AI Security Posture Mgmt) — 6 scenarios
 

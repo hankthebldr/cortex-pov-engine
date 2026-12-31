@@ -7,7 +7,7 @@
 [![CI](https://github.com/hankthebldr/cortex-pov-engine/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hankthebldr/cortex-pov-engine/actions/workflows/ci.yml)
 [![scenarios](https://img.shields.io/badge/scenarios-190-00994d)](docs/reference/ground-truth.md)
 [![planes](https://img.shields.io/badge/detection%20planes-13-00994d)](docs/reference/ground-truth.md)
-[![step-detections](https://img.shields.io/badge/step--detections-1344-00994d)](docs/reference/ground-truth.md)
+[![step-detections](https://img.shields.io/badge/step--detections-1348-00994d)](docs/reference/ground-truth.md)
 [![tenant-verified](https://img.shields.io/badge/tenant--verified-0-c62828)](#read-this-before-anything-else)
 
 [![python](https://img.shields.io/badge/python-3.11-3776ab?logo=python&logoColor=white)](core/requirements.txt)
@@ -734,7 +734,7 @@ The CSPM, ASM and AI_SPM planes and the IaC topology generator live on
 [`feature/scenarios-cloud-posture`](https://github.com/hankthebldr/cortex-pov-engine/tree/feature/scenarios-cloud-posture),
 targeted for a 1.4.x release.
 
-**1,344 step-level expected detections** resolve against **2,165 catalog
+**1,348 step-level expected detections** resolve against **2,165 catalog
 detection objects** across the seven-value `detection_type` vocabulary
 (`Prevention` is the seventh, with 2 step-detections today), covering
 **237 MITRE techniques (126 base)**. XDM modeling rules are a normalization
@@ -748,11 +748,11 @@ detection objects** across the seven-value `detection_type` vocabulary
 | `XQL` | 512 | query-defined detection |
 | `BIOC` | 366 | behavioral IOC |
 | `ABIOC` | 161 | PANW-authored, auto-tuned behavioral ML with a causality chain |
-| `Correlation` | 140 | multi-source stitched rule |
+| `Correlation` | 144 | multi-source stitched rule |
 | `IOC` | 107 | atomic indicator |
 | `Analytics` | 56 | baseline-deviation analytic |
 | `Prevention` | 2 | agent prevention-module block (two-witness rule) |
-| **Total** | **1344** | `docs/reference/ground-truth.md` → `step_detections_by_type` |
+| **Total** | **1348** | `docs/reference/ground-truth.md` → `step_detections_by_type` |
 
 </details>
 
