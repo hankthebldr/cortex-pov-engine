@@ -42,7 +42,7 @@ Every number below comes from `python3 scripts/generate_ground_truth.py`, which 
 |---|---:|
 | Stitched chains | 13 |
 | High-quality signals (stitched, non-marker step-detections) | 236/1344 (17.6%) |
-| Marker-only steps | 84/789 (10.7%) |
+| Marker-only steps | 84/788 (10.7%) |
 | Scenarios with indicators | 16 |
 | Indicators (in-band) | 95 |
 | Indicators (not in-band) | 11 |

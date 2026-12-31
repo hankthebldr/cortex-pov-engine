@@ -20,6 +20,16 @@ the earlier `0.y.z` pre-releases (see `v0.1.0`) predate that commitment.
 - **One review of a run at a time.** A second one waits, then starts from what
   the first stored.
 
+### Fixed — a detection no longer matches the harness that ran it (#364)
+
+- **SIM-AIACC-001's behavioural rule keys on the egress**: a script interpreter
+  connecting to `api.openai.com:443`, expected on the step that sends it. It
+  used to match CortexSim's own command line, so it fired on every run and
+  proved nothing. The pre-flight step it sat on sent no traffic and is gone.
+- **SIM-CDR-030 no longer asks for a checkout or collector variables on the
+  target of a pull run**: a current beacon hands that step to SimCore.
+- A corpus test refuses any card whose detection matches the harness.
+
 ## [1.2.5] - 2026-11-16
 
 **The 1.2.x close-out: pull runs clean up after themselves, show their output

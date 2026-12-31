@@ -1,11 +1,11 @@
 {
   "id": "TTP-2026-0007",
   "schema_version": "1.0.0",
-  "entry_version": "1.1.0",
+  "entry_version": "1.2.0",
   "status": "active",
   "metadata": {
     "created_at": "2026-05-20T21:16:11+00:00",
-    "updated_at": "2026-06-02",
+    "updated_at": "2026-12-31",
     "authors": [
       {
         "name": "CortexSim generate_card.py",
@@ -114,8 +114,7 @@
     "privilege_required": "user",
     "prerequisites": [
       {
-        "description": "Cortex AI Access Security licensed and inline (NGFW App-ID + DLP decrypt on the egress path).",
-        "check_command": "python3 -m scripts.eal_simulator.cli describe llm_provider_egress | jq -e '.eal_targets | length > 0'"
+        "description": "Cortex AI Access Security licensed and inline (NGFW App-ID + DLP decrypt on the egress path)."
       },
       {
         "description": "Lab environment matching scenario SIM-AIACC-001 requirements (egress allowed to api.openai.com)."
@@ -123,7 +122,7 @@
     ],
     "payload": {
       "interpreter": "bash",
-      "code": "# step-1: Pre-flight: confirm llm_provider_egress plugin is registered\npython3 -m scripts.eal_simulator.cli describe llm_provider_egress \\\n  | jq -e '.eal_targets | length > 0'\n# step-2: Single source-code POST to api.openai.com via EAL plugin\ncat > /tmp/aiacc-001.yml <<'YML'\ncampaign_id: CMP-AIACC-001\nname: \"AI Access — source paste to OpenAI\"\nauthorized_by: \"domain-consultant@paloaltonetworks.com\"\nsimulation_authorized: true\ntarget_allowlist:\n  - api.openai.com\ndry_run: false\ntags: [ai-access, openai, source-paste]\nsteps:\n  - step_id: step-01\n    plugin: llm_provider_egress\n    params:\n      provider: openai\n      payload_type: source\n      iterations: 1\nYML\npython3 -m scripts.eal_simulator.cli run /tmp/aiacc-001.yml --live\n# step-3: Repeated POSTs (x3) to confirm stable per-session detection\ncat > /tmp/aiacc-001-burst.yml <<'YML'\ncampaign_id: CMP-AIACC-001\nname: \"AI Access — source paste burst\"\nauthorized_by: \"domain-consultant@paloaltonetworks.com\"\nsimulation_authorized: true\ntarget_allowlist:\n  - api.openai.com\ndry_run: false\nsteps:\n  - step_id: step-01\n    plugin: llm_provider_egress\n    params:\n      provider: openai\n      payload_type: source\n      iterations: 3\n      sleep_seconds: 5\nYML\npython3 -m scripts.eal_simulator.cli run /tmp/aiacc-001-burst.yml --live",
+      "code": "# step-1: Single source-code POST to api.openai.com via EAL plugin\ncat > /tmp/aiacc-001.yml <<'YML'\ncampaign_id: CMP-AIACC-001\nname: \"AI Access — source paste to OpenAI\"\nauthorized_by: \"domain-consultant@paloaltonetworks.com\"\nsimulation_authorized: true\ntarget_allowlist:\n  - api.openai.com\ndry_run: false\ntags: [ai-access, openai, source-paste]\nsteps:\n  - step_id: step-01\n    plugin: llm_provider_egress\n    params:\n      provider: openai\n      payload_type: source\n      iterations: 1\nYML\npython3 -m scripts.eal_simulator.cli run /tmp/aiacc-001.yml --live\n# step-2: Repeated POSTs (x3) to confirm stable per-session detection\ncat > /tmp/aiacc-001-burst.yml <<'YML'\ncampaign_id: CMP-AIACC-001\nname: \"AI Access — source paste burst\"\nauthorized_by: \"domain-consultant@paloaltonetworks.com\"\nsimulation_authorized: true\ntarget_allowlist:\n  - api.openai.com\ndry_run: false\nsteps:\n  - step_id: step-01\n    plugin: llm_provider_egress\n    params:\n      provider: openai\n      payload_type: source\n      iterations: 3\n      sleep_seconds: 5\nYML\npython3 -m scripts.eal_simulator.cli run /tmp/aiacc-001-burst.yml --live",
       "input_variables": [],
       "timeout_seconds": 120
     },
@@ -153,10 +152,10 @@
     "iocs": [],
     "biocs": [
       {
-        "name": "AIACC-001 Pre-flight LLM Provider Egress Plugin Registered",
-        "description": "Pre-flight: plugin metadata visible to operator. Confirms the llm_provider_egress EAL plugin is registered before the scenario emits any provider traffic; matches the describe/registration audit event on the simulation worker.",
-        "logic": "preset = xdr_data\n| filter event_type = ENUM.PROCESS\n| filter event_sub_type = ENUM.PROCESS_START\n| filter actor_process_image_name in (\"python\", \"python3\")\n| filter action_process_image_command_line contains \"scripts.eal_simulator.cli\"\n| filter action_process_image_command_line contains \"describe\"\n| filter action_process_image_command_line contains \"llm_provider_egress\"",
-        "severity": "informational",
+        "name": "AIACC-001 Script Interpreter HTTPS Egress to OpenAI API",
+        "description": "A script interpreter (python, node, a shell HTTP client) opens an outbound HTTPS connection to api.openai.com. Keyed on the egress the endpoint makes, not on the program that issued it, so it holds for a real developer script as well as for the simulation.",
+        "logic": "preset = xdr_data\n| filter event_type = ENUM.NETWORK\n| filter actor_process_image_name ~= \"^(python[0-9.]*|node|curl|pwsh|powershell)([.]exe)?$\"\n| filter dst_action_external_hostname = \"api.openai.com\"\n| filter action_remote_port = 443\n| fields _time, agent_hostname, actor_effective_username, actor_process_image_name, actor_process_command_line, dst_action_external_hostname, action_remote_ip, action_remote_port",
+        "severity": "medium",
         "mitre_technique_ids": [
           "T1567"
         ]
@@ -196,7 +195,7 @@
       {
         "name": "Shadow-AI Source Code Disclosure to OpenAI",
         "rule_id": "CR-AIACC-0001",
-        "logic": "BIOC(AIACC-001 Pre-flight LLM Provider Egress Plugin Registered) OR XQL(AIACC-001 Source Code Shape POST to OpenAI With Canary Marker) OR XQL(AIACC-001 DLP Source Code Structure Regex Match in LLM Prompt) OR XQL(AIACC-001 NGFW Generative AI App-ID Outbound HTTPS to OpenAI) OR XQL(AIACC-001 Repeated Source Paste Burst to OpenAI Single User)"
+        "logic": "BIOC(AIACC-001 Script Interpreter HTTPS Egress to OpenAI API) OR XQL(AIACC-001 Source Code Shape POST to OpenAI With Canary Marker) OR XQL(AIACC-001 DLP Source Code Structure Regex Match in LLM Prompt) OR XQL(AIACC-001 NGFW Generative AI App-ID Outbound HTTPS to OpenAI) OR XQL(AIACC-001 Repeated Source Paste Burst to OpenAI Single User)"
       }
     ],
     "analytics_modules": [
@@ -251,7 +250,7 @@
               "Source-code DLP profile and generative-AI App-ID enabled."
             ],
             "steps": [
-              "Run SIM-AIACC-001 steps 1-2.",
+              "Run SIM-AIACC-001 step 1.",
               "Observe the App-ID and DLP alerts in the Cortex console."
             ],
             "success_criteria": [
@@ -319,6 +318,12 @@
       "date": "2026-06-08",
       "author": "Henry Reed",
       "change": "GAP-9: added MITRE ATLAS technique mappings (atlas_techniques[]) alongside the existing ATT&CK techniques so AI-plane coverage is no longer forced onto ATT&CK catch-alls (e.g. T1567). ATT&CK techniques[] unchanged — additive, no coverage regression."
+    },
+    {
+      "entry_version": "1.2.0",
+      "date": "2026-12-31",
+      "author": "Claude Code",
+      "change": "#364: the BIOC matched CortexSim's own pre-flight command line, so it proved the harness ran and nothing about the behaviour. Replaced by a BIOC on the emitted egress (a script interpreter connecting to api.openai.com:443), expected on the step that sends it. The pre-flight step is gone; it emitted no traffic."
     }
   ]
 }

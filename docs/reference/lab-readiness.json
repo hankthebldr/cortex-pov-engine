@@ -22,9 +22,9 @@
       "shelf_backed_tools": [],
       "signal_ratio": 1.0,
       "status": "active",
-      "steps_real_signal": 3,
-      "steps_total": 3,
-      "steps_with_detections": 3,
+      "steps_real_signal": 2,
+      "steps_total": 2,
+      "steps_with_detections": 2,
       "tier": "GREEN",
       "unknown_adapter_refs": []
     },
@@ -5674,6 +5674,6 @@
       "SIM-ITDR-016",
       "SIM-TIM-005"
     ],
-    "total_steps": 789
+    "total_steps": 788
   }
 }

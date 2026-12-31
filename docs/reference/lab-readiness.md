@@ -22,7 +22,7 @@
 ## Summary
 
 - **Scenarios:** 190  (GREEN 167 · YELLOW 20 · RED 3)
-- **Steps:** 789 total · 126 detection-bearing steps produce no real signal
+- **Steps:** 788 total · 126 detection-bearing steps produce no real signal
 - **Need target egress for a tool:** 19 scenarios
 - **Consent-gated:** 5 scenarios
 - **EAL-delivered (network/NGFW signal from SimCore, not the agent):** 72 scenarios
@@ -32,7 +32,7 @@
 
 | Scenario | Plane | Types | Signal | Delivery | Notes |
 |---|---|---|---:|---|---|
-| SIM-AIACC-001 | AI_ACCESS | BIOC/XQL | 3/3 | eal |  |
+| SIM-AIACC-001 | AI_ACCESS | BIOC/XQL | 2/2 | eal |  |
 | SIM-AIACC-002 | AI_ACCESS | BIOC/XQL/IOC | 3/3 | eal |  |
 | SIM-AIACC-003 | AI_ACCESS | XQL | 3/3 | eal |  |
 | SIM-AIACC-004 | AI_ACCESS | BIOC/XQL | 3/3 | eal |  |

@@ -193,7 +193,7 @@ Detection-type legend: **B**=BIOC · **X**=XQL · **A**=Analytics/ABIOC · **C**
 
 | ID | Name | Tactic | Primary technique | Additional | EAL / Adapter | Steps | Det (B/X/A/C/I) | infra | UC / TC |
 |---|---|---|---|---|---|---|---|---|---|
-| SIM-AIACC-001 | AI Access — Source Code Paste to Public ChatGPT | Exfiltration (TA0010) | T1567 Exfiltration Over Web Service | T1041 | `llm_provider_egress` | 3 | 1/4/0/0/0 (5) | base | UCS-AIACC-01 / TC-AIACC-01 |
+| SIM-AIACC-001 | AI Access — Source Code Paste to Public ChatGPT | Exfiltration (TA0010) | T1567 Exfiltration Over Web Service | T1041 | `llm_provider_egress` | 2 | 1/4/0/0/0 (5) | base | UCS-AIACC-01 / TC-AIACC-01 |
 | SIM-AIACC-002 | AI Access — AWS Access Key Leaked to Anthropic API | Credential Access (TA0006) | T1552 Unsecured Credentials | T1567 | `llm_provider_egress` | 3 | 1/3/0/0/1 (5) | base | UCS-AIACC-02 / TC-AIACC-02 |
 | SIM-AIACC-003 | AI Access — High-Volume Gemini Prompt Burst from Single User | Exfiltration (TA0010) | T1567 Exfiltration Over Web Service | — | `llm_provider_egress` | 3 | 0/5/0/0/0 (5) | base | UCS-AIACC-03 / TC-AIACC-03 |
 | SIM-AIACC-004 | AI Access — Jailbreak Prompt Fingerprint Detection | Initial Access (TA0001) | T1656 Impersonation | T1567 | `llm_provider_egress` | 3 | 2/2/0/0/0 (4) | base | UCS-AIACC-04 / TC-AIACC-04 |

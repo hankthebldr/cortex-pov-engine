@@ -1,11 +1,11 @@
 {
   "id": "TTP-2026-0550",
   "schema_version": "1.0.0",
-  "entry_version": "1.0.0",
+  "entry_version": "1.0.1",
   "status": "active",
   "metadata": {
     "created_at": "2026-11-12T00:00:00+00:00",
-    "updated_at": "2026-11-13T00:00:00+00:00",
+    "updated_at": "2026-12-31T00:00:00+00:00",
     "authors": [
       {
         "name": "Henry Reed",
@@ -128,12 +128,12 @@
         "check_command": "echo 'confirm in the tenant console: Settings > Data Sources > HTTP collector (Vendor cortexsim, Product cloud_audit)'"
       },
       {
-        "description": "COLLECTOR_URL, COLLECTOR_HOST and CORTEXSIM_COLLECTOR_TOKEN in the environment of the process that runs the steps (identity root): the beacon for a pull run, whose stock service unit sets no environment, or the shell that runs the bundle for a push run. The key is sent bare in the Authorization header. Unset, every step POSTs to a .invalid host and delivers nothing.",
-        "check_command": "test -n \"${COLLECTOR_URL:-}\" && test -n \"${COLLECTOR_HOST:-}\" && test -n \"${CORTEXSIM_COLLECTOR_TOKEN:-}\""
+        "description": "A collector the records can reach. Pull run on a beacon with the eal-relay capability: a keyed collector target stored in SimCore (Components, HTTP collector) and a launch with simulation_authorized and authorized_by; SimCore sends the records and the target needs no collector variable. Push run: COLLECTOR_URL, COLLECTOR_HOST and CORTEXSIM_COLLECTOR_TOKEN in the environment of the shell that runs the bundle. The key is sent bare in the Authorization header. Unset, every step POSTs to a .invalid host and delivers nothing.",
+        "check_command": "echo 'pull run: confirm the collector target reads accepted in the console. push run: confirm COLLECTOR_URL, COLLECTOR_HOST and CORTEXSIM_COLLECTOR_TOKEN are set in the shell that runs the bundle'"
       },
       {
-        "description": "A CortexSim checkout as the working directory of the process that runs the steps, with pydantic, httpx and pyyaml importable by python3: the steps run python3 -m scripts.eal_simulator.cli. The stock beacon service unit sets no working directory. Without a checkout step-01 exits non-zero and a pull run stops there.",
-        "check_command": "test -f scripts/eal_simulator/cli.py && python3 -c 'import pydantic, httpx, yaml'"
+        "description": "Push run, or a beacon without the eal-relay capability: a CortexSim checkout as the working directory, with pydantic, httpx and pyyaml importable by python3, because the steps run python3 -m scripts.eal_simulator.cli. A pull run on a current beacon needs none: the beacon hands that call to SimCore.",
+        "check_command": "echo 'pull run: confirm the agent lists the eal-relay capability. push run: test -f scripts/eal_simulator/cli.py in the working directory'"
       },
       {
         "description": "Correlation CR-CDR-0030 from this card installed in the tenant at Medium before the run. Without it the one alert-backed row cannot fire.",
@@ -611,6 +611,14 @@
       "url": "https://attack.mitre.org/techniques/T1562/008/",
       "publisher": "MITRE",
       "publisher_id": "SRC-MITRE-ATTACK"
+    }
+  ],
+  "changelog": [
+    {
+      "entry_version": "1.0.1",
+      "date": "2026-12-31",
+      "author": "Claude Code",
+      "change": "#364: the prerequisites no longer require a CortexSim checkout or collector variables on the target for a pull run, which a current beacon relays to SimCore (#325). Detections unchanged: they already key on the emitted records."
     }
   ]
 }
