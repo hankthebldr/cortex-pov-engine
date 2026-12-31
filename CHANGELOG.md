@@ -8,6 +8,18 @@ the earlier `0.y.z` pre-releases (see `v0.1.0`) predate that commitment.
 
 ## [Unreleased]
 
+### Fixed — a tenant review no longer stops every other request (#359)
+
+- **Review, the case-ledger refresh, the auto sweep and the connector preflight
+  read the tenant in a worker thread.** Each read used to run on the event loop,
+  so a slow tenant held every other request, the beacon's control and task polls
+  included, until it answered.
+- **Rows are read again before they are judged.** A step reported as never run,
+  an abort or a manual validation that lands while the tenant read is out is
+  respected.
+- **One review of a run at a time.** A second one waits, then starts from what
+  the first stored.
+
 ## [1.2.5] - 2026-11-16
 
 **The 1.2.x close-out: pull runs clean up after themselves, show their output
