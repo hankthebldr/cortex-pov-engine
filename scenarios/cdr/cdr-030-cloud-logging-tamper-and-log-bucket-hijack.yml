@@ -152,19 +152,22 @@ success_criteria: |
   cortexsim_cloud_audit_raw. The name is a rule the operator follows, not a
   tenant fact: no record of this scenario has been ingested by any tenant,
   and how a collector dataset exposes these JSON keys to XQL is unverified.
-  What the process that runs the steps needs. For a pull run that process is
-  the beacon, whose stock service unit sets no environment and no working
-  directory; for a push run it is the shell that runs the bundle. It needs
-  three variables: COLLECTOR_URL (https://api-<tenant>/logs/v1/event),
+  What a pull run needs. Every step runs python3 -m scripts.eal_simulator.cli,
+  and a beacon that lists the eal-relay capability hands that call to SimCore,
+  so the target needs no checkout and no collector variable. SimCore sends the
+  records to its own stored collector target, and only when the launch carries
+  simulation_authorized and a named authorized_by; otherwise the step is a dry
+  run and its rows read not_executed. An older beacon has no relay and needs
+  what a push run needs.
+  What a push run needs in the shell that runs the bundle. Three variables:
+  COLLECTOR_URL (https://api-<tenant>/logs/v1/event),
   COLLECTOR_HOST (that URL's host; if it does not match, the campaign refuses
   the target and sends nothing) and CORTEXSIM_COLLECTOR_TOKEN (the collector's
   key, sent bare in the Authorization header with no Bearer prefix). It also
   needs a CortexSim checkout as its working directory, with pydantic, httpx
-  and pyyaml importable, because every step runs python3 -m
-  scripts.eal_simulator.cli: without one, step-01 exits non-zero and a pull
-  run stops there. Run as identity root; an identity that goes through
-  runuser resets the environment.
-  Without the three variables every step POSTs to a .invalid host, nothing is
+  and pyyaml importable: without one, step-01 exits non-zero. Run as identity
+  root; an identity that goes through runuser resets the environment.
+  Without the three variables every push step POSTs to a .invalid host, nothing is
   delivered, and every step still exits 0. A collector that refuses the
   records (a 401 on a wrong key, for one) leaves the exit code at 0 as well,
   and so does a refused target. A green step is not a delivered step: read

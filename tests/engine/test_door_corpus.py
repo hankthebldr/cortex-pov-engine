@@ -167,8 +167,9 @@ DOOR_COUNTS: dict[str, tuple[int, int]] = {
 # dataset a card reads has a registry row. NO_DATASET is the 293 of spec §11 less
 # the 68 on collector steps (47 IOC, 21 correlation), less the 2 the beta merge
 # removed, plus SIM-KOI-012's Prevention row, less SIM-EDR-025's (now an ABIOC).
+# The four correlation rows of #352 add 4 (2026-12-31): their logic names no dataset.
 UNDERIVED: dict[str, int] = {
-    "CARD_NOT_FOUND": 0, "NO_DATASET": 201, "DOORS_UNKNOWN": 74, "NO_PROVIDER": 20,
+    "CARD_NOT_FOUND": 0, "NO_DATASET": 205, "DOORS_UNKNOWN": 74, "NO_PROVIDER": 20,
     "UNREGISTERED_DATASET": 0,
 }
 COLLECTOR_BY_TYPE: dict[str, int] = {
@@ -213,7 +214,7 @@ def test_corpus_door_counts(corpus):
                 for door in {d for element in req.all_of for d in element}:
                     door_dets[door] += 1
                     door_scen.setdefault(door, set()).add(sc["scenario_id"])
-    assert total == 1344
+    assert total == 1348
     assert collector == 216
     assert door_dets["xdr_agent"] == 522, (
         "509 (514 xdr_data less the 5 on collector steps) less 5 the beta merge removed, "
@@ -249,11 +250,11 @@ def test_corpus_readiness(corpus):
         for key in ("total", "scorable", "underived", "route_blocked", "unevaluated"):
             sums[key] += out[key]
         none_open[scenario_readiness(sc, set(), agent_id="a1", catalog=cat, registry=registry)["state"]] += 1
-    assert sums["total"] == 1344
+    assert sums["total"] == 1348
     assert sums["route_blocked"] == 216
     assert sums["unevaluated"] == 0
     assert sums["underived"] == sum(UNDERIVED.values())
     # Every derived detection off the collector route is scorable when every door is open.
-    assert sums["scorable"] == 1344 - 216 - sum(UNDERIVED.values())
+    assert sums["scorable"] == 1348 - 216 - sum(UNDERIVED.values())
     assert dict(all_open) == ALL_OPEN_STATES
     assert dict(none_open) == NONE_OPEN_STATES

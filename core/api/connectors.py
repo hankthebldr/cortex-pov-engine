@@ -18,6 +18,7 @@ whether a usable integration credential is configured and verified.
 """
 from __future__ import annotations
 
+import asyncio
 import logging
 from datetime import datetime
 from typing import Any, Optional
@@ -389,8 +390,11 @@ async def preflight_connector(
     # into a 500.
     credential = {"name": row.name, "kind": row.kind}
     if kind == "xsiam":
-        report = pf.preflight_reconcile(row.config or {}, secret,
-                                        integration_name=row.name).to_dict()
+        # Synchronous probes: in a worker thread, so a slow tenant does not hold
+        # every other request, the beacon's polls included (#359).
+        report = (await asyncio.to_thread(
+            pf.preflight_reconcile, row.config or {}, secret,
+            integration_name=row.name)).to_dict()
     elif kind == XSIAM_TENANT_KIND:
         report = (await _preflight_tenant(db, row, datasets, response_layer)).to_dict()
     else:

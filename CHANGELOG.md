@@ -8,6 +8,38 @@ the earlier `0.y.z` pre-releases (see `v0.1.0`) predate that commitment.
 
 ## [Unreleased]
 
+### Fixed — a tenant review no longer stops every other request (#359)
+
+- **Review, the case-ledger refresh, the auto sweep and the connector preflight
+  read the tenant in a worker thread.** Each read used to run on the event loop,
+  so a slow tenant held every other request, the beacon's control and task polls
+  included, until it answered.
+- **Rows are read again before they are judged.** A step reported as never run,
+  an abort or a manual validation that lands while the tenant read is out is
+  respected.
+- **One review of a run at a time.** A second one waits, then starts from what
+  the first stored.
+
+### Fixed — a detection no longer matches the harness that ran it (#364)
+
+- **SIM-AIACC-001's behavioural rule keys on the egress**: a script interpreter
+  connecting to `api.openai.com:443`, expected on the step that sends it. It
+  used to match CortexSim's own command line, so it fired on every run and
+  proved nothing. The pre-flight step it sat on sent no traffic and is gone.
+- **SIM-CDR-030 no longer asks for a checkout or collector variables on the
+  target of a pull run**: a current beacon hands that step to SimCore.
+- A corpus test refuses any card whose detection matches the harness.
+
+### Changed — four scenarios can now be scored (#352)
+
+- **SIM-AIACC-003, SIM-AIACC-005, SIM-AIRS-005 and SIM-CLOUD-004 expect their
+  card's correlation rule.** Every row they had was a hunting query, which
+  raises no alert, so a Detection Accuracy verdict stayed `pending` for good.
+- **Install the rule in the tenant before the run.** Without it the row reads
+  missed and the verdict FAIL, as for every other Correlation row. The rules
+  are authoring notes: a DC writes the XQL.
+- A corpus test refuses an accuracy scenario with no alert-backed row.
+
 ## [1.2.5] - 2026-11-16
 
 **The 1.2.x close-out: pull runs clean up after themselves, show their output

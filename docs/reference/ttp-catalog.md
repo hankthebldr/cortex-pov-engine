@@ -456,14 +456,14 @@ read the card JSON for the full XQL.
 - **PANW products:** ai-access-security, cortex-xsiam, ngfw-pa-series
 - **Detection counts:** 1 BIOC · 4 XQL · 1 correlation · 0 IOC · 2 analytics modules
 - **BIOCs (1):**
-  - *AIACC-001 Pre-flight LLM Provider Egress Plugin Registered* — `preset = xdr_data | filter event_type = ENUM.PROCESS | filter event_sub_type = ENUM.PROCESS_START | filter actor_process_image_name in ("pyt`
+  - *AIACC-001 Script Interpreter HTTPS Egress to OpenAI API* — `preset = xdr_data | filter event_type = ENUM.NETWORK | filter actor_process_image_name ~= "^(python[0-9.]*|node|curl|pwsh|powershell`
 - **XQL queries (4):**
   - *AIACC-001 Source Code Shape POST to OpenAI With Canary Marker* — `dataset = panw_ngfw_traffic_raw | filter _time > to_timestamp(current_time() - 1800) | filter dst_host = "api.openai.com`
   - *AIACC-001 DLP Source Code Structure Regex Match in LLM Prompt* — `dataset = panw_ngfw_traffic_raw | filter _time > to_timestamp(current_time() - 1800) | filter dst_host in ("api.openai.c`
   - *AIACC-001 NGFW Generative AI App-ID Outbound HTTPS to OpenAI* — `dataset = panw_ngfw_traffic_raw | filter _time > to_timestamp(current_time() - 1800) | filter dst_host = "api.openai.com`
   - *AIACC-001 Repeated Source Paste Burst to OpenAI Single User* — `dataset = panw_ngfw_traffic_raw | filter _time > to_timestamp(current_time() - 1800) | filter dst_host = "api.openai.com`
 - **Correlation rules (1):**
-  - *Shadow-AI Source Code Disclosure to OpenAI* — `BIOC(AIACC-001 Pre-flight LLM Provider Egress Plugin Registered) OR XQL(AIACC-001 Source Code Shape POST to OpenAI With `
+  - *Shadow-AI Source Code Disclosure to OpenAI* — `BIOC(AIACC-001 Script Interpreter HTTPS Egress to OpenAI API) OR XQL(AIACC-001 Source Code Shape POST to OpenAI With `
 - **Analytics modules:** Cortex AI Access Security — Generative-AI App-ID classification; Cortex AI Access Security — Source-code DLP content inspection
 
 ### TTP-2026-0008 — AI Access — AWS Access Key Leaked to Anthropic API

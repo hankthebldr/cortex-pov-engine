@@ -1,6 +1,6 @@
 scenario_id: SIM-AIACC-001
 name: "AI Access — Source Code Paste to Public ChatGPT"
-version: "1.1"
+version: "1.2"
 status: active
 
 plane: AI_ACCESS
@@ -94,20 +94,6 @@ external_tools:
 
 steps:
   - id: step-01
-    name: "Pre-flight: confirm llm_provider_egress plugin is registered"
-    command: |
-      python3 -m scripts.eal_simulator.cli describe llm_provider_egress \
-        | jq -e '.eal_targets | length > 0'
-    identity: container-runtime
-    mitre_technique: "T1567"
-    expected_detections:
-      - plane: AI_ACCESS
-        type: BIOC
-        description: "Pre-flight: plugin metadata visible to operator"
-        ttp_ref: "TTP-2026-0007"
-        detection_id: bioc-aiacc-001-pre-flight-llm-provider-egress-plugin-registered
-
-  - id: step-02
     name: "Single source-code POST to api.openai.com via EAL plugin"
     command: |
       C=$(mktemp -d /tmp/cortexsim.XXXXXX) || exit 1; trap 'rm -rf "$C"' EXIT
@@ -131,10 +117,12 @@ steps:
       python3 -m scripts.eal_simulator.cli run "$C/aiacc-001.yml" --live
     identity: container-runtime
     mitre_technique: "T1567"
-    causality:
-      parent_step: step-01
-      pivot: shared_entity
     expected_detections:
+      - plane: EDR
+        type: BIOC
+        description: "A script interpreter opens an outbound HTTPS connection to api.openai.com: the egress itself, whichever program issued it"
+        ttp_ref: "TTP-2026-0007"
+        detection_id: bioc-aiacc-001-script-interpreter-https-egress-to-openai-api
       - plane: AI_ACCESS
         type: XQL
         description: "AI Access — outbound POST to api.openai.com containing source-code shape (CORTEXSIM-CANARY marker)"
@@ -151,7 +139,7 @@ steps:
         ttp_ref: "TTP-2026-0007"
         detection_id: xql-aiacc-001-ngfw-generative-ai-app-id-outbound-https-to-openai
 
-  - id: step-03
+  - id: step-02
     name: "Repeated POSTs (x3) to confirm stable per-session detection"
     command: |
       C=$(mktemp -d /tmp/cortexsim.XXXXXX) || exit 1; trap 'rm -rf "$C"' EXIT
@@ -176,7 +164,7 @@ steps:
     identity: container-runtime
     mitre_technique: "T1567"
     causality:
-      parent_step: step-02
+      parent_step: step-01
       pivot: shared_entity
     expected_detections:
       - plane: AI_ACCESS
@@ -190,7 +178,7 @@ cleanup:
 
 author: "Henry Reed"
 created: "2026-05-05"
-last_updated: "2026-05-07"
+last_updated: "2026-12-31"
 tags:
   - ai-access
   - shadow-ai

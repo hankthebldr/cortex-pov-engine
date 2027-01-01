@@ -22,9 +22,9 @@
       "shelf_backed_tools": [],
       "signal_ratio": 1.0,
       "status": "active",
-      "steps_real_signal": 3,
-      "steps_total": 3,
-      "steps_with_detections": 3,
+      "steps_real_signal": 2,
+      "steps_total": 2,
+      "steps_with_detections": 2,
       "tier": "GREEN",
       "unknown_adapter_refs": []
     },
@@ -63,7 +63,8 @@
       "delivery": "eal",
       "detection_steps_without_signal": 0,
       "detection_types": [
-        "XQL"
+        "XQL",
+        "Correlation"
       ],
       "egress_tools": [],
       "name": "AI Access \u2014 High-Volume Gemini Prompt Burst from Single User",
@@ -118,7 +119,8 @@
       "delivery": "eal",
       "detection_steps_without_signal": 0,
       "detection_types": [
-        "XQL"
+        "XQL",
+        "Correlation"
       ],
       "egress_tools": [],
       "name": "AI Access \u2014 Cross-Provider Rotation (OpenAI \u2192 Gemini \u2192 Anthropic)",
@@ -257,7 +259,8 @@
       "delivery": "agent",
       "detection_steps_without_signal": 0,
       "detection_types": [
-        "XQL"
+        "XQL",
+        "Correlation"
       ],
       "egress_tools": [],
       "name": "AIRS \u2014 Unbounded Consumption / Token-Exhaustion DoS (LLM10)",
@@ -720,7 +723,8 @@
       "delivery": "eal",
       "detection_steps_without_signal": 0,
       "detection_types": [
-        "XQL"
+        "XQL",
+        "Correlation"
       ],
       "egress_tools": [],
       "name": "Cloud App \u2014 Cross-Provider OAuth Grant Rotation (Okta \u2192 MS \u2192 Google)",
@@ -5674,6 +5678,6 @@
       "SIM-ITDR-016",
       "SIM-TIM-005"
     ],
-    "total_steps": 789
+    "total_steps": 788
   }
 }

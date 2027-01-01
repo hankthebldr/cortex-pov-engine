@@ -17,6 +17,8 @@ maps them to HTTP; the loop logs and moves on).
 """
 from __future__ import annotations
 
+import asyncio
+import functools
 import logging
 import math
 import re
@@ -49,6 +51,7 @@ from connectors.case_ledger import (
     LEDGER_READ_ERRORS,
     ledger_from_dict,
 )
+from connectors.keyed_lock import keyed_lock
 from connectors.matcher import (
     DEFAULT_WINDOW_SECONDS,
     _correlation_keys,
@@ -214,6 +217,46 @@ async def _resolve_connector(
     return conn, cfg, store, integ
 
 
+# ── the tenant reads run off the event loop (#359) ───────────────────────────
+#
+# A connector's reads are synchronous, so each runs in a worker thread
+# (``asyncio.to_thread(conn.pull..., ...)``): called directly they stop every
+# other request, the beacon's polls included, until the tenant answers. The cost
+# is that a run can change while a read is out. Two rules follow: one tenant
+# review of a run at a time, and rows are re-read before they are judged.
+
+
+def _one_review_per_run(fn):
+    """Serialise ``fn(db, run, ...)`` per run. A second review (an operator's
+    beside the auto sweep's) waits, then starts from what the first stored: it
+    would otherwise credit the same rows twice, and the later case ledger would
+    replace the earlier one unread."""
+    @functools.wraps(fn)
+    async def wrapped(db: AsyncSession, run: Run, *args: Any, **kwargs: Any) -> Any:
+        async with keyed_lock("tenant-review", run.run_id):
+            await _reload_run(db, run, "case_ledger")
+            return await fn(db, run, *args, **kwargs)
+    return wrapped
+
+
+async def _reload_run(db: AsyncSession, run: Run, *also: str) -> None:
+    """Re-read what another request can change on ``run`` while a review waits.
+    Not ``output`` (up to 32 MiB, not used here), and not ``case_ledger`` unless
+    named: only a review writes it, and a rebuilt one is set on ``run`` before
+    it is stored."""
+    await db.refresh(run, ["status", "delivered_at", "completed_at", *also])
+
+
+async def _reload_rows(db: AsyncSession, run: Run, results: list[Result]) -> None:
+    """Re-read ``run`` and ``results`` in place after a tenant read: while it was
+    out the beacon may have reported a step that never ran, or an operator may
+    have aborted the run or validated a row."""
+    await _reload_run(db, run)
+    await db.execute(select(Result).where(Result.id.in_([r.id for r in results]))
+                     .execution_options(populate_existing=True))
+
+
+@_one_review_per_run
 async def reconcile_run(
     db: AsyncSession,
     run: Run,
@@ -241,6 +284,7 @@ async def reconcile_run(
     conn, cfg, store, integ = await _resolve_connector(
         db, connector_kind, integration_name, fetcher)
 
+    await _reload_rows(db, run, results)
     candidates, never_delivered = reconcile_candidates(
         run, results, reported_steps=await reported_step_ids(db, run.run_id))
     if never_delivered and not candidates:
@@ -261,7 +305,7 @@ async def reconcile_run(
              else (run.started_at or datetime.utcnow() - timedelta(hours=1)))
     until = datetime.utcnow() + timedelta(minutes=5)
 
-    pull = conn.pull(cfg, since=since, until=until)
+    pull = await asyncio.to_thread(conn.pull, cfg, since=since, until=until)
     if not pull.ok:
         # `pull.error` is persisted to IntegrationCredential.last_verified_error,
         # which GET /api/credentials/integrations returns. The connector already
@@ -283,6 +327,9 @@ async def reconcile_run(
     # are tenant calls too, and this stamp would hold the write lock across
     # them (#326). The pull did succeed, whatever scoring does next.
     await db.commit()
+    await _reload_rows(db, run, results)
+    candidates, never_delivered = reconcile_candidates(
+        run, results, reported_steps=await reported_step_ids(db, run.run_id))
 
     scope_host = host if host is not None else await resolve_run_host(db, run)
     eligible, host_scope = scope_to_host(pull.observations, scope_host)
@@ -335,7 +382,7 @@ async def reconcile_run(
         # The tenant put no incident id on the alerts: one more read, the
         # incident list for the same window, scoped to the run's host. Only
         # for correlation-shaped scenarios — accuracy never needs it.
-        ipull = conn.pull_incidents(cfg, since=since, until=until)
+        ipull = await asyncio.to_thread(conn.pull_incidents, cfg, since=since, until=until)
         incidents_queries = _pages_issued(ipull.detail)
         if ipull.ok:
             want = host_scope["host"]
@@ -378,6 +425,17 @@ async def reconcile_run(
             ctx["case_ledger_alerts"] = {a["external_id"]: a["case_id"]
                                          for a in ledger["alerts"] if a.get("case_id")}
 
+    await _reload_rows(db, run, results)  # the incident and case reads were out since
+    # A row credited meanwhile (/observations, or an operator's validate) keeps
+    # that credit: the matches above were made on rows that were unobserved, as
+    # every later review skips an observed one. A cross-label match also yields
+    # when its alert was credited meanwhile, the matcher's ``already_credited``.
+    observed = {r.id for r in results if r.observed}
+    credited = await credited_alert_ids(db, run.run_id)
+    verdicts = [v for v in verdicts if v.result_id not in observed
+                and not (v.matched_via and v.alert_external_id in credited)]
+    kept = {v.alert_external_id for v in verdicts if v.matched}
+    ctx["alert_incidents"] = {e: i for e, i in ctx["alert_incidents"].items() if e in kept}
     summary, newly = await apply_verdicts(db, run.run_id, results, verdicts,
                                           source=f"{connector_kind}:{integ.name}",
                                           pull_context=ctx, observations=eligible,
@@ -673,7 +731,7 @@ async def build_and_store_case_ledger(
     # AFTER it: a ``db.commit()`` inside the try was re-caught as an
     # "unexpected" ledger error and retried on a failed session. A DB error now
     # reaches the caller untouched.
-    def compute() -> dict:
+    async def compute() -> dict:
         nonlocal queries
         try:
             case_ids = sorted({str(a.incident_id) for a in alerts
@@ -682,7 +740,7 @@ async def build_and_store_case_ledger(
                 ledger = build_case_ledger(bare, {}, basis=basis, read_at=read_at)
                 ledger["issue_read"] = skipped
                 return ledger
-            cpull = conn.pull_cases(cfg, case_ids)
+            cpull = await asyncio.to_thread(conn.pull_cases, cfg, case_ids)
             queries += _pages_issued(cpull.detail)
             if not cpull.ok:
                 ledger = degraded("CASE_READ_FAILED",
@@ -699,7 +757,7 @@ async def build_and_store_case_ledger(
             status_map: dict = {}
             issue_ids = sorted({a.external_id for a in alerts if a.external_id})
             try:
-                smap = conn.pull_issue_status(cfg, issue_ids)
+                smap = await asyncio.to_thread(conn.pull_issue_status, cfg, issue_ids)
                 queries += int(smap.pages)  # before the copy: a dict() copy drops .pages
                 status_map = dict(smap)
                 issue_read: dict[str, Any] = {"ok": True, "pages": int(smap.pages)}
@@ -725,7 +783,7 @@ async def build_and_store_case_ledger(
                               "no merge claim is made", skipped)
             return ledger
 
-    ledger = compute()
+    ledger = await compute()
     # Case ids are tenant-local: record WHICH integration read them, and the
     # tenant it pointed at, so a refresh asks the same tenant (a second tenant
     # can return another case under the id) and a pair is not merged across two.
@@ -775,7 +833,7 @@ async def _add_bridge(db: AsyncSession, run: Run, ledger: dict,
     if host and agent_ip:
         spent = 1
         try:
-            ips = conn.pull_endpoint_ips(cfg, host)
+            ips = await asyncio.to_thread(conn.pull_endpoint_ips, cfg, host)
         except Exception as e:  # noqa: BLE001 - context-only data must never fail reconcile
             logger.warning("bridge endpoint read failed: %s", type(e).__name__, exc_info=True)
     diag = bridge_diagnosis(host=host, agent_ip=agent_ip, endpoint_ips=ips)
@@ -805,6 +863,7 @@ def _pages_issued(detail: Optional[dict[str, Any]]) -> int:
 CASE_LEDGER_CONNECTOR = "xsiam"
 
 
+@_one_review_per_run
 async def refresh_case_ledger(
     db: AsyncSession, run: Run, *, fetcher: Optional[HttpFetcher] = None,
     force: bool = False, min_interval_minutes: Optional[int] = None,
@@ -909,7 +968,7 @@ async def refresh_case_ledger(
             "so it is not refreshed",
             detail={"recorded": stored["tenant"], "integration": integ.name,
                     "integration_tenant": now_tenant})
-    cpull = conn.pull_cases(cfg, case_ids)
+    cpull = await asyncio.to_thread(conn.pull_cases, cfg, case_ids)
     pages = _pages_issued(cpull.detail)
     if not cpull.ok:
         detail = dict(cpull.detail or {})
@@ -2974,7 +3033,6 @@ async def auto_reconcile_loop(interval_seconds: int, lookback_seconds: int,
     """Run :func:`auto_reconcile_once` forever on a fixed cadence. Opt-in;
     started from the lifespan only when CORTEXSIM_AUTO_RECONCILE is set.
     Transient errors are logged and never kill the loop."""
-    import asyncio  # noqa: PLC0415
     from database import AsyncSessionLocal  # noqa: PLC0415
 
     logger.info("auto-reconcile loop started interval=%ds lookback=%ds",

@@ -8,7 +8,8 @@ import type { Page } from '@playwright/test'
  * ---------------
  * `SIM-AIACC-003` step-02 used to read `XQL XQL XQL`: three chips that looked
  * like tags on the TTP. The rule that would raise the alert, `CR-AIACC-0003`,
- * was on the card and nowhere on the canvas. The unit suite proves the status
+ * was on the card and nowhere on the canvas. Since #352 the scenario also
+ * declares it: it is the row the run's Detection Accuracy counts. The unit suite proves the status
  * logic and the wording; what jsdom cannot prove is that the rule node is
  * actually DRAWN, joined to its step, placed below the chain without cutting
  * through a card, and readable at a small window. This spec measures those
@@ -68,14 +69,14 @@ test('step-02 reads as a proof contract, not three tags', async ({ page }) => {
   expect(await card.locator('.chip--own-run').evaluate((el) => getComputedStyle(el).textTransform)).toBe('none')
 })
 
-test(`${RULE} is drawn as an intent-only rule the scenario does not declare`, async ({ page }) => {
+test(`${RULE} is drawn as an intent-only rule the scenario declares`, async ({ page }) => {
   await openComposer(page, 1440, 900)
   const rule = page.getByTestId(`chain-rule-${RULE}`)
   await expect(rule).toBeVisible()
   await expect(rule).toContainText(RULE)
   await expect(rule).toContainText('Anomalous Gemini Usage Volume Single User')
   await expect(rule).toContainText('INTENT ONLY · nothing to import')
-  await expect(rule).toContainText('not declared by this scenario · not scored')
+  await expect(rule).toContainText('scored by this run · nothing here can raise it')
   await expect(rule).toContainText('3 of 3 inputs on steps')
   // The status is also carried by the card's own class, never by colour alone.
   await expect(page.locator(`.react-flow__node[data-id="${RULE_NODE}"] .chain-node--rule-intent-only`)).toHaveCount(1)
@@ -98,7 +99,7 @@ test('the rule is joined to step-02 by a labelled, inert edge', async ({ page })
   await expect(edge).toHaveCount(1)
   const d = await edge.locator('path').first().getAttribute('d')
   expect(d && d.length, 'the edge must have a drawn path').toBeGreaterThan(10)
-  await expect(page.locator('.composer-content-label')).toHaveText('feeds · 3 inputs')
+  await expect(page.locator('.composer-content-label')).toHaveText('feeds · 3 inputs · expects it')
   // Only step-02 feeds it: step-01 and step-03 declare other queries.
   await expect(page.locator(`.react-flow__edge[data-id$="~>${RULE_NODE}"]`)).toHaveCount(1)
 })
@@ -248,7 +249,7 @@ test('the export route serves what the card holds and invents nothing', async ({
   const rule = m.rules[0]
   expect(rule.rule_id).toBe(RULE)
   expect(rule.content_status).toBe('intent-only')
-  expect(rule.binding).toBe('card-only')
+  expect(rule.binding).toBe('declared')
   expect(rule.deploy).toBeNull()
   expect(rule).not.toHaveProperty('severity')
   expect(m.summary.correlation.deployable).toBe(0)

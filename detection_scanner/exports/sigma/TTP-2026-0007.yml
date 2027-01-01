@@ -1,17 +1,16 @@
-title: "AI Access \u2014 Source Code Paste to Public ChatGPT \u2014 AIACC-001 Pre-flight LLM Provider Egress Plugin Registered"
+title: "AI Access \u2014 Source Code Paste to Public ChatGPT \u2014 AIACC-001 Script Interpreter HTTPS Egress to OpenAI API"
 id: ttp-2026-0007-bioc-01
 status: experimental
 description: |
-  Pre-flight: plugin metadata visible to operator. Confirms the llm_provider_egress EAL plugin is registered before the scenario emits any provider traffic; matches the describe/registration audit event on the simulation worker.
+  A script interpreter (python, node, a shell HTTP client) opens an outbound HTTPS connection to api.openai.com. Keyed on the egress the endpoint makes, not on the program that issued it, so it holds for a real developer script as well as for the simulation.
   Canonical Cortex XQL body follows (preserve verbatim for XSIAM):
   ----
     preset = xdr_data
-    | filter event_type = ENUM.PROCESS
-    | filter event_sub_type = ENUM.PROCESS_START
-    | filter actor_process_image_name in ("python", "python3")
-    | filter action_process_image_command_line contains "scripts.eal_simulator.cli"
-    | filter action_process_image_command_line contains "describe"
-    | filter action_process_image_command_line contains "llm_provider_egress"
+    | filter event_type = ENUM.NETWORK
+    | filter actor_process_image_name ~= "^(python[0-9.]*|node|curl|pwsh|powershell)([.]exe)?$"
+    | filter dst_action_external_hostname = "api.openai.com"
+    | filter action_remote_port = 443
+    | fields _time, agent_hostname, actor_effective_username, actor_process_image_name, actor_process_command_line, dst_action_external_hostname, action_remote_ip, action_remote_port
   ----
 references:
   - https://attack.mitre.org/techniques/T1567/

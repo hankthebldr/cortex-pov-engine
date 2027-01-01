@@ -22,7 +22,7 @@
 ## Summary
 
 - **Scenarios:** 190  (GREEN 167 · YELLOW 20 · RED 3)
-- **Steps:** 789 total · 126 detection-bearing steps produce no real signal
+- **Steps:** 788 total · 126 detection-bearing steps produce no real signal
 - **Need target egress for a tool:** 19 scenarios
 - **Consent-gated:** 5 scenarios
 - **EAL-delivered (network/NGFW signal from SimCore, not the agent):** 72 scenarios
@@ -32,16 +32,16 @@
 
 | Scenario | Plane | Types | Signal | Delivery | Notes |
 |---|---|---|---:|---|---|
-| SIM-AIACC-001 | AI_ACCESS | BIOC/XQL | 3/3 | eal |  |
+| SIM-AIACC-001 | AI_ACCESS | BIOC/XQL | 2/2 | eal |  |
 | SIM-AIACC-002 | AI_ACCESS | BIOC/XQL/IOC | 3/3 | eal |  |
-| SIM-AIACC-003 | AI_ACCESS | XQL | 3/3 | eal |  |
+| SIM-AIACC-003 | AI_ACCESS | XQL/Correlation | 3/3 | eal |  |
 | SIM-AIACC-004 | AI_ACCESS | BIOC/XQL | 3/3 | eal |  |
-| SIM-AIACC-005 | AI_ACCESS | XQL | 3/3 | eal |  |
+| SIM-AIACC-005 | AI_ACCESS | XQL/Correlation | 3/3 | eal |  |
 | SIM-AIRS-001 | AIRS | BIOC/XQL | 3/3 | agent |  |
 | SIM-AIRS-002 | AIRS | BIOC/XQL | 3/3 | agent |  |
 | SIM-AIRS-003 | AIRS | BIOC/XQL | 3/3 | agent |  |
 | SIM-AIRS-004 | AIRS | BIOC/XQL | 3/3 | agent |  |
-| SIM-AIRS-005 | AIRS | XQL | 3/3 | agent |  |
+| SIM-AIRS-005 | AIRS | XQL/Correlation | 3/3 | agent |  |
 | SIM-AIRS-006 | AIRS | XQL/BIOC/Correlation | 3/3 | agent |  |
 | SIM-AIRS-007 | AIRS | XQL/BIOC/Correlation | 5/5 | agent |  |
 | SIM-AIRS-010 | AIRS | XQL/BIOC/Correlation | 2/2 | agent |  |
@@ -57,7 +57,7 @@
 | SIM-CLOUD-001 | CLOUD_APP | BIOC/XQL | 3/3 | eal |  |
 | SIM-CLOUD-002 | CLOUD_APP | BIOC/XQL | 3/3 | eal |  |
 | SIM-CLOUD-003 | CLOUD_APP | BIOC/XQL | 3/3 | eal |  |
-| SIM-CLOUD-004 | CLOUD_APP | XQL | 3/3 | eal |  |
+| SIM-CLOUD-004 | CLOUD_APP | XQL/Correlation | 3/3 | eal |  |
 | SIM-CLOUD-005 | CLOUD_APP | XQL | 3/3 | eal |  |
 | SIM-CLOUD-008 | CLOUD_APP | Analytics/XQL/Correlation | 2/2 | eal |  |
 | SIM-DLP-001 | DLP | BIOC/Analytics | 2/2 | agent |  |

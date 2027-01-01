@@ -53,7 +53,6 @@ Read-only toward the tenant, and context only here: this never calls
 from __future__ import annotations
 
 import asyncio
-import contextlib
 import math
 from datetime import datetime, timedelta
 from typing import Any, Callable, Optional
@@ -69,6 +68,7 @@ from models import Observation, Result, Run, TenantEvidenceRead
 
 from . import service, tuning
 from .base import HttpFetcher, PullResult, coerce_utc
+from .keyed_lock import keyed_lock
 from .matcher import DEFAULT_WINDOW_SECONDS, _short_host
 from .verify_window import PUSH_WINDOW_REASON
 from .provenance import tenant_verified
@@ -339,26 +339,7 @@ async def _tenant_version(read: _Read, conn: Any, cfg: Any) -> tuple[Optional[st
 # The minimum-interval check and the store are far apart (every connector call
 # yields to the loop), so two clicks would both pass the check and spend two
 # metered reads. One lock per (run, tenant) makes the second wait, then see the
-# first's snapshot and return it. Keyed by the running loop too, so a lock never
-# outlives the loop it was made on; an entry is dropped when nobody holds or
-# waits on it.
-_LOCKS: dict[tuple, list] = {}
-
-
-@contextlib.asynccontextmanager
-async def _read_lock(run_id: str, tenant_key: str):
-    key = (id(asyncio.get_running_loop()), run_id, tenant_key)
-    entry = _LOCKS.setdefault(key, [asyncio.Lock(), 0])
-    entry[1] += 1
-    try:
-        async with entry[0]:
-            yield
-    finally:
-        entry[1] -= 1
-        if entry[1] == 0 and _LOCKS.get(key) is entry:
-            del _LOCKS[key]
-
-
+# first's snapshot and return it.
 def _interval_key(tenant: Optional[str], integration: str) -> str:
     """The minimum interval and the lock are per tenant: one tenant is often
     configured twice (an ``xsiam`` and an ``xsiam_tenant`` credential), and it
@@ -456,7 +437,7 @@ async def read_run_evidence(
     # the request asked to read now, and that read is newer than the request.
     before = await _latest_for(db, run.run_id, tenant, integ.name)
     before_id = before.id if before is not None else None
-    async with _read_lock(run.run_id, _interval_key(tenant, integ.name)):
+    async with keyed_lock("tenant-evidence", run.run_id, _interval_key(tenant, integ.name)):
         now = _naive_utc(now)
         interval = timedelta(seconds=settings.CORTEXSIM_TENANT_EVIDENCE_MIN_INTERVAL_SECONDS)
         last = await _latest_for(db, run.run_id, tenant, integ.name)

@@ -9,7 +9,7 @@
     {
       "content_status": "intent-only",
       "deploy": null,
-      "logic": "BIOC(AIACC-001 Pre-flight LLM Provider Egress Plugin Registered) OR XQL(AIACC-001 Source Code Shape POST to OpenAI With Canary Marker) OR XQL(AIACC-001 DLP Source Code Structure Regex Match in LLM Prompt) OR XQL(AIACC-001 NGFW Generative AI App-ID Outbound HTTPS to OpenAI) OR XQL(AIACC-001 Repeated Source Paste Burst to OpenAI Single User)",
+      "logic": "BIOC(AIACC-001 Script Interpreter HTTPS Egress to OpenAI API) OR XQL(AIACC-001 Source Code Shape POST to OpenAI With Canary Marker) OR XQL(AIACC-001 DLP Source Code Structure Regex Match in LLM Prompt) OR XQL(AIACC-001 NGFW Generative AI App-ID Outbound HTTPS to OpenAI) OR XQL(AIACC-001 Repeated Source Paste Burst to OpenAI Single User)",
       "name": "Shadow-AI Source Code Disclosure to OpenAI",
       "rule_id": "CR-AIACC-0001"
     }

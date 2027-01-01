@@ -36,7 +36,7 @@
     "warnings": 0
   },
   "corpus": {
-    "abioc_analytics_share": 0.1617,
+    "abioc_analytics_share": 0.1612,
     "catalog_detections": 2165,
     "catalog_detections_by_kind": {
       "abioc": 169,
@@ -48,7 +48,7 @@
       "prevention": 3,
       "xql": 637
     },
-    "correlation_share": 0.1042,
+    "correlation_share": 0.1068,
     "detection_planes": 13,
     "methodology_family_counts": {
       "F1": 143,
@@ -81,12 +81,12 @@
       "TIM": 9
     },
     "scenarios_rejected": 0,
-    "step_detections": 1344,
+    "step_detections": 1348,
     "step_detections_by_type": {
       "ABIOC": 161,
       "Analytics": 56,
       "BIOC": 366,
-      "Correlation": 140,
+      "Correlation": 144,
       "IOC": 107,
       "Prevention": 2,
       "XQL": 512
@@ -100,11 +100,11 @@
       "G-01": 0,
       "G-02": 2,
       "G-03": 0,
-      "G-04": 983,
+      "G-04": 987,
       "G-05": 0
     },
     "scenarios_analyzed": 190,
-    "step_detections_analyzed": 1344
+    "step_detections_analyzed": 1348
   },
   "http_routes": {
     "apirouter_instances": 31,
@@ -120,7 +120,7 @@
   },
   "schema_version": 1,
   "signal_quality": {
-    "hq_share": 0.1756,
+    "hq_share": 0.1751,
     "hq_signals": 236,
     "indicators": 95,
     "indicators_not_in_band": 11,
@@ -137,11 +137,11 @@
       "KOI": "endpoint",
       "NDR": "network"
     },
-    "marker_only_share": 0.1065,
+    "marker_only_share": 0.1066,
     "marker_only_steps": 84,
     "scenarios_with_indicators": 16,
-    "step_detections": 1344,
-    "steps": 789,
+    "step_detections": 1348,
+    "steps": 788,
     "stitched_chain_ids": [
       "SIM-MP-023",
       "SIM-MP-024",

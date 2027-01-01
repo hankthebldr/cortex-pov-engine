@@ -252,9 +252,10 @@ def test_every_corpus_logic_line_parses():
                 pytest.fail(f"{cid} {rule.get('rule_id')}: {exc}")
 
 
-def test_sim_aiacc_003_needs_a_rule_it_does_not_declare_and_cannot_import():
+def test_sim_aiacc_003_declares_a_rule_it_cannot_import():
     """The scenario this work started from. Its steps expect five queries a DC
-    runs by hand; the rule that would raise the alert is on the card only."""
+    runs by hand and the one rule that raises the alert (#352). The rule is an
+    authoring note, so the DC writes it before the run."""
     scenario = yaml.safe_load(
         (REPO / "scenarios" / "ai_access" / "sim-aiacc-003-high-volume-gemini.yml").read_text(encoding="utf-8")
     )
@@ -262,7 +263,7 @@ def test_sim_aiacc_003_needs_a_rule_it_does_not_declare_and_cannot_import():
     assert [r["rule_id"] for r in m["rules"]] == ["CR-AIACC-0003"]
     rule = m["rules"][0]
     assert rule["content_status"] == "intent-only"
-    assert rule["binding"] == "card-only"
+    assert rule["binding"] == "declared"
     assert rule["logic_kind"] == "composition"
     assert rule["deploy"] is None
     assert [(i["state"], i["steps"]) for i in rule["inputs"]] == [("step", ["step-02"])] * 3
@@ -270,5 +271,5 @@ def test_sim_aiacc_003_needs_a_rule_it_does_not_declare_and_cannot_import():
     assert m["biocs"] == [] and m["iocs"] == []
     assert m["summary"]["correlation"] == {
         "total": 1, "deployable": 0, "intent_only": 1, "unreadable": 0,
-        "declared": 0, "card_only": 1, "unbound": 0,
+        "declared": 1, "card_only": 0, "unbound": 0,
     }
