@@ -24,7 +24,7 @@ from sqlalchemy import select
 
 from tests.connectors.test_no_write_lock_across_tenant_calls import file_db  # noqa: F401
 from tests.connectors.test_reconcile_case_ledger import ACC, _alerts, _case, _tenant
-from tests.connectors.test_reconcile_queries_issued import _reconcile, _setup
+from tests.connectors.test_reconcile_queries_issued import _alert, _reconcile, _setup
 from tests.connectors.test_verification_service import _seed
 
 #: How long the injected tenant waits for the poll before it gives up. Only a
@@ -201,6 +201,47 @@ def test_a_step_reported_not_run_during_the_read_is_not_credited(file_db, slow):
     assert (row.outcome, row.outcome_reason) == ("not_executed", "TOOL_ABSENT")
     assert not row.observed and row.observed_at is None
     assert summary["observed"] == 1
+
+
+@pytest.mark.parametrize("slow", ["alerts", "incidents"])
+def test_a_row_credited_by_hand_during_the_read_keeps_its_credit(file_db, slow):  # noqa: F811
+    """``POST /observations`` does not wait for a review, so it can credit a row
+    between the match and the write (the case read is out). The review must not
+    replace that credit, its time or its MTTD with its own earlier match."""
+    from api.connectors import ObservationsBody, ingest_observations
+    from models import Observation, Result
+
+    _path, SessionLocal = file_db
+    _prepare(SessionLocal)
+    inner, _ = _tenant(_alerts(), [_case()])
+    tenant = SlowTenant(inner, slow)
+
+    async def _rows():
+        async with SessionLocal() as db:
+            return (await db.execute(select(Result).order_by(Result.id))).scalars().all()
+
+    async def _by_hand():
+        pulled = _alert("by-hand", seconds=90)
+        alert = {"id": "by-hand", "host": pulled["host_name"], "technique": "T1003.001",
+                 "alert_source": pulled["source"], "time": pulled["detection_timestamp"]}
+        async with SessionLocal() as db:
+            await ingest_observations("run-1", ObservationsBody(observations=[alert]), db=db)
+        return (await _rows())[0]
+
+    (summary, _run), credited = asyncio.run(_while_reading(
+        tenant, _reconcile(SessionLocal, tenant), _by_hand))
+
+    async def _external_ids():
+        async with SessionLocal() as db:
+            return (await db.execute(select(Observation.external_id).where(
+                Observation.result_id == credited.id))).scalars().all()
+
+    row = asyncio.run(_rows())[0]
+    assert credited.observed and credited.observed_at is not None
+    assert (row.observed_at, row.mttd_seconds, row.notes) == (
+        credited.observed_at, credited.mttd_seconds, credited.notes)
+    assert asyncio.run(_external_ids()) == ["by-hand"]
+    assert summary["observed"] == 2 and summary["newly_matched"] == 1
 
 
 def test_two_reviews_of_one_run_do_not_credit_it_twice(file_db):  # noqa: F811

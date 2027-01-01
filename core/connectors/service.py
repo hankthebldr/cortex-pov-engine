@@ -426,6 +426,16 @@ async def reconcile_run(
                                          for a in ledger["alerts"] if a.get("case_id")}
 
     await _reload_rows(db, run, results)  # the incident and case reads were out since
+    # A row credited meanwhile (/observations, or an operator's validate) keeps
+    # that credit: the matches above were made on rows that were unobserved, as
+    # every later review skips an observed one. A cross-label match also yields
+    # when its alert was credited meanwhile, the matcher's ``already_credited``.
+    observed = {r.id for r in results if r.observed}
+    credited = await credited_alert_ids(db, run.run_id)
+    verdicts = [v for v in verdicts if v.result_id not in observed
+                and not (v.matched_via and v.alert_external_id in credited)]
+    kept = {v.alert_external_id for v in verdicts if v.matched}
+    ctx["alert_incidents"] = {e: i for e, i in ctx["alert_incidents"].items() if e in kept}
     summary, newly = await apply_verdicts(db, run.run_id, results, verdicts,
                                           source=f"{connector_kind}:{integ.name}",
                                           pull_context=ctx, observations=eligible,
